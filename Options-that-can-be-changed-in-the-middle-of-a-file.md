@@ -9,4 +9,5 @@ An option can be set in three ways:
 Although setting an option in the middle of a file with the `#set-options` pragma is allowed, not always this has the desired effect. For these options such directive seems to be silently ignored:
 
 * `--eager_inference`
+* `--lax`
 
