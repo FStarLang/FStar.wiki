@@ -1,0 +1,47 @@
+## Mechanized Metatheory in F* ##
+We've done [quite a bit of this already]
+(https://github.com/FStarLang/FStar/tree/master/examples/metatheory),
+so this would be a rather safe direction. One interesting topic would
+be to do the [POPLMark challenge] cleanly in F\*. We have already done
+[System F-omega] (not very clean though)
+and STLC with subtyping (it's in a different repo, but I can send the
+files around if they are not in the repo by then) in F\*, so the gap to
+fill wouldn't be so large. For POPLMark one would of course expect a
+solution that's as clean as possible, and we've been quite successful
+so far with a proof style borrowed from [Autosubst] that uses parallel
+substitution and deBruijn indices; the largest clean thing we have in
+this style is a proof of [lambda-omega].
+Other than System-F-sub, other calculi one could try to formalize
+could include dependently typed languages for instance: starting with
+LF and CC, and maybe even try to get to CiC.
+
+[POPLMark challenge]: https://www.seas.upenn.edu/~plclub/poplmark/
+[System F-omega]: https://github.com/FStarLang/FStar/blob/master/examples/metatheory/f-omega.fst
+[Autosubst]: https://www.ps.uni-saarland.de/autosubst/
+[lambda-omega]: https://github.com/FStarLang/FStar/blob/master/examples/metatheory/lambda_omega_reduced.fst
+
+## Verification of purely functional code ##
+Things like sorting (we have proved correctness for some sorting
+algorithms but not stability), AVL or red-black trees (we have
+insertion but operations like deletion can be really interesting:
+http://matt.might.net/articles/red-black-delete/). These are all low
+risk topics.
+
+## Verification of efficient imperative data structures ##
+- binary search in sorted arrays (Chantal has functional version)
+- union-find, hash-tables, imperative sorting (I think we now have
+only quick sort)
+- again, all low risk
+
+## Verification competitions/benchmarks ##
+- http://www.verifythis.org -- simple
+- http://vscomp.org/wp-content/uploads/2013/04/newproblems1.pdf -- complex
+- https://vacid.codeplex.com/
+For these it might even be interesting to compare with solutions in
+other systems, if available.
+
+## Formalize first-order unification algorithm ##
+- section 9 here: https://www.ps.uni-saarland.de/courses/cl-ss14/script/icl.pdf
+Gert Smolka says it was nasty formalizing this in Coq because of syntactic termination
+Update Nik has now a version of this in:
+https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.fst
