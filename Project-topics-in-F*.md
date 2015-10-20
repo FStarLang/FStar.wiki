@@ -45,3 +45,9 @@ other systems, if available.
 Gert Smolka says it was nasty formalizing this in Coq because of syntactic termination
 Update Nik has now a version of this in:
 https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.fst
+
+## QuickStar ##
+- QuickStar = [QuickChick] for F*
+- would be interesting only to the extent we can get better automation using the SMT solver
+
+[QuickChick]: https://github.com/QuickChick/QuickChick
