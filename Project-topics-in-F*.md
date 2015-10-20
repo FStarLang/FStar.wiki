@@ -21,11 +21,11 @@ LF and CC, and maybe even try to get to CiC.
 [lambda-omega]: https://github.com/FStarLang/FStar/blob/master/examples/metatheory/lambda_omega_reduced.fst
 
 ## Verification of purely functional code ##
-Things like sorting (we have proved correctness for some sorting
-algorithms but not stability), AVL or red-black trees (we have
-insertion but operations like deletion can be really interesting:
-http://matt.might.net/articles/red-black-delete/). These are all low
-risk topics.
+- sorting (we have proved correctness for some sorting
+algorithms but not stability)
+- AVL or red-black trees (we have insertion but operations like deletion can be really interesting:
+http://matt.might.net/articles/red-black-delete/)
+- these are all low risk topics
 
 ## Verification of efficient imperative data structures ##
 - binary search in sorted arrays (Chantal has functional version)
