@@ -51,3 +51,7 @@ https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.f
 - would be interesting only to the extent we can get better automation using the SMT solver
 
 [QuickChick]: https://github.com/QuickChick/QuickChick
+
+## Verifying toy compilers ##
+- It would be nice to formalize parts of simple toy compiers, like [Tiger]
+[Tiger]: https://www.cs.princeton.edu/~appel/modern/ml/project.html
