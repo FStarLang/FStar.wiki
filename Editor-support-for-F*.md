@@ -1,7 +1,6 @@
-You can edit F\* code using your favourite text editor, but [Emacs],
-[Atom], and [Vim] have extensions that add special support for F\*,
-including syntax highlighting and interactive development.  More
-details on [executing F\* code] on the [F\* wiki].
+You can edit F\* code using your favourite text editor, but Emacs,
+Atom, and Vim have extensions that add special support for F\*,
+including syntax highlighting and interactive development.
 
 #### Emacs
 
