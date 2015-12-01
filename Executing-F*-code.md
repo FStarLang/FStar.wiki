@@ -35,3 +35,6 @@ Several examples of how this process works can be found in the repository.
     some admitted interfaces (`lib/ordset.fsi`, `lib/ordmap.fsi`, and
     `ffi.fsi`) and target `ocaml` compiles the extracted code
     providing concrete implementations of those interfaces.
+
+
+TODO: explain codegen and codegen lib flags
