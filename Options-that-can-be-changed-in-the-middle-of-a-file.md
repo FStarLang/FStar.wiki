@@ -10,4 +10,4 @@ Although setting an option in the middle of a file with the `#set-options` pragm
 
 * `--eager_inference`
 * `--lax`
-
+* `--z3timeout`
