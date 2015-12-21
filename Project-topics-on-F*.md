@@ -1,3 +1,7 @@
+## A list of hot topics for Inria, Paris ##
+
+http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2016/fstar.pdf
+
 ## Mechanized Metatheory in F* ##
 We've done [quite a bit of this already]
 (https://github.com/FStarLang/FStar/tree/master/examples/metatheory),
