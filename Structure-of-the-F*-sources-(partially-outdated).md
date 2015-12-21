@@ -4,7 +4,7 @@ This page describes the general structure of the F* verifier.
 #### Files
 
   README.md:
-    This file
+    Entry point to F* documentation
 
   INSTALL.md:
     Current installation instruction
