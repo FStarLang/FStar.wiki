@@ -7,4 +7,3 @@ If `X` is `nubuild`, then the tool only outputs the dependencies for the last fi
 Things to know:
 - you must pass the same `-I` flags to `fstar --dep` and to `fstar`;
 - indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention, where `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa;
-- 
