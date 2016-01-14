@@ -7,3 +7,8 @@ If `X` is `nubuild`, then the tool only outputs the dependencies for the last fi
 Things to know:
 - you must pass the same `-I` flags to `fstar --dep` and to `fstar`;
 - indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention, where `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa;
+- if there's exactly one file on the command-line, `fstar` prepends several `.fst` files to the file list; therefore, you will get extra lines in your Makefile-style output;
+- the goal is to deprecate build-config and have a mode where:
+  * fstardep is run by default so that you only ever specify one file on the command-line (e.g. when running in interactive mode, everything will work "out of the box")
+  * with a special flag, you disable this behavior and pass all the transitive dependencies (useful when running `fstar` from a Makefile)
+- currently the tool will identify projectors (e.g. `Some.v`) as module names, and will output warnings; we plan to fix this design flaw so that the warning no longer pops up.
