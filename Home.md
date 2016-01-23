@@ -4,5 +4,6 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 TODO - technical things to document:
 - the qualifiers one can add in front of `type` and `val`
-- build-config comments
+- fstar --dep
+- build-config comments (they might just go though?)
 - ... add to this list the things you would like to see documented on this wiki
