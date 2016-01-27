@@ -2,7 +2,7 @@ The `fstar` executable takes an extra `--dep X` argument; when called in this mo
 
 If `X` is `make`, then the output format is the classic Makefile format `target.fst: dependency1.fst … dependencyₙ.fst`. There may be multiple such lines if many files are passed on the command-line.
 
-If `X` is `nubuild`, then the tool only outputs the dependencies for the last file passed. The list is newline ('\n') separated.
+If `X` is `nubuild`, then the tool outputs a topologically-sorted, newline-separated list of all the files in the dependency graph (for all the files passed on the command-line).
 
 Things to know:
 - you must pass the same `-I` flags to `fstar --dep` and to `fstar`;
