@@ -14,7 +14,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 - The file you're editing should exist on the filesystem.
 - The file you're editing should start with `module Foo` **and** be named `Foo.fst`
 - The file you're editing must be, when sending the first chunk, a syntactically valid F★ file.
-- F★ initially runs a dependency analysis on your file, then starts itself with all the dependencies it found. In case the dependencies of your file change, you should kill the F★ process (`C-n C-c`).
+- F★ initially runs a dependency analysis on your file, then starts itself with all the dependencies it found. In case the dependencies of your file change, you should kill the F★ process (`C-c C-x`).
 
 One way to easily deal with these requirements is, when starting a new file, to write out:
 
