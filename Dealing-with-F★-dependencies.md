@@ -5,8 +5,9 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 ### When invoking F★ in batch (non-interactive) mode
 
 - All the directories on the search path (i.e. current directory, F★'s `lib` directory, and anything passed via `-I` on the command-line) should abide by the new naming convention, wherein `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa.
-- Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error).
+- Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error.
 - Having both `Foo.fst` and `foo.fst` on the search path is an error.
+- If both `Foo.fst` and `Foo.fsti` are found, the only the interface is picked, and the corresponding `--admit_fsi` flag is added.
 - Caveat: if you use the projector syntax (`Some.v`) and you also happen to have `Some.fst` on the search path, then a spurious dependency on `Some.fst` will be generated.
 
 ### When invoking F★ in interactive mode
