@@ -4,7 +4,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 
 ### When invoking F★ in batch (non-interactive) mode
 
-- All the directories on the search path (i.e. current directory, F★'s `lib` directory, and anything passed via `-I` on the command-line) should abide by the new naming convention, wherein `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa.
+- All the directories on the search path (i.e. current directory, F★'s `lib` directory, and anything passed via `--include` on the command-line) should abide by the new naming convention, wherein `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa.
 - Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error.
 - Having both `Foo.fst` and `foo.fst` on the search path is an error.
 - If both `Foo.fst` and `Foo.fsti` are found, only the interface is picked, and the corresponding `--admit_fsi` flag is added.
@@ -32,12 +32,11 @@ then save the file, and send the first chunk to F★.
 
 The `fstar` executable takes an extra `--dep X` argument; when called in this mode, `fstar` builds a dependency graph for all the files listed on the command-line. This is useful if you want to run the dependency analysis once and for all, then encode the dependency graph in a `Makefile` in order to, say, make verification more parallel; in that case, you would call `fstar --explicit_deps`.
 
-F★ can dump the graph in one of two formats.
-- If `X` is `make`, then the output format is the classic Makefile format `target.fst: dependency1.fst … dependencyₙ.fst`. There is one line per node in the dependency graph.
-- If `X` is `nubuild`, then the tool outputs a topologically-sorted, newline-separated list of all the files in the graph, that is, all the files passed on the command-line along with their dependencies.
+F★ currently supports only one output format for dependency graphs:
+- When `X` is `make`, then the output format is the classic Makefile format `target.fst: dependency1.fst … dependencyₙ.fst`. There is one line per node in the dependency graph.
 
 Things to know:
-- you must pass the same `-I` flags to `fstar --dep` and to `fstar`;
+- you must pass the same `--include` flags to `fstar --dep` and to `fstar`;
 - indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention (as above) 
 - if there's exactly one file on the command-line, `fstar` prepends several `.fst` files to the file list; therefore, you will get extra lines in your Makefile-style output;
 - files found in the current directory are printed as relative paths; files found in other include directories are printed as absolute paths; files passed on the command-line are printed as-is in the output.
