@@ -14,7 +14,7 @@ assume type t
 assume new type t
 ```
 
-**The `private` keyword** (on a `type` or `let` definition) states that the name will not be bound outside of the current module. This means that the user cannot mention the type; but the type may appear elsewhere.
+**The `private` keyword** (on a `type` or `let` definition) states that the name will not be bound outside of the current module. This means that the user cannot refer to the type.
 
 ```
 module Foo
