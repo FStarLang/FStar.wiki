@@ -1,17 +1,19 @@
-The qualifiers that one can use in front of a `type` definition has been overhauled in the universes rewrite; as of 02/11/2016, the behavior described below is the one that corresponds to the `--universes` flag of F★.
+The qualifiers that one can use in front of a definition have been overhauled in the universes rewrite; as of 02/11/2016, the behavior described below is the one that corresponds to the `--universes` flag of F★.
 
 ### Type qualifiers in the new universes-F★
 
-**The `assume` keyword**_ binds an existentially-quantified, abstract type. No further assumptions are made about `t`. The binding shall not be followed by a definition (i.e. no `= …` after `assume type t`).
+**The `assume` keyword**_ binds an existentially-quantified, abstract variable. No further assumptions are made about it. The binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
 
 ```
 assume type t
+assume val x: t
 ```
 
-**The `new` keyword**, can only be used in conjunction with **`assume`**; it further states that the type is distinct from all other types. One can observe the difference by passing `--log-smt-queries` to F★.
+**The `new` keyword**, can only be used in conjunction with **`assume`**; it further states that the variable is distinct from all other variables. One can observe the difference by passing `--log-smt-queries` to F★.
 
 ```
 assume new type t
+assume new val x: t
 ```
 
 **The `private` keyword** (on a `type` or `let` definition) states that the name will not be bound outside of the current module. This means that the user cannot refer to the type.
@@ -25,7 +27,7 @@ val f: t → ...
 
 The user, outside of module `Foo`, cannot refer to the type `t`; the type-checker will still refer to it, though, when manipulating the type of `f`.
 
-**The `abstract` keyword** is mutually exclusive with **`private`**; it hides a type definition outside of the current module.
+**The `abstract` keyword** is mutually exclusive with **`private`**; it hides a definition outside of the current module.
 
 ```
 module Foo
@@ -48,7 +50,7 @@ private val is_A: t → bool
 
 Here, the type of `f` may refer not only to the type `t`, but also to its projectors/discriminators/constructors. Therefore, the user may not refer to `is_A`, but F★ still will, when manipulating the type of `f`.
 
-**The `irreducible` keyword** indicates that a type definition may never be reduced by F★'s type-normalization mechanism before being handed out to the SMT solver.
+**The `irreducible` keyword** indicates that a definition may never be reduced by F★'s type-normalization mechanism before being handed out to the SMT solver.
 
 This is useful for the classic "trigger pattern":
 
@@ -61,3 +63,7 @@ let my_proof =
   cut (trigger 3);
   ...
 ```
+
+**The `unfoldable` keyword** correspond to the default case.
+
+**The `inline` keyword** indicates that a type definition must always be reduced by F★. This is designed for power users that need specific improvements in verification performance.
