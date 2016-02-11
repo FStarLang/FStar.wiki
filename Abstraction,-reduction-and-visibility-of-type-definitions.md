@@ -68,6 +68,7 @@ let my_proof =
 
 **The `inline` keyword** indicates that a type definition must always be reduced by F★. This is designed for power users that need specific improvements in verification performance.
 
+**Note:**
 > If a specific type is modelized in F* one way (e.g. `type array a = Seq.seq a`) but realized at extraction-time in another way (e.g. `type nonrec 'a array = 'a array`), then the only way to make sure `Seq.seq a` does not appear in type annotations in extracted code is to make that type `abstract`.
 
 ### Universes vs no universes
