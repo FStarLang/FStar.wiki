@@ -2,7 +2,7 @@ The qualifiers that one can use in front of a definition have been overhauled in
 
 ### Type qualifiers in the new universes-F★
 
-**The `assume` keyword**_ binds an existentially-quantified, abstract variable. No further assumptions are made about it. The binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
+**The `assume` keyword** binds an existentially-quantified, abstract variable. No further assumptions are made about it. The binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
 
 ```
 assume type t
