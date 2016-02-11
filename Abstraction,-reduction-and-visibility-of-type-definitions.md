@@ -8,7 +8,7 @@ The qualifiers that one can use in front of a `type` definition has been overhau
 assume type t
 ```
 
-**The `new` keyword**, which can only be used in conjunction with **`assume`**, further states that the type is distinct from all other types. One can observe the difference by passing `--log-smt-queries` to F★.
+**The `new` keyword**, can only be used in conjunction with **`assume`**; it further states that the type is distinct from all other types. One can observe the difference by passing `--log-smt-queries` to F★.
 
 ```
 assume new type t
