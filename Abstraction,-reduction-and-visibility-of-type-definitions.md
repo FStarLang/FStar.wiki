@@ -67,3 +67,16 @@ let my_proof =
 **The `unfoldable` keyword** correspond to the default case.
 
 **The `inline` keyword** indicates that a type definition must always be reduced by F★. This is designed for power users that need specific improvements in verification performance.
+
+### Universes vs no universes
+
+As of 02/11/2016, here's the correspondence between the new syntax explained above and the current syntax you get (without the `--universes` flag).
+
+| New syntax | Old (current) syntax |
+|------------|----------------------|
+|     ?      | opaque logic type    |
+|     ?      | opaque type          |
+|     ?      | {val,type} t         |
+|     ?      | assume {type,val} t  |
+|     ?      | abstract {type,val} t|
+-------------------------------------
