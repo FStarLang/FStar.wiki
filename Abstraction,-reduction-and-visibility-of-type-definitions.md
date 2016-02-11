@@ -46,4 +46,18 @@ private val A: u → t
 private val is_A: t → bool
 ```
 
-The reason is that, again, other exported names may refer to the type, or its projectors / discriminators.
+Here, the type of `f` may refer not only to the type `t`, but also to its projectors/discriminators/constructors. Therefore, the user may not refer to `is_A`, but F★ still will, when manipulating the type of `f`.
+
+**The `irreducible` keyword** indicates that a type definition may never be reduced by F★'s type-normalization mechanism before being handed out to the SMT solver.
+
+This is useful for the classic "trigger pattern":
+
+```
+irreducible type trigger (i: int) = true
+
+type lemma = forall (arg: int).{:pattern (trigger arg)} trigger arg ==> ...
+
+let my_proof =
+  cut (trigger 3);
+  ...
+```
