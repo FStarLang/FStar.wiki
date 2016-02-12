@@ -2,7 +2,7 @@ As of 02/12/2016, the only legitimate usage of an `.fsti` file is to indicate a 
 
 Some modules are written as `.fst`'s; however, they are meant to be replaced at extraction-time by more efficient implementations. For these modules, you have to pass the `--no-extract` flag to make sure no code is generated at extraction-time. For instance, `FStar.List.fst` is replaced by Batteries' more efficient functions at extraction-time.
 
-In the specific case of F*'s standard library, the following modules are implemented as `.fst`'s but then realized: `All Heap List Set`. Therefore, in your `Makefile`, you should do:
+In the specific case of F*'s standard library, the following modules are implemented as `.fst`'s but then realized: `All Heap List Set`. Furthermore, for convenience, we provide a single `.cmxa` for all the realized modules. Therefore, in your `Makefile`, you should do:
 
 ```
 STDLIB_REALIZED=All Heap List Set
