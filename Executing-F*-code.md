@@ -39,3 +39,5 @@ Several examples of how this process works can be found in the repository.
 
 TODO: explain codegen and codegen lib flags
 https://github.com/FStarLang/FStar/issues/374
+
+Note: `make -C lib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts.
