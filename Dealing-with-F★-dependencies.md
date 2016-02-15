@@ -43,5 +43,5 @@ Things to know:
 
 ### Legacy 'build-config' feature.
 
-Build-config headers have been removed in favour of `fstar --dep` option.
+Build-config headers have been removed in favour of the `fstar --dep`* options.
 A list of removed headers is available in issue #478 : https://github.com/FStarLang/FStar/issues/478
