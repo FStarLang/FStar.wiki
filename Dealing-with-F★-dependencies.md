@@ -40,3 +40,8 @@ Things to know:
 - indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention (as above) 
 - if there's exactly one file on the command-line, `fstar` prepends several `.fst` files to the file list; therefore, you will get extra lines in your Makefile-style output;
 - files found in the current directory are printed as relative paths; files found in other include directories are printed as absolute paths; files passed on the command-line are printed as-is in the output.
+
+### Legacy 'build-config' feature.
+
+Build-config headers have been removed in favour of `fstar --dep` option.
+A list of removed headers is available in issue #478 : https://github.com/FStarLang/FStar/issues/478
