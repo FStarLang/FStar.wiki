@@ -1,0 +1,4 @@
+- `make -C src test`: does... something?
+- `make -C examples`: runs all the examples; some of which are currently broken (e.g. Wysteria build); try `make -C examples/unit-tests` for something more lightweight
+- `make -C lib`: makes sure the standard F★ library still verifies
+- `make -C src regressions OTHERFLAGS=--lax`: covers another subset of the tests, some of which (Wysteria) are also currently broken
