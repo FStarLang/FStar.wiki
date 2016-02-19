@@ -1,5 +1,5 @@
 - `make -C src test`: cleans, bootstraps the compiler and runs the full regression suite
-- `make -C src regressions`: implies by the above; doesn't rebuild the compiler just runs the full regression suite.
+- `make -C src regressions`: implied by the above; doesn't rebuild the compiler just runs the full regression suite.
 - `make -C examples`: implied by the above; does only the regressions in FStar/examples. Each sub-directory in examples has its own, so this target just calls each of them. Some of the targets are currently broken (e.g. Wysteria build); try `make -C examples/unit-tests` for an extremely minimalistic test suite. 
 - `make -C lib`: implied by `make -C src regressions`; tests regressions in FStar/lib, the standard library
 - `make -C src regressions OTHERFLAGS=--lax`: If you've made a change that doesn't really impact the type-checker (e.g., maybe you just moved some files around), then this will run the regressions in lax mode, by passing SMT verification, which will be MUCH faster. 
