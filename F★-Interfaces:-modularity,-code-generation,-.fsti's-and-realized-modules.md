@@ -34,7 +34,7 @@ If you need to build and verify against hyperheaps, the recursive make invocatio
 
 **Use-case 1:** I want to agree on an interface, then play around while others write code against said interface. **Answer:** use scenario above.
 
-**Use-case 2:** We agreed on an interface, I have a partial implementation that _`--lax` type-checks__, but I still want others to be able to carry on with their lives. **Answer:** use `val` and `let` (no `assume`) but tell other people who depend on your module to use the `--verify-module TheirModule` argument so that your module is lax type-checked.
+**Use-case 2:** We agreed on an interface, I have a partial implementation that **`--lax` type-checks**, but I still want others to be able to carry on with their lives. **Answer:** use `val` and `let` (no `assume`) but tell other people who depend on your module to use the `--verify-module TheirModule` argument so that your module is lax type-checked.
 
 **Use-case 3:** `TheirModule` does not verify anymore but you want to carry on with your life and keep working on `YourModule`. **Answer:** revert their commit.
 
