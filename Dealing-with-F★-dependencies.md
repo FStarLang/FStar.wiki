@@ -7,7 +7,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 - All the directories on the search path (i.e. current directory, F★'s `lib` directory, and anything passed via `--include` on the command-line) should abide by the new naming convention, wherein `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa.
 - Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error.
 - Having both `Foo.fst` and `foo.fst` on the search path is an error.
-- If both `Foo.fst` and `Foo.fsti` are found, only the interface is picked, and the corresponding `--admit_fsi` flag is added.
+- Precedence is determined as follows: FStar's standard library directory has precedence zero. The first --include argument has precedence one. The last --include argument has precedence `n`. The current directory has precedence `n+1`. If at least an interface exists, we generate a dependency on the interface with the highest precedence. If no interface exists, we generate a dependency on the implementation with the highest precedence.
 - Caveat: if you use the projector syntax (`Some.v`) and you also happen to have `Some.fst` on the search path, then a spurious dependency on `Some.fst` will be generated.
 
 ### When invoking F★ in interactive mode
@@ -15,7 +15,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 - The file you're editing should exist on the filesystem.
 - The file you're editing should start with `module Foo` **and** be named `Foo.fst`
 - The file you're editing must be, when sending the first chunk, a syntactically valid F★ file.
-- F★ initially runs a dependency analysis on your file, then starts itself with all the dependencies it found. In case the dependencies of your file change, you should kill the F★ process (`C-c C-x`).
+- F★ initially runs a dependency analysis on your file, then starts itself with all the dependencies it found along with the `--verify_module Foo` flag. In case the dependencies of your file change, you should kill the F★ process (`C-c C-x`).
 
 One way to easily deal with these requirements is, when starting a new file, to write out:
 
