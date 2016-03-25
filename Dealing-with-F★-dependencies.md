@@ -5,7 +5,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 ### When invoking F★ in batch (non-interactive) mode
 
 - All the directories on the search path (i.e. current directory, F★'s `lib` directory, and anything passed via `--include` on the command-line) should abide by the new naming convention, wherein `Foo.Bar.fst` MUST contain exactly one module directive `module Foo.Bar` at the beginning of the file, and vice-versa.
-- Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error.
+- Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error. (JP: this is not an error and it should be.)
 - Having both `Foo.fst` and `foo.fst` on the search path is an error.
 - Precedence is determined as follows: FStar's standard library directory has precedence zero. The first --include argument has precedence one. The last --include argument has precedence `n`. The current directory has precedence `n+1`. If at least an interface exists, we generate a dependency on the interface with the highest precedence. If no interface exists, we generate a dependency on the implementation with the highest precedence.
 - Caveat: if you use the projector syntax (`Some.v`) and you also happen to have `Some.fst` on the search path, then a spurious dependency on `Some.fst` will be generated.
@@ -37,8 +37,7 @@ F★ currently supports only one output format for dependency graphs:
 
 Things to know:
 - you must pass the same `--include` flags to `fstar --dep` and to `fstar`;
-- indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention (as above) 
-- if there's exactly one file on the command-line, `fstar` prepends several `.fst` files to the file list; therefore, you will get extra lines in your Makefile-style output;
+- indeed, the tool relies on the filesystem; therefore, the files you work with must abide by the new naming convention (as above)
 - files found in the current directory are printed as relative paths; files found in other include directories are printed as absolute paths; files passed on the command-line are printed as-is in the output.
 
 ### Legacy 'build-config' feature.
