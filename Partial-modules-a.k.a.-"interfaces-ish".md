@@ -2,7 +2,7 @@
 
 You should only use this if the solution described in [[F★-Interfaces:-modularity,-code-generation,-.fsti's-and-realized-modules]] doesn't work for you.
 
-Put the `val`s in `A.fsti` (the "partial module"), the `let`s in `A.fst` in /the same order/, then call `fstar A.fsti A.fst`. What happens is:
+Put the `val`s in `A.fsti` (the "partial module"), the `let`s in `A.fst` in *the same order*, then call `fstar A.fsti A.fst`. What happens is:
 - F* verifies the concatenation of `A.fsti` and `A.fst`
 - drops the environment
 - then starts over with only `A.fsti`, where every `val` is now `assume`'d
@@ -12,6 +12,8 @@ In that setting, you don't need to put `private` on `let`-bindings because only 
 Once you've verified that `A.fst` works against the partial module `A.fsti`, you can do something like `fstar A.fsti B.fst`. In that setting, you're making absolutely sure that `B.fst` is type-checked against the interface `A.fsti`.
 
 But, for code generation, you will want to pass both the `fst` and the `fsti`, since the code is in the `fst` and F* won't fetch it automatically.
+
+Note (04/05/2016): if you use `--codegen` and partial modules, then you must use `--lax` because of unfortunate implementation concerns.
 
 # Some use-cases
 
