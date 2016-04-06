@@ -82,12 +82,12 @@ unconditionally pure. The rationale for this decision is twofold:
 Consider:
 
 ``` 
-0.     assume val good: id -> Tot bool
-1.     assume val foo: #i:id{good i} -> t i -> unit
-2.     let bar (i:id) (x:t i) =
-3.       if good i
-4.	 then foo x
-5.	 else ()
+0. assume val good: id -> Tot bool
+1. assume val foo: #i:id{good i} -> t i -> unit
+2. let bar (i:id) (x:t i) =
+3.   if good i
+4.   then foo x
+5.   else ()
 ```
 
 In this case, F* initially computes the implicit argument of `foo` at
