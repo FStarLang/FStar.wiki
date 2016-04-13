@@ -1,3 +1,9 @@
+## 0. Configuring fstar-mode.el to use the universes mode
+
+Add this to your .emacs:
+
+```(setq fstar-subp-prover-args '("--universes"))```
+
 ## 1. Use the libraries in ulib and ucontrib
 
 When you use `fstar --universes`, it looks for the standard libraries in FSTAR_HOME/ulib by default. So, you shouldn't have to explicitly change anything there. However, keep in mind that the libraries are now coming from this new directory. 
@@ -199,4 +205,3 @@ Or,
 Our goal is to eventually allow you to use unicode '×' for
 multiplication. But, the OCaml version of fstar does not yet support
 unicode lexing.
-
