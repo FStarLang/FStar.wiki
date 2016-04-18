@@ -205,3 +205,7 @@ Or,
 Our goal is to eventually allow you to use unicode '×' for
 multiplication. But, the OCaml version of fstar does not yet support
 unicode lexing.
+
+## 10. `ref` vs `alloc`
+
+The overload between `ref: Type -> Type` and `ref: 'a -> ref 'a` is gone. Use `ref` for the former and `alloc` for the latter.
