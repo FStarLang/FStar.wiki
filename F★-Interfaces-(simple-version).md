@@ -16,6 +16,8 @@ all: $(FSTFILES)
   $(OCAML) $(FSTAR_HOME)/lib/ml/fstarlib.cmxa $(FSTFILES:.fst=.ml)
 ```
 
+Note: `ulib/ml/Makefile.include` does this for you. Use it! (See `examples/hello`)
+
 If you need to build and verify against hyperheaps, the recursive make invocation should be:
 
 ```
