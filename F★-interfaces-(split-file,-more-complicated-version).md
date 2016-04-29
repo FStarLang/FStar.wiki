@@ -1,6 +1,6 @@
 # In a nutshell
 
-You should only use this if the solution described in [[F★-Interfaces:-modularity,-code-generation,-.fsti's-and-realized-modules]] doesn't work for you.
+You should only use this if the solution described in [[F★-Interfaces (simple version)]] doesn't work for you.
 
 Put the `val`s in `A.fsti` (the "partial module"), the `let`s in `A.fst` in *the same order*, then call `fstar A.fsti A.fst`. What happens is:
 - F* verifies the concatenation of `A.fsti` and `A.fst`
