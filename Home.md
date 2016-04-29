@@ -5,8 +5,8 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Structuring your project; modularity, extraction
 
 * [[Dealing-with-F★-dependencies]]
-* [[Partial modules a.k.a. "interfaces ish"]]
 * [[F★-Interfaces:-modularity,-code-generation,-.fsti's-and-realized-modules]]
+* [[Partial modules a.k.a. "interfaces ish"]]
 * [[Executing-F*-code]]
 
 ### Language design
