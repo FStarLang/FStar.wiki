@@ -1,6 +1,10 @@
-### Interfaces & code generation
+This describes the simple scenario where `fsti` means "realized module, no code generation" and `fst` files include visibility modifiers to provide abstraction. If you insist on having a separate notion of interfaces that match *against* an implementation, see [[F★ interfaces (split-file, more complicated version)]].
 
-As of 02/12/2016, the only legitimate usage of an `.fsti` file is to indicate a series of definitions that will be automatically assumed by F*; a `.fsti` file generates no code at extraction-time. You have to provide, say, an OCaml implementation of the specified interface. For instance, `FStar.IO.fsti` generates no code; we provide an OCaml-specific implementation of it in `lib/ml/FStar_IO.ml`.
+### Interfaces as realized modules
+
+In this scenario, an `.fsti` file is indicates a series of definitions that will be automatically assumed by F*; a `.fsti` file generates no code at extraction-time. You have to provide, say, an OCaml implementation of the specified interface. For instance, `FStar.IO.fsti` generates no code; we provide an OCaml-specific implementation of it in `lib/ml/FStar_IO.ml`.
+
+### Digression on realized modules that are modelized in an `fst`
 
 Some modules are written as `.fst`'s; however, they are meant to be replaced at extraction-time by more efficient implementations. For these modules, you have to pass the `--no-extract` flag to make sure no code is generated at extraction-time. For instance, `FStar.List.fst` is replaced by Batteries' more efficient functions at extraction-time.
 
@@ -24,15 +28,16 @@ If you need to build and verify against hyperheaps, the recursive make invocatio
   $(MAKE) -C $(FSTAR_HOME)/lib/ml hyperheap PRIMS_DIR=native_int
 ```
 
-### Writing F★ code in a modular way
+### Modularity and visibility using modifiers in `fst` files
 
+In this scenario, an `fst` contains a `val` for each exported top-level declaration. The `val` may come with modifiers, such as `abstract` or `private` (see [[Abstraction%2C-reduction-and-visibility-of-type-definitions]]).  You never have both the `fst` and the `fsti`!
+
+Possible workflow:
 - Step 1: write out a series of `assume val` definitions in your file; this is the interface that other people in the project will program against.
 - Step 2: play around; perhaps write a series of experimental functions in the same file.
 - Step 3: once the playground stabilizes, start matching the interface that has been exposed earlier in the file. When a function verifies and matches against its `val` declaration, remove the `assume` keyword.
 
-**Note:** two possible styles:
-- write all the `val`'s at the beginning of the file (kind of like an interface declaration); then, all the `let`'s follow; this requires a tweak in F★ because `val a: ... val b: ... mentions a ...` doesn't work unless `val a` is either `assume`'d or followed by a corresponding `let` -- another drawback is that the programmer needs to jump around in his buffer to look up the `val` definitions
-- keep the usual style where `val` is followed by a `let`; write a tool that is capable of dumping a readable "documentation file" (e.g. HTML or Markdown) from an `.fst` file
+Here are a series of representative use-cases.
 
 **Use-case 1:** I want to agree on an interface, then play around while others write code against said interface. **Answer:** use scenario above.
 
