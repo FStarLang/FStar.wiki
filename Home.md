@@ -2,7 +2,26 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 [F* tutorial]: https://www.fstar-lang.org/tutorial/
 
-TODO - technical things to document:
-- the qualifiers one can add in front of `type` and `val`
-- build-config comments (they might just go though?)
-- ... add to this list the things you would like to see documented on this wiki
+### Structuring your project; modularity, extraction
+
+* [[Dealing-with-F★-dependencies]]
+* [[Partial modules a.k.a. "interfaces ish"]]
+* [[F★-Interfaces:-modularity,-code-generation,-.fsti's-and-realized-modules]]
+* [[Executing-F*-code]]
+
+### Language design
+
+* [[Abstraction,-reduction-and-visibility-of-type-definitions]]
+* [[Migrating-code-to-use-the---universes-mode-(particularly,-as-related-to-mitls-fstar)]]
+
+### Tips and tricks when using F★
+
+* [[Error-locations-in-generated-OCaml-code]]
+* [[Editor-support-for-F*]]
+* [[Options-that-can-be-changed-in-the-middle-of-a-file]]
+
+### Hacking on F★ itself!
+
+* [[Bootstrap-process-of-F★-(the-gory-details)]]
+* [[Structure-of-the-F*-sources-(partially-outdated)]]
+* [[The-many-Makefile-targets]]
