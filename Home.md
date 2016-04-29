@@ -6,7 +6,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Dealing-with-F★-dependencies]]
 * [[F★-Interfaces (simple version)]]
-* [[Partial modules a.k.a. "interfaces ish"]]
+* [[F★ interfaces (split-file, more complicated version)]]
 * [[Executing-F*-code]]
 
 ### Language design
