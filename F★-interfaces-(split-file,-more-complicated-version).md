@@ -1,6 +1,6 @@
-# In a nutshell
+You should only use this if the solution described in [[F★-Interfaces (simple version)]] doesn't work for you. This solution is more complicated, but also provides more flexibility. In particular, you can split the contents of your module over an `fsti` and an `fst`.
 
-You should only use this if the solution described in [[F★-Interfaces (simple version)]] doesn't work for you.
+# In a nutshell
 
 Put the `val`s in `A.fsti` (the "partial module"), the `let`s in `A.fst` in *the same order*, then call `fstar A.fsti A.fst`. What happens is:
 - F* verifies the concatenation of `A.fsti` and `A.fst`
@@ -45,6 +45,21 @@ module Client
 
 let main =
   T.y T.x
+```
+
+> I want to hide the representation of an inductive type using an `fsti`
+
+`A.fsti`:
+```
+val my_inductive: int -> Type0
+```
+
+`A.fst`:
+```
+type my_inductive' (x: int) =
+  | MyInductive ...
+
+let my_inductive = my_inductive'
 ```
 
 # Nitty-gritty
