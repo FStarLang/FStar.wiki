@@ -61,3 +61,17 @@ to make sure that OCaml errors out if the user messes up their `ocamlopt` invoca
 
 ### Backpatching
 
+A module is actually free to backpatch another module:
+
+```
+module G: ST unit
+  (requires true)
+  (ensures (fun _ unit h₁ -> Heap.get h₁ F.ctr = 0))
+
+let _ =
+  F.ctr := 0
+```
+
+### Interaction with monotonic references
+
+Once `G` has backpatched `F`, then `H` may depend on the monotonic property hat the counter will always increase, through `H`'s `requires` clause. However, every effectful function from `H` will have to testify said property (there is currently no syntactic sugar to automatically testify monotonic references that are in a module's pre-condition).
