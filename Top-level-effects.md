@@ -1,4 +1,4 @@
-Writer: JP. Following a discussion with: NS & CF on 05/02.
+__Writer:__ JP. Following a discussion with: NS & CF on 05/02.
 
 ## Top-level effects in F★
 
