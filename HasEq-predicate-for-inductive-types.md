@@ -96,3 +96,14 @@ type t (a:Type) (x:a) =
 ```
 
 In this example, in type environment `G, a:Type`, for the type parameter `x:a`, it is not always the case that `a <: Type(u)`. Therefore, we would not add `hasEq x` in the predicate and in the environment for soundness checks.
+
+### noeq qualifier
+
+If programmer writes a type for which the soundness checks for `hasEq` fail, F* would raise an error. To fix it, the programmer should either fix the type definition, or use the `noeq` qualifier with the type definition.
+
+```
+noeq type t =
+  |C: f:(nat -> nat) -> t
+```
+
+If the `noeq` qualifier is specified, the typechecker will not attempt to generate the `hasEq` predicate for the type. 
