@@ -29,3 +29,4 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Proposals
 
 * [[Top-level effects]]
+* [[HasEq-predicate-for-inductive-types]]
