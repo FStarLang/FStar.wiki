@@ -46,3 +46,23 @@ Here are a series of representative use-cases.
 **Use-case 3:** `TheirModule` does not verify anymore but you want to carry on with your life and keep working on `YourModule`. **Answer:** revert their commit.
 
 **Use-case 4:** I want to commit a sketch of ideas that doesn't even parse or lax type-check. **Answer:** use a text file.
+
+### Examples
+
+```
+private type int32' =
+  | Int32 : i:int{within_int32 i} -> int32'
+
+type int32 = int32'
+```
+
+In this scenario, clients of the module can _refer_ to the type `int32`; however, they cannot refer to the type `int32'` or the constructor `Int32`, meaning that the modelization of 32-bit integers is indeed private. This allows swapping them with a more efficient representation (actual machine integers) at extraction-time.
+
+The SMT-solver, however, is aware of the definition of `int32'`, meaning the SMT-solver can still verify that clients of the module respect the pre-condition of the `+` operation, i.e. that it does not overflow.
+
+Using abstract wouldn't work, because for client code, the SMT-solver would be unaware of the definition of `int32`.
+
+```
+abstract type int32 =
+  | Int32: ...
+```
