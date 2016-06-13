@@ -44,3 +44,7 @@ Things to know:
 
 Build-config headers have been removed in favour of the `fstar --dep`* options.
 A list of removed headers is available in issue #478 : https://github.com/FStarLang/FStar/issues/478
+
+### Note for F★ hackers
+
+When editing files that fall within the `FStar.` namespace, you only get `open Prims open FStar` prepended to your file. Everyone else gets `open Prims open FStar open FStar.All open FStar.ST`.
