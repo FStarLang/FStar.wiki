@@ -106,7 +106,7 @@ noeq type t =
   |C: f:(nat -> nat) -> t
 ```
 
-If the `noeq` qualifier is specified, the typechecker will not attempt to generate the `hasEq` predicate for the type. Of course, this also means that the programmer cannot check equality on terms of the type.
+If the `noeq` qualifier is specified, the typechecker will not attempt to generate the `hasEq` predicate for the type. Of course, this also means that the programmer cannot check terms of the type for decidable equality (alternative is to use propositional equality `==`).
 
 ### Indexed types
 
