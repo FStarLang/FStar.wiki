@@ -45,10 +45,10 @@ G, a:Type, b:Type, hasEq a, hasEq b, x_(i - 1):t_(i - 1) |= hasEq t_i
 
 where `x_(i - 1):t_(i - 1)` are all the constructor arguments before `x_i:t_i`.
 
-To handle recursive types, we also throw in `hasEq (t a b)` in the context.
+To handle recursive types, we also throw in the axiom in the context.
 
 ```
-G, a:Type, b:Type, hasEq a, hasEq b, hasEq (t a b), x_(i - 1):t_(i - 1) |= hasEq t_i
+G, a:Type, b:Type, hasEq a, hasEq b, forall (a:Type) (b:Type).{:pattern (hasEq t a b)} (hasEq a /\ hasEq b) ==> hasEq (t a b), x_(i - 1):t_(i - 1) |= hasEq t_i
 ```
 
 Once this succeeds for each `t_i`, the typechecker will add the `hasEq` predicate for type `t` in the context.
@@ -106,4 +106,24 @@ noeq type t =
   |C: f:(nat -> nat) -> t
 ```
 
-If the `noeq` qualifier is specified, the typechecker will not attempt to generate the `hasEq` predicate for the type. Of course, this also means that the programmer cannot check equality on terms of the type. 
+If the `noeq` qualifier is specified, the typechecker will not attempt to generate the `hasEq` predicate for the type. Of course, this also means that the programmer cannot check equality on terms of the type.
+
+### Indexed types
+
+Extending the above scheme to handle indexed types is straightforward. For example, for the type below:
+
+```
+type t (a:Type) : Type -> Type =
+  |C: x:a -> t a nat
+```
+We simply ensure that the `hasEq` predicate that we generate is well-formed. In particular, in addition to adding the `forall` quantifiers for the type parameters, we also add `forall` quantifiers for the indexes. So, for type `t` above, we would generate `hasEq` axiom as:
+
+```
+forall (a:Type) (b:Type). {:pattern (hasEq (t a b))} hasEq a ==> hasEq (t a b)
+```
+While the soundness check would be:
+
+```
+G, a:Type, hasEq a, (forall (a:Type) (b:Type). {:pattern (hasEq (t a b))} hasEq a ==> hasEq (t a b)
+)) |= hasEq a
+```
