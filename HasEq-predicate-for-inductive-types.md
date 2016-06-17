@@ -127,3 +127,21 @@ While the soundness check would be:
 G, a:Type, hasEq a, (forall (a:Type) (b:Type). {:pattern (hasEq (t a b))} hasEq a ==> hasEq (t a b)
 )) |= hasEq a
 ```
+
+### Different types of equalities in F*
+
+With this change, the `=` operator usage will be restricted to types for which `hasEq` is valid. Equality for other types will have to use the propositional equality of F*, whose current type is as follows:
+
+```
+val (==): #a:Type -> #b:Type -> x:a -> y:b -> Type0
+```
+
+However, this type is sometimes unnecessarily heterogeneous . We can add a homogeneous propositional equality to handle this. In summary, F* would have following equality types:
+
+```
+val (=)  : #a:Type{hasEq a} -> a -> a -> Tot bool
+val (==) : #a:Type -> a -> a -> Tot Type0
+val (===): #a:Type -> #b:Type -> a -> b -> Tot Type0
+```
+
+Note that `==` will become the homogeneous propositional equality, while the new syntax `===` will be the heterogeneous propositional equality.
