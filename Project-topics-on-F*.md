@@ -45,14 +45,15 @@ For these it might even be interesting to compare with solutions in
 other systems, if available.
 
 ## Formalize first-order unification algorithm ##
-- section 9 here: https://www.ps.uni-saarland.de/courses/cl-ss14/script/icl.pdf
-Gert Smolka says it was nasty formalizing this in Coq because of syntactic termination
+- Section 9 here: https://www.ps.uni-saarland.de/courses/cl-ss14/script/icl.pdf
+- Gert Smolka says it was nasty formalizing this in Coq because of syntactic termination
 - Update Nik has now a version of this in:
 https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.fst
 
 ## QuickStar ##
 - QuickStar = [QuickChick] for F*
 - would be interesting only to the extent we can get better automation using the SMT solver
+- Zoe and Nik had some progress on this in a private repo, but that was still when defining new effects in F* was a big pain. Should try again once we have DM4F working.
 
 [QuickChick]: https://github.com/QuickChick/QuickChick
 
