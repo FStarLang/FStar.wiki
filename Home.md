@@ -30,3 +30,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Top-level effects]]
 * [[HasEq-predicate-for-inductive-types]]
+
+### List of project topics on F*
+
+* [[Project-topics-on-F*]]
