@@ -1,6 +1,6 @@
 __Writer:__ JP. Following a discussion with: NS & CF on 05/02.
 
-Very much still a proposal.
+This is still a proposal.
 
 ## Top-level effects in F★
 
