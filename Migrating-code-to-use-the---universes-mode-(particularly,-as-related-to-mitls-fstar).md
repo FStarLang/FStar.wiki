@@ -1,6 +1,6 @@
-## 0. Switching back to stratified
+## 0. If you ever need to go back...
 
-If you want to move back, do the following:
+If you want to move back to stratified, do the following:
 
 ### 0.1 Add this to your .emacs:
 
