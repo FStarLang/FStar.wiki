@@ -1,17 +1,16 @@
-## 0. Configuring fstar-mode.el to use the universes mode
+## 0. Switching back to stratified
 
-Add this to your .emacs:
+If you want to move back, do the following:
 
-```(setq fstar-subp-prover-args '("--universes"))```
+### 0.1 Add this to your .emacs:
 
-## 1. Use the libraries in ulib and ucontrib
+```(setq fstar-subp-prover-args '("--stratified"))```
 
-When you use `fstar --universes`, it looks for the standard libraries in FSTAR_HOME/ulib by default. So, you shouldn't have to explicitly change anything there. However, keep in mind that the libraries are now coming from this new directory. 
+### 0.2 Call fstar with --stratified. 
 
-Also, if you were using libraries from FSTAR_HOME/contrib, switch to using the versions in FSTAR_HOME/ucontrib.
+This pulls in the libraries in lib and contrib (universes mode pulls in ulib and ucontrib). 
 
-
-## 2. Naming conventions are more strictly enforced
+## 1. Naming conventions are more strictly enforced
 
 The only identifiers that may begin with capital letters are module
 names, namespace names, and data constructor names. Every other
@@ -27,7 +26,7 @@ lower-case variants of the same identifier for value names. Since
 there is no longer any distinction, in such cases, the type name
 usually contains an '_t' suffix. For example, kefAlg_t and kefAlg.
 
-## 3. Implicit argument annotations are more strictly enforced
+## 2. Implicit argument annotations are more strictly enforced
 
 We used to allow the following:
 
@@ -69,7 +68,7 @@ Now, you must write
     let baz #i a = ()
 ```
 
-## 4. Implicit arguments must be instantiated with Tot terms
+## 3. Implicit arguments must be instantiated with Tot terms
 
 Instantiation of implicit arguments is more carefully checked in
 --universes. The version in the old, stratified type-checker has some
@@ -115,7 +114,7 @@ This restriction came up in only one place, as far as I can
 remember---the post-condition of StatefulLHAE.decrypt, where just the
 well-formedness of the post-condition has quite a subtle argument.
 
-## 5. The arguments of short-circuiting operators must be pure or ghost
+## 4. The arguments of short-circuiting operators must be pure or ghost
 
 When you write
 
@@ -140,7 +139,7 @@ This is no longer allowed. You must write:
 Maybe it really should be allowed, but it is quite painful and
 error-prone to implement.
 
-## 6. Workaround a current bug in type-checker for mutually recursive types
+## 5. Workaround a current bug in type-checker for mutually recursive types
 
 A bug in the type-checker causes the universe of mutually recursive
 datatypes to be more polymorphic than necessary. In one case,
@@ -149,7 +148,7 @@ force the universe to be Type0. This annotation will eventually be
 removed.
 
 
-## 7. No more 'opaque' qualifiers
+## 6. No more 'opaque' qualifiers
 
 Instead, use:
 
@@ -179,7 +178,7 @@ Instead, use:
        never have to write it. It doesn't appear anywhere in
        mitls-fstar.
 
-## 8. 'abstract' and 'private'
+## 7. 'abstract' and 'private'
 
 To mark a definition as visible only within a module, mark it as
 `abstract`. The symbol will still be visible outside the module, but
@@ -188,7 +187,7 @@ only its type is known, not its definition.
 To prevent a top-level name in a module from polluting the global
 namespace, mark it `private`.
 
-## 9. The `*` operator is reserved for tuples, by default
+## 8. The `*` operator is reserved for tuples, by default
 
 If you write `a * b`, by default, this is desugared as `tuple2 a b`.
 
@@ -206,6 +205,6 @@ Our goal is to eventually allow you to use unicode '×' for
 multiplication. But, the OCaml version of fstar does not yet support
 unicode lexing.
 
-## 10. `ref` vs `alloc`
+## 9. `ref` vs `alloc`
 
 The overload between `ref: Type -> Type` and `ref: 'a -> ref 'a` is gone. Use `ref` for the former and `alloc` for the latter.
