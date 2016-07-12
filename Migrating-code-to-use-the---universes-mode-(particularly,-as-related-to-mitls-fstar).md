@@ -208,3 +208,15 @@ unicode lexing.
 ## 9. `ref` vs `alloc`
 
 The overload between `ref: Type -> Type` and `ref: 'a -> ref 'a` is gone. Use `ref` for the former and `alloc` for the latter.
+
+## 10. Matches with a single branch now need a pipe `|`
+Need to change this
+```
+ 	   match (step_preserves_halting e e' s_e_e') with
+	     Conj pa pb -> pa ht in
+```
+into this
+```
+ 	   match (step_preserves_halting e e' s_e_e') with
+	   |  Conj pa pb -> pa ht in
+```
