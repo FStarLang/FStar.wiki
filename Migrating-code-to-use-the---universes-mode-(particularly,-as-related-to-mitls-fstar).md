@@ -220,3 +220,5 @@ into this
  	   match (step_preserves_halting e e' s_e_e') with
 	   |  Conj pa pb -> pa ht in
 ```
+
+## 11. by_induction_on is gone, need to write explicit proof
