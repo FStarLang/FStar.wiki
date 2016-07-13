@@ -222,3 +222,14 @@ into this
 ```
 
 ## 11. by_induction_on is gone, need to write explicit proof
+
+## 12. Type names begin with lower case. Change this
+```
+logic type Request : string -> Type
+logic type Response : string -> string -> Type
+```
+to this
+```
+logic type request : string -> Type
+logic type response : string -> string -> Type
+```
