@@ -4,7 +4,7 @@ F\*'s code extraction facility---this is invoked using the command line
 argument `--codegen OCaml` or `--codegen FSharp`.
 
 The OCaml extractor will produce `<ModuleName>.ml` files for each F*
-module in the code; whereas the F\# version will emit `<ModuleName>.fs`.
+module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These files will be located in the directory specified with `--out`; if no output directory is specified, the files are written out in the current directory.
 
 The extracted code often relies on a support library, providing, for
 example, implementations of various primitive functions provided by
@@ -12,6 +12,10 @@ F\*'s standard library.  The sources for this support library are in
 `lib/fs` (for F\#) and `lib/ml` (for OCaml).  To compile the code
 further and obtain an executable, you will need to link the extracted
 code with the support library.
+
+This means that some modules (e.g. `FStar.List`) should not be extracted (because we provide an optimized implementation written in ML that uses, say, `Batteries`). For that purpose, a `--no-codegen FStar.List` flag should be passed when extracting.
+
+To simplify things, a generic Makefile is provided in `ulib/ml/Makefile.include`; it provides a pre-set invocation of `fstar` where all the `--no-codegen` flags have been added. Furthermore, to speed up build times,  `make -C lib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts, rather than copying `ml` files. The `examples/hello` directory provides an example.
 
 Several examples of how this process works can be found in the repository. 
 
@@ -36,8 +40,8 @@ Several examples of how this process works can be found in the repository.
     `ffi.fsi`) and target `ocaml` compiles the extracted code
     providing concrete implementations of those interfaces.
 
+**Advanced**:
 
-TODO: explain codegen and codegen lib flags
-https://github.com/FStarLang/FStar/issues/374
+By default, `Foo.Bar.fst` gets extracted as a module `Foo_Bar.ml`; _references_ to `Foo.Bar` become ML references to `Foo_Bar`. If you provide an F* model for `Foo.Bar` (via an .fsti only), then there will be no `Foo_Bar.ml` generated, you're expected to provide your own realization. So far, so good.
 
-Note: `make -C lib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts.
+It may be the case that you have both `Foo.Bar.fsti` and `Foo.Baz.fsti`, both of which are related to each other. In order to simplify your life, `--codegen-lib Foo` will ensure that _references_ to `Foo.Bar` and `Foo.Baz` are extracted as references to `Foo.Bar` (instead of `Foo_Bar`) and `Foo.Baz` (instead of `Foo_Baz`), so that you can use OCaml's module system to encapsulate your realized modules.
