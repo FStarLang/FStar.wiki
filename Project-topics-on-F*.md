@@ -1,4 +1,4 @@
-## A list of hot topics for Inria, Paris (from fall 2015) ##
+## A list of hot research topics for Inria, Paris (from fall 2015) ##
 
 http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2016/fstar.pdf
 
