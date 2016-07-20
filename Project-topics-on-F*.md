@@ -50,6 +50,13 @@ other systems, if available.
 - Update Nik has now a version of this in:
 https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.fst
 
+## Verification of stateful programs: Schorr-Waite ##
+
+https://www.cs.cornell.edu/courses/cs312/2007fa/lectures/lec21-schorr-waite.pdf
+
+"The Schorr-Waite algorithm is the first mountain that any formalism for pointer aliasing should climb"
+(Bornat).
+
 ## QuickStar ##
 - QuickStar = [QuickChick] for F*
 - would be interesting only to the extent we can get better automation using the SMT solver
