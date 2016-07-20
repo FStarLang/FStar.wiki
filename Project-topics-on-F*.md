@@ -1,4 +1,4 @@
-## A list of hot topics for Inria, Paris ##
+## A list of hot topics for Inria, Paris (from fall 2015) ##
 
 http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2016/fstar.pdf
 
@@ -53,6 +53,7 @@ https://github.com/FStarLang/FStar/blob/master/examples/algorithms/unification.f
 
 ## Verification of stateful programs: Schorr-Waite ##
 
+http://sci-hub.bz/10.1007/BF00289068
 https://www.cs.cornell.edu/courses/cs312/2007fa/lectures/lec21-schorr-waite.pdf
 
 "The Schorr-Waite algorithm is the first mountain that any formalism for pointer aliasing should climb"
