@@ -41,6 +41,7 @@ only quick sort)
 - http://www.verifythis.org -- simple
 - http://vscomp.org/wp-content/uploads/2013/04/newproblems1.pdf -- complex
 - https://vacid.codeplex.com/
+- there is a project at Inria on comparing different verifiers (don't remember the name, but Arthur Charguéraud and Francois Pottier are involved)
 For these it might even be interesting to compare with solutions in
 other systems, if available.
 
