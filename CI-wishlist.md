@@ -1,0 +1,7 @@
+- DONTBUILD in the commit message doesn't trigger a rebuild
+- trigger other rebuilds; if F* is updated, double-check that Kremlin and mitls-fstar are not affected
+- performance regressions over time with graphs
+- regenerate hints if the number of failed hints goes above a certain threshold
+- post build log to Slack as an attachment in case of a failure
+- (ideally) receive push notifications from GitHub instead of actively polling
+- branches without a .travis.yml file are not built
