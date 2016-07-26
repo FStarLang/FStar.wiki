@@ -34,3 +34,8 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### List of project topics on F*
 
 * [[Project-topics-on-F*]]
+
+
+### Notes
+
+* [[CI wishlist]]
