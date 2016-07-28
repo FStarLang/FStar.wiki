@@ -26,12 +26,19 @@ It's not very clear to me why the left-hand side uses `Plus` vs. `Addition` in t
 
 Since F* uses a unified syntax, where types and terms are on the same level, this means that arrows, conjunctions and disjunctions can now appear alongside regular terms. Here's an extended reference:
 
-- **`==>`** left
-- **`->`** left
-- **`\/`** left
-- **`/\`** left
-- **`! ~ ?`** prefix, left
-- **etc.** (see rest of StackOverflow post).
+- **`==>`** infix, left
+- **`->`** infix, left
+- **`\/`** infix, left
+- **`/\`** infix, left
+- **`! ~ ?`** prefix,
+- **`|`** infix, left
+- **`&`** infix, left
+- **`=, <, >`** infix, left
+- **`$`** infix, left
+- **`@, ^`** infix, right
+- **`+, -`** infix, left
+- **`*, /, %`** infix, left
+- **`**`** infix, left
 
 The only exception is `let x: t = e` (and `type t = e`): to avoid shift/reduce conflicts, `t` may be an arrow, or anything  that has the precedence of `infix1` or above.
 
