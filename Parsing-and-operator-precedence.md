@@ -26,12 +26,12 @@ It's not very clear to me why the left-hand side uses `Plus` vs. `Addition` in t
 
 Since F* uses a unified syntax, where types and terms are on the same level, this means that arrows, conjunctions and disjunctions can now appear alongside regular terms. Here's an extended reference:
 
-** ==> ** left
-** -> ** left
-** \/ ** left
-** /\ ** left
-** ! ~ ? ** prefix, left
-** etc. ** (see rest of StackOverflow post).
+- **`==>`** left
+- **`->`** left
+- **`\/`** left
+- **`/\`** left
+- **`! ~ ?`** prefix, left
+- **etc.** (see rest of StackOverflow post).
 
 The only exception is `let x: t = e` (and `type t = e`): to avoid shift/reduce conflicts, `t` may be an arrow, or anything  that has the precedence of `infix1` or above.
 
@@ -41,10 +41,10 @@ The array, string assignment and dereference operators of OCaml are modeled as r
 
 Any code that contains an expression of the form `e1.[e2] <- e3` is desugared as a a call to the operator `.[]<-`. Please note that `.(` and `.[` are _one token_ (instead of two, say, in OCaml). This is due to obscure conflicts in the grammar... This means that `forall (x: t).( ... )` no longer works! You need to insert a space between the `.` and the `(`.
 
-**`e1.(e2) <- e3`** is desugared as a reference to `op_String_Assignment`
-**`e1.[e2] <- e3`** is desugared as a reference to `op_Array_Assignment`
-**`e1.(e2)`** is desugared as a reference to `op_String_Access`
-**`e1.[e2]`** is desugared as a reference to `op_Array_Access`
+- **`e1.(e2) <- e3`** is desugared as a reference to `op_String_Assignment`
+- **`e1.[e2] <- e3`** is desugared as a reference to `op_Array_Assignment`
+- **`e1.(e2)`** is desugared as a reference to `op_String_Access`
+- **`e1.[e2]`** is desugared as a reference to `op_Array_Access`
 
 Example:
 
