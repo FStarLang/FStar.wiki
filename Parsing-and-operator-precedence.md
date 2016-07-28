@@ -24,7 +24,7 @@ It's not very clear to me why the left-hand side uses `Plus` vs. `Addition` in t
 
 ## Precedence
 
-Since F* uses a unified syntax, where types and terms are on the same level, this means that arrows, conjunctions and disjunctions can now appear alongside regular terms. Here's an extended reference:
+Since F* uses a unified syntax, where types and terms are on the same level, this means that arrows, conjunctions and disjunctions can now appear alongside regular terms. Here's the precedence, arity and associativity of various operators. `==>` binds looser, `**` binds tighter.
 
 - **`==>`** infix, left
 - **`->`** infix, left
