@@ -70,4 +70,8 @@ let test =
   buf.(15ul) <- false
 ```
 
-Note: you cannot do `let (.()<-)` because `.()<-` is not a valid sequence of operator characters. So, use the `op_*` form.
+**Note:** you cannot do `let (.()<-)` because `.()<-` is not a valid sequence of operator characters. So, use the `op_*` form.
+
+## Precedence of array assignment operators
+
+Assignment operators sit at the precedence level of statements, which bind looser than expressions. This means that you cannot use `h.[x] <- e` in an expression, for instance, if you overload `op_String_Assignment` to represent functional updates of the heap in a specification. In practice, you'll have to write `(ensures (h' == (h.[x] <- e)))`. This is unlike OCaml, where you can write the (not very useful) `() = e1.[e2] <- e3`.
