@@ -51,10 +51,10 @@ The array, string assignment and dereference operators of OCaml are modeled as r
 
 Any code that contains an expression of the form `e1.[e2] <- e3` is desugared as a a call to the operator `.[]<-`. Please note that `.(` and `.[` are _one token_ (instead of two, say, in OCaml). This is due to obscure conflicts in the grammar... This means that `forall (x: t).( ... )` no longer works! You need to insert a space between the `.` and the `(`.
 
-- **`e1.(e2) <- e3`** is desugared as a reference to `op_String_Assignment`
-- **`e1.[e2] <- e3`** is desugared as a reference to `op_Array_Assignment`
-- **`e1.(e2)`** is desugared as a reference to `op_String_Access`
-- **`e1.[e2]`** is desugared as a reference to `op_Array_Access`
+- **`e1.(e2) <- e3`** is desugared as a reference to `op_Array_Assignment`
+- **`e1.[e2] <- e3`** is desugared as a reference to `op_String_Assignment`
+- **`e1.(e2)`** is desugared as a reference to `op_Array_Access`
+- **`e1.[e2]`** is desugared as a reference to `op_String_Access`
 
 Example:
 
