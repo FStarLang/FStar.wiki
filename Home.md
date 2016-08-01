@@ -14,6 +14,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Qualifiers-for-definitions-and-declarations]]
 * [[Migrating-code-to-use-the---universes-mode-(particularly,-as-related-to-mitls-fstar)]]
 * [[Parsing and operator precedence]]
+* [[Machine integers]]
 
 ### Tips and tricks when using F★
 
