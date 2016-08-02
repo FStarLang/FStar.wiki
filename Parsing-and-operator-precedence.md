@@ -24,7 +24,7 @@ It's not very clear to me why the left-hand side uses `Plus` vs. `Addition` in t
 
 ## Infix function application
 
-We support syntax à la Haskell where `` `f` `` is an infix application of function `f` (e.g. ``e `f` e'`).
+We support syntax à la Haskell where `` `f` `` is an infix application of function `f` (e.g. ``e `f` e'``).
 
 ## Precedence
 
