@@ -20,7 +20,7 @@ All those modules have similar structures and expose the same operators:
 - a `size` predicate which specifies the range of mathematical integer values that can be encoded on the machine integer.
 - a `val (u)int_to_t: x:t{size x n} -> Tot t` function that converts a mathematical integer to a machine integer encoding that value.
 - the `max_int n` and `min_int n` values define the maximum and minimum values that can be represented by the machine integers of the given module. (e.g. `-128` and `127` for shorts).
-- [`add`|`sub`|`mul`] operators are **strictly non-overflowing** addition, subtraction and multiplication, which means that the proof system check the absence of overflows before typechecking.
+- [`add`|`sub`|`mul`] operators are **strictly non-overflowing** addition, subtraction and multiplication, which means that the proof system checks the absence of overflows before typechecking.
 - [`add`|`sub`|`mul`]`_mod` are addition, subtraction and multiplication with **wrapping** semantics.
 - [`add`|`sub`|`mul`]`_underspec` are **underspecified non-overflowing** addition, subtraction and multiplication, which means that if the proof system cannot assert the absence of overflows, the result of the operation will be undefined.
 - `div` and `rem` are the division and the remainder. For signed integers, those are the **flooring division** and the **signed remainder** and NOT the respective euclidian versions.
