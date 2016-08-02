@@ -22,6 +22,10 @@ let op_Plus_Plus = op_Addition
 
 It's not very clear to me why the left-hand side uses `Plus` vs. `Addition` in the right-hand side, so... probably better off using the OCaml-style syntax.
 
+## Infix function application
+
+We support syntax à la Haskell where `` `f` `` is an infix application of function `f` (e.g. ``e `f` e'`).
+
 ## Precedence
 
 Since F* uses a unified syntax, where types and terms are on the same level, this means that arrows, conjunctions and disjunctions can now appear alongside regular terms. Here's the precedence, arity and associativity of various operators. `==>` binds looser, `**` binds tighter.
