@@ -39,6 +39,7 @@ Since F* uses a unified syntax, where types and terms are on the same level, thi
 - **`@, ^`** infix, right
 - **`+, -`** infix, left
 - **`*, /, %`** infix, left
+- **`` `foo` ``, `` `M.bar` ``** infix, left ← syntax for infix application of functions
 - <b>`**`</b> infix, left
 
 The only exception is `let x: t = e` (and `type t = e`): to avoid shift/reduce conflicts, `t` may be an arrow, or anything  that has the precedence of `infix1` or above.
