@@ -17,7 +17,8 @@ substitution and deBruijn indices; the largest clean thing we have in
 this style is a proof of [lambda-omega].
 Other than System-F-sub, other calculi one could try to formalize
 could include dependently typed languages for instance: starting with
-LF and CC, and maybe even try to get to CiC.
+LF and CC, and maybe even try to get to CC-omega and CiC.
+Also a generic formalization of pure type systems would be great
 
 [POPLMark challenge]: https://www.seas.upenn.edu/~plclub/poplmark/
 [System F-omega]: https://github.com/FStarLang/FStar/blob/master/examples/metatheory/f-omega.fst
