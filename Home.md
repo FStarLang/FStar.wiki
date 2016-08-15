@@ -31,7 +31,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Proposals
 
 * [[Top-level effects]]
-* [[HasEq-predicate-for-inductive-types]]
+* [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
 
 ### List of project topics on F*
 
