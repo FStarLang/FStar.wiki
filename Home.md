@@ -15,6 +15,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Migrating-code-to-use-the---universes-mode-(particularly,-as-related-to-mitls-fstar)]]
 * [[Parsing and operator precedence]]
 * [[Machine integers]]
+* [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
 
 ### Tips and tricks when using F★
 
@@ -31,7 +32,6 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Proposals
 
 * [[Top-level effects]]
-* [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
 
 ### List of project topics on F*
 
