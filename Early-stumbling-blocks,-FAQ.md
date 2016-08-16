@@ -12,4 +12,6 @@ Add the following line to your `.emacs`.
 (setq fstar-subp-prover-args '("--include" "<your-path>"))
 ```
 
-Note that under cygwin, `fstar` is a windows program and expects windows pathnames. 
+Note that under cygwin, `fstar` is a windows program and expects windows pathnames. See [fstar-subp-prover-args] for more documentation.
+
+[fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
