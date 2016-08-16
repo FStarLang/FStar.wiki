@@ -1,5 +1,9 @@
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
+### FStar gives me a confusing error message. What can I do? 
+
+This will happen quite often. Don't PANIC. Often re-compiling fstar will help.
+
 ### Which editor should I use?
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
@@ -17,3 +21,5 @@ Note that under cygwin, `fstar` is a windows program and expects windows pathnam
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
 
 ### fstar-mode gives error me3ssage "F*: subprocess exited". What shall I do?
+
+The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
