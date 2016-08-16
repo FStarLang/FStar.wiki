@@ -3,3 +3,13 @@
 ### Which editor should I use?
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
+
+### How can I include non-standard libraries when using fstar-mode?
+
+Add the following line to your `.emacs`.
+
+```
+(setq fstar-subp-prover-args '("--include" "<your-first-path>" "--include" "<<your-second-path>"))
+```
+
+Note that under cygwin, fstar is a windows program and expects windows pathnames. 
