@@ -23,6 +23,8 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 ### Tips and tricks when using F★
 
+* [[Hints (or how to replay verification in milliseconds instead of minutes)]]
+* [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Editor-support-for-F*]]
 * [[Options-that-can-be-changed-in-the-middle-of-a-file]]
