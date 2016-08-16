@@ -110,7 +110,7 @@ This page describes the user-facing side of Dijkstra Monads for Free, i.e. how t
 
 The paper describes in §4 the definition language DM. Specifically, DM features τ-arrows that indicate monadic computations, and n-arrows that indicate regular computations. 
 
-We embed DM in the existing syntax of F*. DM terms are first type-checked by F* for consistency and well-formedness. Then, they are re-checked by a standalone bidirectional type-checker that interprets them as terms in DM, and performs the *-translation and elaboration (see `src/typechecker/dmff.fs`).
+We embed DM in the existing syntax of F*. DM terms are first type-checked by F★ for consistency and well-formedness. Then, they are re-checked by a standalone bidirectional type-checker that interprets them as terms in DM, and performs the *-translation and elaboration (see `src/typechecker/dmff.fs`).
 
 In order to indicate τ-arrows, a special monad (an alias for `Tot`) is defined in `prims.fst`:
 
