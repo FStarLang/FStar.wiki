@@ -1,3 +1,5 @@
+## Sales pitch
+
 Previously, in order to define a new effect, you had to do:
 
 ```
@@ -102,4 +104,91 @@ reifiable reflectable new_effect_for_free {
 
 (see `examples/dm4free`).
 
-This page describes the user-facing side of Dijkstra Monads for Free, i.e. how to actually use it from within F*. This is still experimental!
+This page describes the user-facing side of Dijkstra Monads for Free, i.e. how to actually use it from within F*. This is still experimental! Please make sure you have read the [companion paper](http://research.microsoft.com/en-us/um/people/nswamy/papers/dm4f.pdf) first.
+
+## Embedding the definition language in F*
+
+The paper describes in §4 the definition language DM. Specifically, DM features τ-arrows that indicate monadic computations, and n-arrows that indicate regular computations. 
+
+We embed DM in the existing syntax of F*. DM terms are first type-checked by F* for consistency and well-formedness. Then, they are re-checked by a standalone bidirectional type-checker that interprets them as terms in DM, and performs the *-translation and elaboration (see `src/typechecker/dmff.fs`).
+
+In order to indicate τ-arrows, a special monad (an alias for `Tot`) is defined in `prims.fst`:
+
+```
+effect M (a:Type) = Tot a
+```
+
+since effects can only appear on the right-hand side of an arrow, a τ-arrow is simply an arrow whose return computation is in `M`.
+
+```
+let st (h: Type) (a: Type) =
+  h -> M (a * h)
+```
+
+For terms to be successfully type-checked by the DMFF type-checker, they must be fully annotated, and properly curried. This works:
+
+```
+val return_st: h:Type -> a:Type -> x:a -> st h a
+let return_st h a x = fun s -> x, s
+```
+
+this most likely won't, because there's no `M` anywhere that indicates where the monadic effect is meant to take place.
+
+```
+let return_st h a x s = x, s
+```
+
+### `bind`s and `return`s
+
+The bidirectional type-checker needs to know what is a `bind` and what is a `return` in order to accurately compute the *-translation and elaboration of monadic combinators. We use `M t` to denote an expression whose type is a monadic computation of type `t`. We use `N t` to denote an expression whose type is a non-monadic computation `t`.
+
+The judgement is of the form `e -> M t, e'`, meaning that `e` is _inferred_ to have type `M t`, and interpreted as `e'`, a term that has explicit `bind`s and `return`s. The other judgement is `e <- M t, e'`, meaning that `e` is _checked_.
+
+The two essential typing rules are as follows:
+
+```
+LET
+
+e1 -> M t1, e1
+e2 <- M t2, e2
+--------------------------------------------
+let x = e1 in e2 -> M t2, bind e1 to x in e2 
+
+e -> N t, e
+------------------
+e <- M t, return e
+```
+
+In plain English: let-binding an expression that returns an `M` is interpreted as a `bind`; `return`s are inserted as needed to make the continuation of a let-binding a monadic expression too.
+
+As an example, this term:
+
+```
+val bind_st: h:Type -> a:Type -> b:Type -> f:st h a -> g:(a -> st h b) -> st h b
+let bind_st h a b f g = fun s0 ->
+  let tmp = f s0 in 
+  let x, s1 = tmp in
+  g x s1
+```
+
+is interpreted as
+
+```
+val bind_st: h:Type -> a:Type -> b:Type -> f:st h a -> g:(a -> st h b) -> st h b
+let bind_st h a b f g = fun s0 ->
+  bind f s0 to tmp in
+  let x, s1 = tmp in
+  return (g x s1)
+```
+
+note that the interpretation inserts `return` at depth; an alternate, less elegant choice, would've been to intepret this as:
+
+```
+val bind_st: h:Type -> a:Type -> b:Type -> f:st h a -> g:(a -> st h b) -> st h b
+let bind_st h a b f g = fun s0 ->
+  bind f s0 to tmp in
+  return (let x, s1 = tmp in
+    g x s1)
+```
+
+Please note that the scrutinee of a match does **not** get the bind-insertion treatment. This means that the bidirectional type-checker will not pick up a `bind` in `let x, y = e in` because it really is `match e with | x, y ->`!
