@@ -2,6 +2,10 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 [F* tutorial]: https://www.fstar-lang.org/tutorial/
 
+### Beginners guide ###
+
+* [[Early stumbling blocks, FAQ]]
+
 ### Structuring your project; modularity, extraction
 
 * [[Dealing-with-F★-dependencies]]
