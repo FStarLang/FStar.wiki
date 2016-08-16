@@ -9,7 +9,7 @@ It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is th
 Add the following line to your `.emacs`.
 
 ```
-(setq fstar-subp-prover-args '("--include" "<your-first-path>" "--include" "<<your-second-path>"))
+(setq fstar-subp-prover-args '("--include" "<your-path>"))
 ```
 
 Note that under cygwin, fstar is a windows program and expects windows pathnames. 
