@@ -15,3 +15,5 @@ Add the following line to your `.emacs`.
 Note that under cygwin, `fstar` is a windows program and expects windows pathnames. See [fstar-subp-prover-args] for more documentation.
 
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
+
+### fstar-mode gives error me3ssage "F*: subprocess exited"
