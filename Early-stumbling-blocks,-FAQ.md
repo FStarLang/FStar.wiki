@@ -32,6 +32,6 @@ See [fstar-subp-prover-args] for more documentation.
 
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
 
-### fstar-mode gives error me3ssage "F*: subprocess exited". What shall I do?
+### fstar-mode gives error message "F*: subprocess exited". What shall I do?
 
 The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
