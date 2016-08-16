@@ -192,3 +192,9 @@ let bind_st h a b f g = fun s0 ->
 ```
 
 Please note that the scrutinee of a match does **not** get the bind-insertion treatment. This means that the bidirectional type-checker will not pick up a `bind` in `let x, y = e in` because it really is `match e with | x, y ->`!
+
+## Elaboration of other effect combinators
+
+See `src/typechecker/dmff.fs`. Most importantly, you can use the following names after the effect has been defined:
+- `STATE.pre`, `STATE.post`, `STATE.wp`: extracted from the CPS'd version of `repr`
+- `STATE.repr`: the elaborted version of `repr` with a full type that mentions its `wp`
