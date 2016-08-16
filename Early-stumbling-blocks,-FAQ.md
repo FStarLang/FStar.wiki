@@ -2,7 +2,7 @@
 
 ### FStar gives me a confusing error message. What can I do? 
 
-This will happen quite often. Don't PANIC. Often re-compiling fstar will help.
+This will happen quite often. Don't PANIC. Often making sure that you re-compiled `fstar` after a pull will help.
 
 ### Which editor should I use?
 
