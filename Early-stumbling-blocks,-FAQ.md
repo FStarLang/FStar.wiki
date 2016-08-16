@@ -6,7 +6,7 @@ This will happen quite often. Don't PANIC. Often making sure that you re-compile
 
 Here is a, not necessarily representative example:
 ```
-$ fstar sha1.fst
+$ fstar <some-fst-file>
 E:\FStar\bin\..\ulib\prims.fst(628,14-628,14) : Error
 Syntax error: Failure("unexpected char")
 ```
