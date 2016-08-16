@@ -10,7 +10,9 @@ module Y: I
 // contents of module Y
 ```
 
-Any reference to `Y` from another module will figure out that `Y` has been ascribed to `I`, and will amount to "seeing" just `I`, not the implementation of `Y`.
+**Semantics**: `fstar Y.fst` will check the *interleaving* of `Y.fst` and `I.fsti`.
+
+Any reference to `Y` from another module will figure out that `Y` has been ascribed to `I`; such a reference "sees" `I`, not the implementation of `Y`.
 
 ### Parameterizing `F` over a module `X` satisfying `I`
 
@@ -19,7 +21,9 @@ Any reference to `Y` from another module will figure out that `Y` has been ascri
 module F(X: I)
 ```
 
-`X` is a name, `I` is a reference to `I.fsti`. This is desugared to:
+`X` is a name, `I` is a reference to `I.fsti`.
+
+**Semantics**: this is desugared to
 
 ```
 module F
@@ -33,7 +37,7 @@ module X = I
 module M = F(Y)
 ```
 
-this desugars to:
+**Semantics**: this desugars to
 
 ```
 module M
