@@ -16,4 +16,4 @@ Note that under cygwin, `fstar` is a windows program and expects windows pathnam
 
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
 
-### fstar-mode gives error me3ssage "F*: subprocess exited"
+### fstar-mode gives error me3ssage "F*: subprocess exited". What shall I do?
