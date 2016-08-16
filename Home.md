@@ -38,6 +38,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Proposals
 
 * [[Top-level effects]]
+* [[Cheap functors]]
 
 ### List of project topics on F*
 
