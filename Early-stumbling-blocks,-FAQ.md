@@ -20,7 +20,7 @@ Note that under cygwin, `fstar` is a windows program and expects windows pathnam
 ```
 (setq fstar-subp-prover-args '("--include" "E:\\FStar\\ucontrib\\Platform\\fst")
 ```
-('\\' is used to escape a Windows pathname.) 
+('\\\\' is used to escape a Windows pathname.) 
 See [fstar-subp-prover-args] for more documentation.
 
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
