@@ -4,6 +4,13 @@
 
 This will happen quite often. Don't PANIC. Often making sure that you re-compiled `fstar` after a pull will help.
 
+Here is a, not necessarily representative example:
+```
+$ fstar sha1.fst
+E:\FStar\bin\..\ulib\prims.fst(628,14-628,14) : Error
+Syntax error: Failure("unexpected char")
+```
+
 ### Which editor should I use?
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
