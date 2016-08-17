@@ -12,7 +12,7 @@ module Y: I
 
 **Semantics**: `fstar Y.fst` will check the *interleaving* of `Y.fst` and `I.fsti`.
 
-Any reference to `Y` from another module will figure out that `Y` has been ascribed to `I`; such a reference "sees" `I`, not the implementation of `Y`.
+Any reference to `Y` from another module will figure out that `Y` has been ascribed to `I`; such a reference "sees" `I`, not the implementation of `Y`. (**JP**: dubious)
 
 ### Parameterizing `F` over a module `X` satisfying `I`
 
@@ -50,4 +50,22 @@ or more prosaically:
 module M
 module X = Y
 // contents of F
+```
+
+### Use-case of several interfaces K ⊆ J ⊆ I
+
+```
+module Y: K
+```
+
+(check that it implements the most precise interface)
+
+Then, this just performs an interleaving, provided that (and this is unchecked) `I`, `J` and `K` are a succession of refinements:
+
+```
+module F(X: I)
+```
+
+```
+module M = F(Y)
 ```
