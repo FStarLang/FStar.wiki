@@ -35,3 +35,9 @@ See [fstar-subp-prover-args] for more documentation.
 ### fstar-mode gives error message "F*: subprocess exited". What shall I do?
 
 The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
+
+### I get an error complaining about two types being different that look the same in the error message
+
+E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"
+
+Use `--print_universes` and `--print_implicits` options to see hidden differences.
