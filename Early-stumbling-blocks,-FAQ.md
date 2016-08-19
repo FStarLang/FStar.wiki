@@ -36,7 +36,7 @@ See [fstar-subp-prover-args] for more documentation.
 
 The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
 
-### I get an error complaining about two types being different that look the same in the error message
+### How to debug an error message complaining about two types being different that look the same in the error message?
 
 E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"
 
