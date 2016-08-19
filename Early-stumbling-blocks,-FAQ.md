@@ -38,6 +38,6 @@ The first thing to try is running `fstar <file-name>` in a terminal to see wheth
 
 ### How to debug an error message complaining about two types being different that look the same in the error message?
 
-E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"
+E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"`
 
 Use `--print_universes` and `--print_implicits` options to see hidden differences.
