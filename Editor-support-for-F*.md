@@ -36,15 +36,9 @@ variable:
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
 
-#### Atom
+More documentation here:
+https://github.com/FStarLang/fstar-mode.el/blob/master/README.md
 
-The [Atom] package for F* supports
-syntax highlighting via [atom-fstar] and (Proof General style)
-interactive development via [fstar-interactive].
-
-[Atom]: https://atom.io/
-[atom-fstar]: https://github.com/FStarLang/atom-fstar
-[fstar-interactive]: https://github.com/FStarLang/fstar-interactive
 
 #### Vim
 
@@ -53,3 +47,13 @@ development and syntax highlighting.
 
 [Vim]: http://www.vim.org/
 [VimFStar]: https://github.com/FStarLang/VimFStar
+
+#### Atom (discontinued?)
+
+The [Atom] package for F* supports
+syntax highlighting via [atom-fstar] and (Proof General style)
+interactive development via [fstar-interactive].
+
+[Atom]: https://atom.io/
+[atom-fstar]: https://github.com/FStarLang/atom-fstar
+[fstar-interactive]: https://github.com/FStarLang/fstar-interactive
