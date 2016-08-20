@@ -30,7 +30,7 @@ If `fstar.exe` is not already in your path, set the `fstar-executable`
 variable:
 
 ```elisp
-(set-default fstar-executable "path-to-fstar.exe")
+(setq-default fstar-executable "path-to-fstar.exe")
 ```
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
