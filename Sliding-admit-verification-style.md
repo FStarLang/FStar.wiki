@@ -1,4 +1,4 @@
-When faced with a big function with a difficult post condition that itself may make multiple calls to other functions with pre-conditions the following is a somewhat interactive way to make incremental progress:
+When faced with a big function with a difficult post-condition that itself may make multiple calls to other functions with pre-conditions the following is a somewhat interactive way to make incremental progress:
 
 ```
 val difficult_function: input -> o:output{conjunct1 i o /\ conjunct2 io}
@@ -11,3 +11,21 @@ let difficult_function i =
   let o = tn in
   o
 ```
+
+Instead of searching through the whole function which pre-condition or part of the post-condition is failing, you can put an admit what you believe would still succeed, e.g.,
+
+```
+let difficult_function i =
+  let t1 = function1 i in
+  admit()
+```
+
+If at that point you can already express parts of the post-condition, you can also express them using `assert`, e.g.,
+```
+let difficult_function i =
+  let t1 = function1 i in
+  assert(conjunct1 i t1);
+  admit()
+```
+
+Moving your way forward by sliding the `admit()` down through the function. In the emacs `fstar-mode` you can achieve this having two new lines after the `admit()` and using `C-c C-n`.
