@@ -12,7 +12,7 @@ let difficult_function i =
   o
 ```
 
-Instead of searching through the whole function which pre-condition or part of the post-condition is failing, you can put an admit what you believe would still succeed, e.g.,
+Instead of searching through the whole function to determine which pre-condition or part of the post-condition is failing, you can put an admit what you believe would still succeed, e.g.,
 
 ```
 let difficult_function i =
