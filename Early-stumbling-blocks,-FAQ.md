@@ -41,3 +41,12 @@ The first thing to try is running `fstar <file-name>` in a terminal to see wheth
 E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"`
 
 Use `--print_universes` and `--print_implicits` options to see hidden differences.
+
+### I get an error complaining about `projectee`'s. What should I do?
+
+```
+Expected expression of type "(Module.entry (Module.property(Module.Entry.elem1 projectee)))";
+got expression "elem2" of type "(Module.entry (Module.property elem1))"
+```
+
+You can use " --__temp_no_proj Module" to disable the creation of `projectee`'s. 
