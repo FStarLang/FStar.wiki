@@ -44,6 +44,8 @@ Use `--print_universes` and `--print_implicits` options to see hidden difference
 
 ### I get an error complaining about `projectee`'s. What should I do?
 
+This is a temporal workaround. Please remove this QaA entry once it is no longer needed.
+
 ```
 Expected expression of type "(Module.entry (Module.property(Module.Entry.elem1 projectee)))";
 got expression "elem2" of type "(Module.entry (Module.property elem1))"
