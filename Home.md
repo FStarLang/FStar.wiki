@@ -35,6 +35,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Bootstrap-process-of-F★-(the-gory-details)]]
 * [[Structure-of-the-F*-sources-(partially-outdated)]]
 * [[The-many-Makefile-targets]]
+* [[Editing files in the library]]
 
 ### Proposals
 
