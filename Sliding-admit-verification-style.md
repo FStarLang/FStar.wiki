@@ -29,3 +29,18 @@ let difficult_function i =
 ```
 
 Moving your way forward by sliding the `admit()` down through the function. In the emacs `fstar-mode` you can achieve this having two new lines after the `admit()` and using `C-c C-n`.
+
+**JP**: or, you put the cursor right after the `admit()` and use `C-c C-<Enter>`.
+
+**Note:** F★ is not guaranteed to return SMT failures in order! So, if you do:
+
+```
+val difficult_function: input -> o:output{conjunct1 i o /\ conjunct2 io}
+
+let difficult_function i =
+  ... stuff ...
+  assert (something that should hold true here);
+  ... more stuff ...
+```
+
+then you SHALL NOT assume that your `assert` succeeded. That's precisely why you have to use the "sliding admit" technique.
