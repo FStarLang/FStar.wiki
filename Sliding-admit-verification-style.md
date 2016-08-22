@@ -43,4 +43,4 @@ let difficult_function i =
   ... more stuff ...
 ```
 
-then you SHALL NOT assume that your `assert` succeeded. That's precisely why you have to use the "sliding admit" technique.
+and you get an error talking about the post-condition, then you SHALL NOT assume that your `assert` succeeded. That's precisely why you have to use the "sliding admit" technique.
