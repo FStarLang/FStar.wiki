@@ -5,7 +5,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Beginners guide ###
 
 * [[Early stumbling blocks, FAQ]]
-* [[Sliding `admit();` style of verification]]
+* [[Sliding admit verification style]]
 
 ### Structuring your project; modularity, extraction
 
