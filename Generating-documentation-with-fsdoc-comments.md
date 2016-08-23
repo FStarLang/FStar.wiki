@@ -6,7 +6,7 @@ Fsdoc comments start with `(**` and have restrictions on where they can appear i
 * otherwise, the fsdoc comment is attached to the following top-level declaration (most commonly, a `type`, `val`, `let`, or `module` declaration)
 * fsdoc comments may appear in a few other places at a finer granularity than top-level declaration. This includes:
   1. Fields of a record type declaration: `type r = {(** field A *)a:int; (** field B *)b:bool;}`
-  2. Variants of an algebraic types: `type t (a:Type0) = | (** Empty *) Nil | (** Constructor *) Cons: a -> t a -> t a`
+  2. Variants of an algebraic type: `type t (a:Type0) = | (** Empty *) Nil | (** Constructor *) Cons: a -> t a -> t a`
   3. Individual declarations in a mutually-recursive bundle, e.g. `(** a is boring *) type a = int (** b is cool *) and b = bool`
 * **It is a syntax error to place an fsdoc comment anywhere else in the file.**
 
