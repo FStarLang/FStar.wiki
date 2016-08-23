@@ -18,5 +18,5 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
 - Why do we have so much emphasis on `Seq` instead of `List`? Is it for verification reasons, or just because `Seq` organically grew to have more lemmas?
 
 - Some naming inconsistencies:
--- `FStar.TSet` vs `FStar.List.Tot`
--- `FStar.MRef` vs `FStar.Monotonic.RRef` 
+ - `FStar.TSet` vs `FStar.List.Tot`
+ - `FStar.MRef` vs `FStar.Monotonic.RRef` 
