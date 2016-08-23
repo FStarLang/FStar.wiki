@@ -69,3 +69,7 @@ module F(X: I)
 ```
 module M = F(Y)
 ```
+
+## The functor and ST
+
+If we want to use multiple heap models, then each one of them has to define its own reference type. In particular, for hyperheaps, we would need to upgrade to a dependent pair of a reference and the region it lives in. This would be some non-trivial amount of work.
