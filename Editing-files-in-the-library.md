@@ -20,3 +20,4 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
 - Some naming inconsistencies:
  - `FStar.TSet` vs `FStar.List.Tot`
  - `FStar.MRef` vs `FStar.Monotonic.RRef` 
+ - From the names it is not obvious that `FStar.Array` works only with `FStar.Heap` and `FStar.Monotonic.Seq` works only with `FStar.HyperHeap`
