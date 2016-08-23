@@ -6,6 +6,8 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
 - Always annotate your top-level functions with a `val` (because [#517](https://github.com/FStarLang/FStar/issues/517), [#620](https://github.com/FStarLang/FStar/issues/620), [#581](https://github.com/FStarLang/FStar/issues/581)).
 - Always provide the return effect for your functions! The default effect changes in an unpredictable manner; if `FStar.All` is in scope, then the default effect is `ML`, otherwise it is `Tot`. Your file may or may not be parsed with `FStar.All` in scope, depending on the (unspecified) ordering of files performed by the dependency analysis and the criterion below.
 - If your module is in the namespace `FStar`, then it only gets `open Prims` prepended by default. This is not the behavior of files outside of the `FStar` namespace! See [[Dealing with F★ dependencies]] for more information.
+- If your module uses the HyperHeap memory model, then you need to append the .fst file to the list of files in the `HYPERHEAP` variable in `ulib/Makefile`. Otherwise, regression testing will typecheck it using plain Heap and fail.
+
 
 **General recommendations**
 - The naming convention is in flux. Stay tuned for some consensus, hopefully soon.
