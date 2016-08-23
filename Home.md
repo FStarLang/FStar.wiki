@@ -12,7 +12,8 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Dealing-with-F★-dependencies]]
 * [[F★-Interfaces (simple version)]]
 * [[F★ interfaces (split-file, more complicated version)]]
-* [[Executing-F*-code]]
+* [[Generating documentation with fsdoc comments]]
+* [[Executing F* code]]
 
 ### Language design
 
