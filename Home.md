@@ -6,6 +6,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
+* [[Understanding and using fuel]]
 
 ### Structuring your project; modularity, extraction
 
