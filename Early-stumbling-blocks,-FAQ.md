@@ -52,3 +52,14 @@ got expression "elem2" of type "(Module.entry (Module.property elem1))"
 ```
 
 You can use " --__temp_no_proj Module" to disable the creation of `projectee`'s. 
+
+### What to do about inconsistent OCaml object files?
+
+Sometimes OCaml files are inconsistent and need to be deleted, here is an example with its specific solution: 
+
+```
+Error: Files FStar_Mul.cmx and ./prims.cmx
+       make inconsistent assumptions over interface Prims
+```
+
+run `make -C ulib/ml clean` in the F* main directory.
