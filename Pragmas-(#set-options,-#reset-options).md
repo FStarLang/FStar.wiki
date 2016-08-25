@@ -25,7 +25,7 @@ Use `fstar.exe --help` to get a brief description of the behaviour of each optio
 
 Restores the options given originally in the command-line; then adds the options given. It also restarts the SMT solver process.
 
-Although currently, `#reset-options` restarts the Z3 SMT solver process as a side effect. The plan is to decouple this behavior in a separate pragma (e.g. `#reset-solver`).
+Although currently, `#reset-options` restarts the Z3 SMT solver process as a side effect, the plan is to decouple this behavior in a separate pragma (e.g. `#reset-solver`).
 
 
 ### Usage examples
