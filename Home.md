@@ -31,7 +31,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Editor-support-for-F*]]
-* [[Options-that-can-be-changed-in-the-middle-of-a-file]]
+* [[Pragmas (#set-options, #reset-options)]]
 
 ### Hacking on F★ itself!
 
