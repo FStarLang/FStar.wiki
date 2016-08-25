@@ -3,13 +3,6 @@
 Pragmas are directives that are not part of the F★ language proper. They can be used to modify the way the parser and the type checker process the rest of a file.
 
 
-### \#light ["on" | "off"]
-
-Switches between verbose and lightweight F# syntax; `#light` by itself is equivalent to `#light "on"`. Used for source compatibility with F#. See [F# Verbose Syntax](https://docs.microsoft.com/en-us/dotnet/articles/fsharp/language-reference/verbose-syntax).
-
-No real reason why a user would want to use this in an F★ file. 
-
-
 ### \#set-options "{option list}"
 
 Provides a way of overriding options given in the command-line. This is most often used to modify the Z3 timeout setting or the amount of fuel and inversion fuel used to typecheck part of a file. 
@@ -55,3 +48,9 @@ let f x y = ...
 
 See [[Working with files with huge verification times]] for an example of this usage pattern. As an alternative, you should consider using hints to speed up replaying proofs.
 
+
+### \#light ["on" | "off"]
+
+Switches between verbose and lightweight F# syntax; `#light` by itself is equivalent to `#light "on"`. Used for source compatibility with F#. See [F# Verbose Syntax](https://docs.microsoft.com/en-us/dotnet/articles/fsharp/language-reference/verbose-syntax).
+
+No real reason why a user would want to use this in an F★ file. 
