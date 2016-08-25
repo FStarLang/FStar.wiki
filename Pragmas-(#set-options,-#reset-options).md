@@ -48,6 +48,10 @@ let f x y = ...
 
 #reset-options
 ```
+
 ***
+
 `#set-options "--lax"` is useful to focus on parts of a file at a time, and to mark progress when working on restoring full type checking of a file following changes in other modules. For example, when working towards the end of a large file, one may want to set `--lax` at the beginning of the file to skip type checking a large chunk known to verify and then use `#reset-options` to switch back to full type checking at the point one is working on.
+
+See [[Working with files with huge verification times]] for an example of this usage pattern. As an alternative, you should consider using hints to speed up replaying proofs.
 
