@@ -1,5 +1,7 @@
 # A list of recent changes that break backward compatibility
 
+*Please list any other breaking changes you notice here*
+
 * `ulib/ml/hyperheap` has been removed in favour of a unified implementation of `FStar_ST.ml` in `ulib/ml`. 
 Targets which use `make -C ulib/ml hyperheap` will break. Use `make -C ulib/ml` and `ulib/ml/fstarlib.cmxa` instead of `ulib/ml/fstarlib-hyperheap.cmxa`.
 
