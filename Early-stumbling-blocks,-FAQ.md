@@ -1,10 +1,11 @@
 ## Table of Contents ##
 
-  * [Online editor](#FStar-gives-me-a-confusing-error-message.-What-can-I-do?)
+  * [Confusing error message](#confusing-error-message)
 
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
+<div id='confusing-error-message'/>
 ### FStar gives me a confusing error message. What can I do? 
 
 This will happen quite often. Don't PANIC. Often making sure that you re-compiled `fstar` after a pull will help.
