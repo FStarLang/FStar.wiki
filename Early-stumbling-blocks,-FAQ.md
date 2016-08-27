@@ -28,7 +28,7 @@ See also other [Error message: ...](#table-of-content) in table of content.
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
 
-<a name="include-libaries"></a>
+<a name="include-libraries"></a>
 ### How can I include non-standard libraries when using fstar-mode?
 
 Add the following line to your `.emacs`.
