@@ -31,9 +31,9 @@ Several examples of how this process works can be found in the repository.
     `rpc-ml` target providing a way to run a small, verified example
     of remote procedure calls in OCaml (while linking with OpenSSL).
   * `src/ocaml-output` provides a `Makefile` which we use to
-    bootstrap the F\* compiler in OCaml. See [[Bootstrap-process-of-F★-(the-gory-details)]].
+    [bootstrap the F\* compiler in OCaml]. 
   * `src/Makefile` provides a make target `boot-fsharp` which we use
-    to bootstrap the F\* compiler in F\#.
+    to bootstrap the F\* compiler in F\#. See [[Bootstrap-process-of-F★-(the-gory-details)]].
   * `examples/wysteria/Makefile` contains make targets for extracting
     and compiling Wysteria code. Target `codegen` generates code with
     some admitted interfaces (`lib/ordset.fsi`, `lib/ordmap.fsi`, and
