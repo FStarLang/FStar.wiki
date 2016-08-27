@@ -1,3 +1,8 @@
+## Table of Contents ##
+
+  * [Online editor](#FStar-gives-me-a-confusing-error-message.-What-can-I-do?)
+
+
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
 ### FStar gives me a confusing error message. What can I do? 
