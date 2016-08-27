@@ -2,9 +2,9 @@
 
   * [Confusing error message](#confusing-error-message)
   * [Which editor should I use?](#which-editor)
-  * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
-  * [Error message: two types differ but look the same in the error message?][#equal-types-different]
+  * [Error message: two types differ but the same in the error message?](#equal-types-different)
   * [I get an error complaining about `projectee`'s.](#projectee-error)
+  * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
