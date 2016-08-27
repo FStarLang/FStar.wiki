@@ -21,8 +21,7 @@ Syntax error: Failure("unexpected char")
 
 See also [](#)
 
-<div id='which-editor'/>
-### Which editor should I use?
+### Which editor should I use? <a name="which-editor"></a>
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
 
