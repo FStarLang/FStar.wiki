@@ -1,7 +1,7 @@
 ## Table of Contents ##
 
   * [Confusing error message](#confusing-error-message)
-  * [Which editor should I use?(#which-editor)
+  * [Which editor should I use?](#which-editor)
   * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
 
 
