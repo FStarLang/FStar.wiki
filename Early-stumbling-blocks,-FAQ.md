@@ -2,6 +2,7 @@
 
   * [Confusing error message](#confusing-error-message)
   * [Which editor should I use?](#which-editor)
+  * [Include non-standard libraries when using fstar-mode](#include-libraries)
   * [Error message: two types differ but the same in the error message?](#equal-types-different)
   * [Error message: complaining about `projectee`'s.](#projectee-error)
   * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
