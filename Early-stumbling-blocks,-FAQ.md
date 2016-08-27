@@ -3,8 +3,8 @@
   * [Confusing error message](#confusing-error-message)
   * [Which editor should I use?](#which-editor)
   * [Error message: two types differ but the same in the error message?](#equal-types-different)
-  * [I get an error complaining about `projectee`'s.](#projectee-error)
-  * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
+  * [Error message: complaining about `projectee`'s.](#projectee-error)
+  * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
@@ -20,7 +20,7 @@ E:\FStar\bin\..\ulib\prims.fst(628,14-628,14) : Error
 Syntax error: Failure("unexpected char")
 ```
 
-See also [](#)
+See also other [Error message: ...](#table-of-content) in table of content.
 
 <a name="which-editor"></a>
 ### Which editor should I use? 
