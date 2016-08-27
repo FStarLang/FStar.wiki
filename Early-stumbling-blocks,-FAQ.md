@@ -3,11 +3,12 @@
   * [Confusing error message](#confusing-error-message)
   * [Which editor should I use?](#which-editor)
   * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
-
+  * [Error message: two types differ but look the same in the error message?][#equal-types-different]
+  * [I get an error complaining about `projectee`'s.](#projectee-error)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
-<div id='confusing-error-message'/>
+<a name="confusing-error-message"></a>
 ### FStar gives me a confusing error message. What can I do? 
 
 This will happen quite often. Don't PANIC. Often making sure that you re-compiled `fstar` after a pull will help.
@@ -21,10 +22,12 @@ Syntax error: Failure("unexpected char")
 
 See also [](#)
 
-### Which editor should I use? <a name="which-editor"></a>
+<a name="which-editor"></a>
+### Which editor should I use? 
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
 
+<a name="include-libaries"></a>
 ### How can I include non-standard libraries when using fstar-mode?
 
 Add the following line to your `.emacs`.
@@ -42,16 +45,19 @@ See [fstar-subp-prover-args] for more documentation.
 
 [fstar-subp-prover-args]: https://github.com/FStarLang/fstar-mode.el/blob/master/fstar-mode.el#L779
 
+<a name="fstar-mode-error"></a>
 ### fstar-mode gives error message "F*: subprocess exited". What shall I do?
 
 The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
 
+<a name="equal-types-different"></a>
 ### How to debug an error message complaining about two types being different that look the same in the error message?
 
 E.g. `Expected type "(Prims.list entry)"; got type "(Prims.list entry)"`
 
 Use `--print_universes` and `--print_implicits` options to see hidden differences.
 
+<a name="projectee-error"></a>
 ### I get an error complaining about `projectee`'s. What should I do?
 
 This is a temporal workaround. Please remove this QaA entry once it is no longer needed.
