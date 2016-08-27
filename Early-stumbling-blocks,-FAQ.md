@@ -1,6 +1,8 @@
 ## Table of Contents ##
 
   * [Confusing error message](#confusing-error-message)
+  * [Which editor should I use?(#which-editor)
+  * [What to do about inconsistent OCaml object files?](#inconsistent-ocaml-files)
 
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
@@ -17,6 +19,9 @@ E:\FStar\bin\..\ulib\prims.fst(628,14-628,14) : Error
 Syntax error: Failure("unexpected char")
 ```
 
+See also [](#)
+
+<div id='which-editor'/>
 ### Which editor should I use?
 
 It is up to you, see [[Editor-support-for-F*]], but currently [fstar-mode] is the most actively developed.
@@ -59,6 +64,7 @@ got expression "elem2" of type "(Module.entry (Module.property elem1))"
 
 You can use " --__temp_no_proj Module" to disable the creation of `projectee`'s. 
 
+<div id='inconsistent-ocaml-files'/>
 ### What to do about inconsistent OCaml object files?
 
 Sometimes OCaml files are inconsistent and need to be deleted, here is an example with its specific solution: 
