@@ -2,7 +2,7 @@ This describes the simple scenario where `fsti` means "realized module, no code 
 
 ### Interfaces as realized modules
 
-In this scenario, an `.fsti` file is indicates a series of definitions that will be automatically assumed by F*; a `.fsti` file generates no code at extraction-time. You have to provide, say, an OCaml implementation of the specified interface. For instance, `FStar.IO.fsti` generates no code; we provide an OCaml-specific implementation of it in `lib/ml/FStar_IO.ml`.
+In this scenario, an `.fsti` file indicates a series of definitions that will be automatically assumed by F*; a `.fsti` file generates no code at extraction-time. You have to provide, say, an OCaml implementation of the specified interface. For instance, `FStar.IO.fsti` generates no code; we provide an OCaml-specific implementation of it in `lib/ml/FStar_IO.ml`.
 
 ### Digression on realized modules that are modelized in an `fst`
 
