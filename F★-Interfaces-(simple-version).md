@@ -22,11 +22,6 @@ all: $(FSTFILES)
 
 Note: `ulib/ml/Makefile.include` does this for you. Use it! (See `examples/hello`)
 
-If you need to build and verify against hyperheaps, the recursive make invocation should be:
-
-```
-  $(MAKE) -C $(FSTAR_HOME)/lib/ml hyperheap PRIMS_DIR=native_int
-```
 
 ### Modularity and visibility using modifiers in `fst` files
 
