@@ -1,41 +1,69 @@
-The qualifiers that one can use in front of a definition have been overhauled in the universes rewrite; as of 02/11/2016, the behavior described below is the one that corresponds to the `--universes` flag of F★.
+### Qualifiers in F\*
 
-### Type qualifiers in the new universes-F★
+**The `assume` qualifier** declares the existence of element of a particular type. This can be useful for modeling or when declaring the existence of fragments of an incomplete program. 
 
-**The `assume` keyword** binds an existentially-quantified, abstract variable. No further assumptions are made about it. The binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
+The general form is 
 
 ```
-assume type t
 assume val x: t
 ```
 
-**The `new` keyword**, can only be used in conjunction with **`assume`**; it further states that the variable is distinct from all other variables. One can observe the difference by passing `--log-smt-queries` to F★.
+which assumes the existence of an element `x` of the type `t`. Aside from assuming that the type `t` is non-empty, this introduces no further assumptions about `x`.
+
+As a shorthand, one can also write
 
 ```
-assume new type t
-assume new val x: t
+assume type t
 ```
 
-**The `private` keyword** (on a `type` or `let` definition) states that the name will not be bound outside of the current module. This means that the user cannot refer to the type.
+instead of
 
 ```
-module Foo
-
-private type t
-val f: t → ...
+assume val t : Type
 ```
 
-The user, outside of module `Foo`, cannot refer to the type `t`; the type-checker will still refer to it, though, when manipulating the type of `f`.
+In both cases, the binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
 
-**The `abstract` keyword** is mutually exclusive with **`private`**; it hides a definition outside of the current module.
+**The `private` qualifier** states that the name will not be bound outside of the current module. 
 
 ```
 module Foo
+private type t = int
+assume val f: t → Tot int
+```
 
+```
+module Bar
+open Foo
+let g = f 0
+```
+
+The user, outside of module `Foo`, cannot refer to the type `t`; the type-checker will still refer to it, though, when manipulating the type of `f`. As such, a client module can apply `f 0` and the program will type check, since the type-checker knows that `t = int`.
+
+**The `abstract` qualifier**: The qualified name is bound outside the scope of the module, but its definition is hidden. 
+
+As such, given:
+```
+module Foo
+abstract type t = int
+assume val f: t → Tot int
+```
+
+Another module `Bar` can refer to `Foo.t` but cannot rely on its definition as an `int`.
+
+```
+module Bar
+open Foo
+let g = f 0 //fails to type-check
+let h (x:t) = f x //Bar can refer to Foo.t 
+```
+
+In the case of inductively defined types (datatypes), 
+
+```
+module Foo
 abstract type t =
-  | A of u
-
-val f: x:t{is_A x} → ...
+  | A of int
 ```
 
 When outside of module `Foo`, the definition above is equivalent to:
@@ -45,43 +73,41 @@ module Foo
 
 assume type t
 private val A: u → t
-private val is_A: t → bool
+private abstract val is_A: t → bool
+private abstract val A._0: x:t{is_A x} → Tot int
 ```
 
-Here, the type of `f` may refer not only to the type `t`, but also to its projectors/discriminators/constructors. Therefore, the user may not refer to `is_A`, but F★ still will, when manipulating the type of `f`.
+As such, in another module `Bar`, the constructors, projectors and discriminators are not accessible. 
 
-**The `irreducible` keyword** indicates that a definition may never be reduced by F★'s type-normalization mechanism before being handed out to the SMT solver.
+Note:
+If a specific type is modeled in F* one way (e.g. `type array a = ref (Seq.seq a)`) but realized at extraction-time in another way (e.g. `type nonrec 'a array = 'a array`), then the recommended practice is to mark `array a` abstract so that the program does not rely on the definition used for modeling purposes only. Adding the abstract qualifier will also ensure that the type annotations in extracted code only refer to `array a` not to its definition.
 
-This is useful for the classic "trigger pattern":
+**The `irreducible` qualifier** indicates that a definition may never be reduced by F\*'s normalizer nor by the SMT solver. In effect, `irreducible` makes a definition `abstract` immediately, even for the current module. 
+
+This is useful when the type of a variable carries all the information one wishes to reveal about it. Hiding the definition of that variable can improve the performance of the verified.
+
+See, `examples/metatheory/LambdaOmega.fst` for many examples.
+
+**The `unfoldable` qualifier** is the default qualifier on a definition. It states that both F\*'s normalizer and the SMT solver may unfold the definition as needed for type-checking.
+
+**The `inline` qualifier** indicates that a type definition must always be reduced by F\*'s normalizer. This is designed for power users that need specific improvements in verification performance.
+
+A generally useful pattern is to use the `inline` qualifier when defining a higher-order predicate. This will ensure that F\* normalizes any applications of that predicate before passing it to the SMT solver, making the program 'more first-order' for the SMT solver. 
+
+For example, to augment a post-condition in a stateful specification with an invariant, one can write:
 
 ```
-irreducible type trigger (i: int) = true
-
-type lemma = forall (arg: int).{:pattern (trigger arg)} trigger arg ==> ...
-
-let my_proof =
-  cut (trigger 3);
-  ...
+inline let with_inv (#a:Type) (inv:heap -> Type0) (post: (h0:heap -> a -> h1:heap -> Type0)) = 
+  fun h0 res h1 -> inv h0 /\ inv h1 /\ post h0 res h1
 ```
 
-**The `unfoldable` keyword** correspond to the default case.
+And then use
 
-**The `inline` keyword** indicates that a type definition must always be reduced by F★. This is designed for power users that need specific improvements in verification performance.
+```
+x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant (fun h0 () h1 -> h0[x] = h1[x]))
+```
 
-**Note:**
-> If a specific type is modelized in F* one way (e.g. `type array a = Seq.seq a`) but realized at extraction-time in another way (e.g. `type nonrec 'a array = 'a array`), then the only way to make sure `Seq.seq a` does not appear in type annotations in extracted code is to make that type `abstract`.
+**The `new` qualifier** should rarely be used in a typical user program. The form `assume new type t` introduces a fresh element `t : Type`, distinct from all other types already in scope. F\*'s standard libraries use the `new` qualifier to configure F\* with new type constants, e.g., the standard prelude of F\*, `prims.fst`, contains `assume new type int` and `assume new type string` to introduce new type constants. If used carelessly in a user program, the `new` qualifier can easily make your context inconsistent.
 
-**The `noeq` keyword** is related to decidable equality and is described in [[Deriving-hasEq-predicate-for-inductive-types,-and-types-of-equalities-in-F*]]
 
-### Universes vs no universes
-
-As of 02/11/2016, here's the correspondence between the new syntax explained above and the current syntax you get (without the `--universes` flag).
-
-| New syntax | Old (current) syntax |
-|------------|----------------------|
-|     ?      | opaque logic type    |
-|     ?      | opaque type          |
-|     ?      | {val,type} t         |
-|     ?      | assume {type,val} t  |
-|     ?      | abstract {type,val} t|
--------------------------------------
+**The `noeq` and `unopteq` qualifiers** are related to decidable equality and is described in [[Deriving-hasEq-predicate-for-inductive-types,-and-types-of-equalities-in-F*]]
