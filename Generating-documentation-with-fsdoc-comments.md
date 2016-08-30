@@ -1,4 +1,4 @@
-Reference issue #634
+Reference issue https://github.com/FStarLang/FStar/issues/634
 
 # Fsdoc overview
 The F* compiler now supports ocamldoc-like generation of module documentation.
