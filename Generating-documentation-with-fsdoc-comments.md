@@ -1,3 +1,5 @@
+Reference issue #634
+
 # Fsdoc overview
 The F* compiler now supports ocamldoc-like generation of module documentation.
 
