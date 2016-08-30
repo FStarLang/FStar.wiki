@@ -72,7 +72,7 @@ When outside of module `Foo`, the definition above is equivalent to:
 module Foo
 
 assume type t
-private val A: u → t
+private val A: int → t
 private abstract val is_A: t → bool
 private abstract val A._0: x:t{is_A x} → Tot int
 ```
