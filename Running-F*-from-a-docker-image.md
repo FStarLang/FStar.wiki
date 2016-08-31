@@ -17,7 +17,7 @@ Download and install Docker for your host platform, e.g. from https://docs.docke
 * On a Mac OS X terminal, run
 
 ```
- $ ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}’)
+ $ ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
  $ docker run -d -e DISPLAY=${ip}:0 fstarlang/fstar-emacs emacs
 ```
 
