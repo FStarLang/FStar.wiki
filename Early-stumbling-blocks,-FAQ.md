@@ -37,7 +37,7 @@ Add the following line to your `.emacs`.
 (setq fstar-subp-prover-args '("--include" "<your-path>"))
 ```
 
-See [fstar-mode] for more information.
+See [fstar-mode](https://github.com/FStarLang/fstar-mode.el/blob/master/README.md) for more information.
 
 <a name="fstar-mode-error"></a>
 ### fstar-mode gives error message "F*: subprocess exited". What shall I do?
