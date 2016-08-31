@@ -28,3 +28,19 @@ If you prefer to get a bash shell, then run
  ```
 
 From the shell, you can start an emacs client that will connect to your XQuartz server with just `emacs`.
+
+##F* in docker using linux
+
+Install docker using the package manager of your distribution.
+
+- Ubuntu: #apt-get install docker
+- Archlinux: #pacman -S docker
+...
+
+Download and run the docker image.
+
+- #docker pull fstarlang/fstar-emacs
+
+- #docker run -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix -it fstarlang/fstar-emacs emacs
+
+You should now be looking at an emacs window. To make sure everything works, open the file /FStar/FStar/examples/hello/hello.fst. You can now verify this small example using the key combination Ctrl-c followed by Ctrl-n. The background of the verified part of the code should now be coloured blue. For more information on how to use emacs with F*, see the documentation of <link>fstar-mode<\link>.
