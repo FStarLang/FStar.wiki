@@ -5,6 +5,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 ### Beginners guide ###
 
 * [Installing F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md)
+* [[Running F* from a docker image]]
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
 * [[Understanding and using fuel]]
