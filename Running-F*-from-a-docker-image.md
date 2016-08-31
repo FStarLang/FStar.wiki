@@ -1,5 +1,3 @@
-# Running F* from a docker image
-
 Download and install Docker for your host platform, e.g. from https://docs.docker.com/docker-for-mac/
 
 * In a terminal, run `$ docker pull fstarlang/fstar`, or `$ docker pull fstarlang/fstar-emacs` for a version with Emacs and the F* mode preinstalled.
