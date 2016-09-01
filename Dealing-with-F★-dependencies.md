@@ -34,6 +34,7 @@ The `fstar` executable takes an extra `--dep X` argument; when called in this mo
 
 F★ currently supports only one output format for dependency graphs:
 - When `X` is `make`, then the output format is the classic Makefile format `target.fst: dependency1.fst … dependencyₙ.fst`. There is one line per node in the dependency graph.
+- When `X` is `graph`, then the output format is for [graphviz](http://www.graphviz.org/).
 
 Things to know:
 - you must pass the same `--include` flags to `fstar --dep` and to `fstar`;
