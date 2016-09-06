@@ -22,7 +22,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Recent backward incompatible changes]]
 * [[Qualifiers-for-definitions-and-declarations]]
-* [[Migrating-code-to-use-the---universes-mode-(particularly,-as-related-to-mitls-fstar)]]
+* [[Migrating-code-to-universes]]
 * [[Parsing and operator precedence]]
 * [[Machine integers]]
 * [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
