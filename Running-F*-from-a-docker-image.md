@@ -29,7 +29,7 @@ If you prefer to get a bash shell, then run
 
 From the shell, you can start an emacs client that will connect to your XQuartz server with just `emacs`.
 
-##F* in docker with Emacs GUI on using linux
+##F* in docker with Emacs GUI on Linux
 
 Install docker using the package manager of your distribution.
 
@@ -41,17 +41,17 @@ Download and run the docker image.
 
 - `#docker pull fstarlang/fstar-emacs`
 
-- `#docker run -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix -it fstarlang/fstar-emacs emacs`
+- `#docker run -it -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix fstarlang/fstar-emacs emacs`
 
 You should now be looking at an emacs window. To make sure everything works, open the file `/FStar/FStar/examples/hello/hello.fst. You can now verify this small example using the key combination Ctrl-c followed by Ctrl-n. The background of the verified part of the code should now be coloured blue. For more information on how to use emacs with F*, see the documentation of <link>fstar-mode<\link>.
 
-##F* in docker with Emacs GUI on using windows
+##F* in docker with Emacs GUI on Windows
 
 - Install docker using the binary installer. If you have only windows home edition you may have to install Docker Quickstart Terminal.
 
-- For X-window suppoert install MobaXterm Home Edition
+- For X-window support install [MobaXterm Home Edition](http://mobaxterm.mobatek.net/download-home-edition.html)
 
 - Run `ipconfig` in powershell to learn your IP address
 
-- `docker run -it --rm -e DISPLAY=<ip address>:0.0 fstarlang/fstar-emacs` to get a `bash` shell to start emacs from or 
-`run -it --rm -e DISPLAY=10.85.255.24:0.0 fstarlang/fstar-emacs emacs emacs` to directly start emacs.
+- `docker run -it -e DISPLAY=<ip address>:0.0 fstarlang/fstar-emacs` to get a `bash` shell to start emacs from or 
+`docker run -it -e DISPLAY=10.85.255.24:0.0 fstarlang/fstar-emacs emacs` to directly start emacs.
