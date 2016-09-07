@@ -29,13 +29,14 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
   (helps getting nicer release notes, but only works
    well if people actually use the tracker for their work).
 
-* Bump the version in `version.txt`
-
 * Push all changes to the OCaml snapshot
 
-* [Draft a new release] on GitHub using the version number
-  (e.g. v0.9.2.0) as the tag, a precise commit id (not a branch!) as
-  the target, the version maybe followed by some mnemonic as the
+* Bump the version in `version.txt`
+
+* Create a new tag with `git tag v0.9.x.y` and `git push origin --tags`
+
+* [Draft a new release] on GitHub using the new tag,
+  the version maybe followed by some mnemonic as the
   release title, and a description of the changes. Can use GitHub for
   a list of [changes between two releases] or of
   [issues closed between two dates].
@@ -49,8 +50,8 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 
 * Have the volunteers test the releases for their platform
 
-* If something goes terribly wrong fix it, obtain a new commit id,
-  edit the GitHub release with new commit id, and repeat the last 2 steps
+* If something goes terribly wrong, fix it and move the tag
+  http://stackoverflow.com/a/21127037/340297
 
 * At the end of a release, please remember to update the links at:
   https://www.fstar-lang.org/#download and the version number on
