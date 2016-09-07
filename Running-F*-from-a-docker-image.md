@@ -1,6 +1,6 @@
 **This page should be moved inside INSTALL.md, as a new bullet in section Binary Release**
 
-Download and install Docker for your host platform, e.g. from https://docs.docker.com/docker-for-mac/
+Download and install Docker for your host platform, from https://docs.docker.com/, you have to make sure that the docker service is started. 
 
 * In a terminal, run `$ docker pull fstarlang/fstar`, or `$ docker pull fstarlang/fstar-emacs` for a version with Emacs and the F* mode preinstalled.
 
@@ -37,12 +37,11 @@ From the shell, you can start an emacs client that will connect to your XQuartz 
 
 Install docker using the package manager of your distribution.
 
-- Ubuntu: #apt-get install docker
-- Archlinux: #pacman -S docker
+- Ubuntu: `# apt-get install docker`
+- Archlinux: `# pacman -S docker`
 ...
 
 Download and run the docker image.
-
 - `$ docker pull fstarlang/fstar-emacs`
 
 - `$ docker run -it -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix fstarlang/fstar-emacs emacs`
