@@ -41,6 +41,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Structure-of-the-F*-sources-(partially-outdated)]]
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
+* [[Creating binary packages for your platform]]
 
 ### Proposals
 
