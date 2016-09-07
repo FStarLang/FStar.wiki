@@ -9,6 +9,8 @@ The following are forbidden: they will type-check when you run `make` (F★-as-F
 
 You often need to add extra parentheses in numerous places. If something compiles as F# but doesn't as F★, try sprinkling parentheses here and there.
 
+There's an inconsistency that I (JP) haven't had the courage to investigate between F# and F★ regarding the treatment of namespaces... sometimes something will resolve fine as F★ but not as F#, or maybe the opposite. When in doubt, always use a fully qualified name (e.g. `FStar.Util`) rather than just `Util` (there's several of them).
+
 ## Libraries
 
 - No F# standard library (only `basic/{util,list,string}.fsi` are available within the source code of F★ itself).
