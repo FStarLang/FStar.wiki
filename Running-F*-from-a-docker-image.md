@@ -16,7 +16,7 @@ Download and install Docker for your host platform, from https://docs.docker.com
 * Install [XQuartz](https://www.xquartz.org/) 
 
 * Open an XQuartz terminal, and run
- ```$ socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\”```
+ ```$ socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\"```
 
 * On a Mac OS X terminal, run
 
