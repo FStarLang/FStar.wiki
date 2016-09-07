@@ -3,7 +3,8 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 
 **Note**: no cross-platform compilation supported at the moment
 
-0. Make sure you have installed all the dependences to build F\* using the OCaml snapshot (cf. step 3 in INSTALL.md)
+0. Make sure you have installed all the dependencies to build
+   F\* using the OCaml snapshot (cf. step 3 in INSTALL.md)
 
 1. Make sure you have the Z3 4.4.1 binary in your `$PATH` or
    in the `$FSTAR_HOME/bin` directory.
@@ -15,7 +16,7 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 
         $ make package -C src/ocaml-output
 
-3. Run the testing of binary packages (described in INSTALL.md)
+3. Run the [testing of binary packages](https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package)
 
 ## Release process ##
 
@@ -48,7 +49,8 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 * Have the volunteers create packages for their platform and add
   them to the release
 
-* Have the volunteers test the releases for their platform
+* Have the volunteers test the binaries for their platform
+  https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
 
 * If something goes terribly wrong, fix it and move the tag
   http://stackoverflow.com/a/21127037/340297
