@@ -38,7 +38,7 @@ From the shell, you can start an emacs client that will connect to your XQuartz 
 Install docker using the package manager of your distribution.
 
 - Ubuntu: `# apt-get install docker`
-- Archlinux: `# pacman -S docker`
+- Archlinux: `# pacman -S docker` ([more information here](https://wiki.archlinux.org/index.php/Docker#Installation), in particular you need to enable the docker service and may want to allow running docker as a regular user)
 ...
 
 Download and run the docker image.
