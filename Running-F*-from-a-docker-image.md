@@ -7,9 +7,11 @@ Download and install Docker for your host platform, e.g. from https://docs.docke
 * You can get bash shell using 
 `$ docker run -it fstarlang/fstar`
 
+* You can already run command line emacs using `$ docker run -it fstarlang/fstar-emacs`, just type `emacs` in the shell or directly write `$ docker run -it fstarlang/fstar-emacs emacs`. Running emacs in graphics mode requires an X server which is configured differently depending on your platform:
+
 ## F* in docker with Emacs GUI on Mac OS X
 
-* Install XQuartz 
+* Install [XQuartz](https://www.xquartz.org/) 
 
 * Open an XQuartz terminal, and run
  ```$ socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\”```
@@ -39,9 +41,9 @@ Install docker using the package manager of your distribution.
 
 Download and run the docker image.
 
-- `#docker pull fstarlang/fstar-emacs`
+- `$ docker pull fstarlang/fstar-emacs`
 
-- `#docker run -it -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix fstarlang/fstar-emacs emacs`
+- `$ docker run -it -e DISPLAY=:0.0 -v /tmp/.X11-unix:/tmp/.X11-unix fstarlang/fstar-emacs emacs`
 
 You should now be looking at an emacs window. To make sure everything works, open the file `/FStar/FStar/examples/hello/hello.fst. You can now verify this small example using the key combination Ctrl-c followed by Ctrl-n. The background of the verified part of the code should now be coloured blue. For more information on how to use emacs with F*, see the documentation of <link>fstar-mode<\link>.
 
@@ -51,7 +53,6 @@ You should now be looking at an emacs window. To make sure everything works, ope
 
 - For X-window support install [MobaXterm Home Edition](http://mobaxterm.mobatek.net/download-home-edition.html)
 
-- Run `ipconfig` in powershell to learn your IP address
+- Run `$ ipconfig` in powershell to learn your IP address
 
-- `docker run -it -e DISPLAY=<ip address>:0.0 fstarlang/fstar-emacs` to get a `bash` shell to start emacs from or 
-`docker run -it -e DISPLAY=10.85.255.24:0.0 fstarlang/fstar-emacs emacs` to directly start emacs.
+- `$ docker run -it -e DISPLAY=<ip address>:0.0 fstarlang/fstar-emacs` to get a `bash` shell to start emacs from.
