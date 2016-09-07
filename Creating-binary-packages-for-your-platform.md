@@ -1,5 +1,5 @@
 **Note**: to create the package successfully you will need tools like
-ocaml, opam, z3, make, git, Madoko, LaTeX, and zip installed.
+ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTeX, and zip installed.
 
 **Note**: no cross-platform compilation supported at the moment
 
