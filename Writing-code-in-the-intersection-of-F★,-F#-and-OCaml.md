@@ -7,6 +7,8 @@ The following are forbidden: they will type-check when you run `make` (F★-as-F
 - No nested or-patterns (`match ... with A (B | C)`)
 - No OCaml-style type application (`let f (x: int list)`); use `let f (x: list<int>)` and `let f (x: list<(int * int)>`). Note the use of parentheses in the latter case: anything that's between brackets and is non-atomic requires parentheses, due to a terrible lexer hack that I won't mention here.
 
+You often need to add extra parentheses in numerous places. If something compiles as F# but doesn't as F★, try sprinkling parentheses here and there.
+
 ## Libraries
 
 - No F# standard library (only `basic/{util,list,string}.fsi` are available within the source code of F★ itself).
