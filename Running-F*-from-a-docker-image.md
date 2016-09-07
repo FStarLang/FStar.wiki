@@ -9,6 +9,8 @@ Download and install Docker for your host platform, e.g. from https://docs.docke
 
 * You can already run command line emacs using `$ docker run -it fstarlang/fstar-emacs`, just type `emacs` in the shell or directly write `$ docker run -it fstarlang/fstar-emacs emacs`. Running emacs in graphics mode requires an X server which is configured differently depending on your platform:
 
+* To persist state, just `exit` from the image, look up the stopped container using `docker ps -a` and start it again using `docker start -i <CONTAINER ID>`.
+
 ## F* in docker with Emacs GUI on Mac OS X
 
 * Install [XQuartz](https://www.xquartz.org/) 
