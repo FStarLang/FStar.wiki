@@ -2,14 +2,14 @@
 
 Download and install Docker for your host platform, from https://docs.docker.com/, you have to make sure that the docker service is started. 
 
-* In a terminal, run `$ docker pull fstarlang/fstar`, or `$ docker pull fstarlang/fstar-emacs` for a version with Emacs and the F* mode preinstalled.
+* In a terminal, run `$ docker pull fstarlang/fstar-emacs` for a version with Emacs and the F* mode preinstalled (If you only need the command line `$ docker pull fstarlang/fstar` is a lighter option).
 
 * You can get bash shell using 
-`$ docker run -it fstarlang/fstar`
-
-* You can already run command line emacs using `$ docker run -it fstarlang/fstar-emacs`, just type `emacs` in the shell or directly write `$ docker run -it fstarlang/fstar-emacs emacs`. Running emacs in graphics mode requires an X server which is configured differently depending on your platform:
+`$ docker run -it fstarlang/fstar-emacs`
 
 * To persist state, just `exit` from the image, look up the stopped container using `docker ps -a` and start it again using `docker start -i <CONTAINER ID>`.
+
+* You can already run command line emacs by typing `emacs` in the shell or directly write `$ docker run -it fstarlang/fstar-emacs emacs`. Running emacs in graphics mode requires an X server which is configured differently depending on your platform:
 
 ## F* in docker with Emacs GUI on Mac OS X
 
