@@ -56,6 +56,4 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
   http://stackoverflow.com/a/21127037/340297
 
 * At the end of a release, please remember to update the links at:
-  https://www.fstar-lang.org/#download and the version number on
-  https://en.wikipedia.org/wiki/F*_(programming_language) and
-  https://en.wikipedia.org/wiki/Proof_assistant
+  https://www.fstar-lang.org/#download
