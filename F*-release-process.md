@@ -1,0 +1,39 @@
+See also [Creating binary packages for your platform]
+
+* Find volunteers for creating and testing packages
+  on Windows, Mac, and Linux
+
+* Make sure that F* builds, passes all the tests, and
+  that creating binary packages works well
+
+* (Maybe one day) Close all issues that were already fixed
+  (helps getting nicer release notes, but only works
+   well if people actually use the tracker for their work).
+
+* Push all changes to the OCaml snapshot
+
+* Bump the version in `version.txt`
+
+* Create a new tag with `git tag v0.9.x.y` and `git push origin --tags`
+
+* [Draft a new release] on GitHub using the new tag,
+  the version maybe followed by some mnemonic as the
+  release title, and a description of the changes. Can use GitHub for
+  a list of [changes between two releases] or of
+  [issues closed between two dates].
+
+[Draft a new release]: https://github.com/FStarLang/FStar/releases/new
+[changes between two releases]: https://github.com/FStarLang/FStar/compare/v0.9.1...v0.9.1.1
+[issues closed between two dates]: https://github.com/FStarLang/FStar/issues?page=1&q=is%3Aissue+is%3Aclosed+closed%3A%222015-08-29+..+2015-10-09%22&utf8=%E2%9C%93
+
+* Have the volunteers create packages for their platform and add
+  them to the release
+
+* Have the volunteers test the binaries for their platform
+  https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
+
+* If something goes terribly wrong, fix it and move the tag
+  http://stackoverflow.com/a/21127037/340297
+
+* At the end of a release, please remember to update the links at:
+  https://www.fstar-lang.org/#download
