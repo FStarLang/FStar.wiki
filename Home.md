@@ -41,8 +41,9 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Structure-of-the-F*-sources-(partially-outdated)]]
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
-* [[Creating binary packages for your platform]]
 * [[Writing code in the intersection of F★, F# and OCaml]]
+* [[Creating binary packages for your platform]]
+* [[F* release process]]
 
 ### Proposals
 
