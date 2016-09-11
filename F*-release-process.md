@@ -1,4 +1,4 @@
-See also [Creating binary packages for your platform]
+See also [[Creating binary packages for your platform]]
 
 * Find volunteers for creating and testing packages
   on Windows, Mac, and Linux
