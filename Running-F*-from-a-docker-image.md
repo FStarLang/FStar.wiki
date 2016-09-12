@@ -1,4 +1,3 @@
-**This page should be moved inside INSTALL.md, as a new bullet in section Binary Release**
 
 Download and install Docker for your host platform, from https://docs.docker.com/, you have to make sure that the docker service is started. 
 
