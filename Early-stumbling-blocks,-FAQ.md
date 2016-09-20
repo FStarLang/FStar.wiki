@@ -43,9 +43,9 @@ See [fstar-mode](https://github.com/FStarLang/fstar-mode.el/blob/master/README.m
 <a name="fstar-mode-error"></a>
 ### fstar-mode gives error message "F*: subprocess exited". What shall I do?
 
-The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
+The first thing to try is to look in your \*Messages\* buffer in emacs for error messages.
 
-You could also look in your *Messages* buffer in emacs for error messages.
+You might also try running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
 
 <a name="equal-types-different"></a>
 ### How to debug an error message complaining about two types being different that look the same in the error message?
