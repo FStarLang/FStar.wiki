@@ -79,7 +79,7 @@ run `make -C ulib/ml clean` in the F* main directory.
 <a name="error-pairs"></a>
 ### My pattern-match on a pair won't type-check!
 
-This doesn't work:
+This doesn't work because of a bug (#682)
 
 ```
 val map2:
