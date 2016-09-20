@@ -45,6 +45,8 @@ See [fstar-mode](https://github.com/FStarLang/fstar-mode.el/blob/master/README.m
 
 The first thing to try is running `fstar <file-name>` in a terminal to see whether you get a more meaningful error message.
 
+You could also look in your *Messages* buffer in emacs for error messages.
+
 <a name="equal-types-different"></a>
 ### How to debug an error message complaining about two types being different that look the same in the error message?
 
@@ -55,7 +57,7 @@ Use `--print_universes` and `--print_implicits` options to see hidden difference
 <a name="projectee-error"></a>
 ### I get an error complaining about `projectee`'s. What should I do?
 
-This is a temporal workaround. Please remove this QaA entry once it is no longer needed.
+This is a temporary workaround. Please remove this QaA entry once it is no longer needed.
 
 ```
 Expected expression of type "(Module.entry (Module.property(Module.Entry.elem1 projectee)))";
