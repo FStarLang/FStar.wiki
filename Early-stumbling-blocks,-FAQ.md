@@ -6,6 +6,7 @@
   * [Error message: two types differ but the same in the error message?](#equal-types-different)
   * [Error message: complaining about `projectee`'s.](#projectee-error)
   * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
+  * [My pattern-match on a pair won't type-check!](#error-pairs)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
@@ -74,3 +75,47 @@ Error: Files FStar_Mul.cmx and ./prims.cmx
 ```
 
 run `make -C ulib/ml clean` in the F* main directory.
+
+<a name="error-pairs"></a>
+### My pattern-match on a pair won't type-check!
+
+This doesn't work:
+
+```
+val map2:
+  n:nat ->
+  f:('a -> 'b -> Tot 'c) ->
+  l1:vec 'a n ->
+  l2:vec 'b n ->
+  Tot (vec 'c n)
+let rec map2 n f l1 l2 =
+  match l1, l2 with
+  | Cons hd1 n1 tl1, Cons hd2 n2 tl2 ~>
+      assert (n1 = n2);
+      Cons (f hd1 hd2) n1 (map2 n1 f tl1 tl2)
+  | Nil, Nil ->
+      Nil
+```
+
+Instead, do:
+
+```
+val map2:
+  n:nat ->
+  f:('a -> 'b -> Tot 'c) ->
+  l1:vec 'a n ->
+  l2:vec 'b n ->
+  Tot (vec 'c n)
+let rec map2 n f l1 l2 =
+  match l1 with
+  | Cons hd1 n1 tl1 ->
+      begin match l2 with
+      | Cons hd2 n2 tl2 ->
+          Cons (f hd1 hd2) n2 (map2 n2 f tl1 tl2)
+      end
+  | Nil ->
+      begin match l2 with
+      | Nil ->
+          Nil
+      end
+```
