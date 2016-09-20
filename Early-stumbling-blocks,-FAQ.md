@@ -90,9 +90,8 @@ val map2:
   Tot (vec 'c n)
 let rec map2 n f l1 l2 =
   match l1, l2 with
-  | Cons hd1 n1 tl1, Cons hd2 n2 tl2 ~>
-      assert (n1 = n2);
-      Cons (f hd1 hd2) n1 (map2 n1 f tl1 tl2)
+  | Cons hd1 n1 tl1, Cons hd2 n2 tl2 ->
+      Cons (f hd1 hd2) n2 (map2 n2 f tl1 tl2)
   | Nil, Nil ->
       Nil
 ```
