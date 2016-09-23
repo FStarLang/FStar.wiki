@@ -1,5 +1,20 @@
 ### Qualifiers in F\*
 
+## List of qualifiers
+
+* [assume](#assume)
+* [private](#private)
+* [abstract](#abstract)
+* [irreducible](#irreducible)
+* [unfoldable](#unfoldable)
+* [inline](#inline)
+* [new](#new)
+* [noeq](#noeq--unopteq)
+* [unopteq](#noeq--unopteq)
+* [logic](#logic)
+* reifiable
+* reflectable
+
 ## assume
 
 **The `assume` qualifier** declares the existence of an element of a particular type. This can be useful for modeling or when declaring the existence of fragments of an incomplete program. 
