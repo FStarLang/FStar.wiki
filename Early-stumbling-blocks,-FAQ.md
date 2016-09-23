@@ -7,6 +7,7 @@
   * [Error message: complaining about `projectee`'s.](#projectee-error)
   * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
   * [My pattern-match on a pair won't type-check!](#error-pairs)
+  * [Inconsistent implicit argument annotation on argument x](#inconsistent-implicit)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
@@ -121,7 +122,7 @@ let rec map2 n f l1 l2 =
       end
 ```
 
-<a name="error-pairs"></a>
+<a name="inconsistent-implicit"></a>
 ### Inconsistent implicit argument annotation on argument x
 
 Mixing OCaml-style type variables (`'a`) and implicit arguments is brittle. The best is to avoid mixing them, unless source compatibility with OCaml is required. 
