@@ -1,5 +1,7 @@
 ### Qualifiers in F\*
 
+## assume
+
 **The `assume` qualifier** declares the existence of an element of a particular type. This can be useful for modeling or when declaring the existence of fragments of an incomplete program. 
 
 The general form is 
@@ -24,6 +26,8 @@ assume val t : Type
 
 In both cases, the binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
 
+## private
+
 **The `private` qualifier** states that the name will not be bound outside of the current module. 
 
 ```
@@ -39,6 +43,9 @@ let g = f 0
 ```
 
 The user, outside of module `Foo`, cannot refer to the type `t`; the type-checker will still refer to it, though, when manipulating the type of `f`. As such, a client module can apply `f 0` and the program will type check, since the type-checker knows that `t = int`.
+
+
+## abstract
 
 **The `abstract` qualifier**: The qualified name is bound outside the scope of the module, but its definition is hidden. 
 
@@ -82,13 +89,20 @@ As such, in another module `Bar`, the constructors, projectors and discriminator
 Note:
 If a specific type is modeled in F* one way (e.g. `type array a = ref (Seq.seq a)`) but realized at extraction-time in another way (e.g. `type nonrec 'a array = 'a array`), then the recommended practice is to mark `array a` abstract so that the program does not rely on the definition used for modeling purposes only. Adding the abstract qualifier will also ensure that the type annotations in extracted code only refer to `array a` not to its definition.
 
+
+## irreducible
+
 **The `irreducible` qualifier** indicates that a definition may never be reduced by F\*'s normalizer nor by the SMT solver. In effect, `irreducible` makes a definition `abstract` immediately, even for the current module. 
 
 This is useful when the type of a variable carries all the information one wishes to reveal about it. Hiding the definition of that variable can improve the performance of the verified.
 
 See, `examples/metatheory/LambdaOmega.fst` for many examples.
 
+## unfoldable
+
 **The `unfoldable` qualifier** is the default qualifier on a definition. It states that both F\*'s normalizer and the SMT solver may unfold the definition as needed for type-checking.
+
+## inline
 
 **The `inline` qualifier** indicates that a type definition must always be reduced by F\*'s normalizer. This is designed for power users that need specific improvements in verification performance.
 
@@ -107,7 +121,16 @@ And then use
 x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant (fun h0 () h1 -> h0[x] = h1[x]))
 ```
 
+## new
+
 **The `new` qualifier** should rarely be used in a typical user program. The form `assume new type t` introduces a fresh element `t : Type`, distinct from all other types already in scope. F\*'s standard libraries use the `new` qualifier to configure F\* with new type constants, e.g., the standard prelude of F\*, `prims.fst`, contains `assume new type int` and `assume new type string` to introduce new type constants. If used carelessly in a user program, the `new` qualifier can easily make your context inconsistent.
 
 
+## noeq && unopteq
+
 **The `noeq` and `unopteq` qualifiers** are related to decidable equality and is described in [[Deriving-hasEq-predicate-for-inductive-types,-and-types-of-equalities-in-F*]]
+
+
+## logic
+
+**The `logic` qualifier** serves as a way to trigger an optimization in the SMT encoding by translating a term shallowly to SMT, rather than the default deep embedding. F* usually infers when to add this qualifier. (according to #638)
