@@ -12,7 +12,7 @@
 * [noeq](#noeq--unopteq)
 * [unopteq](#noeq--unopteq)
 * [logic](#logic)
-* opaque
+* opaque (deprecated ?)
 * reifiable
 * reflectable
 * default (F# extraction only)
