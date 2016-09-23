@@ -12,9 +12,9 @@
 * [noeq](#noeq--unopteq)
 * [unopteq](#noeq--unopteq)
 * [logic](#logic)
+* [reifiable](#reifiable--reflectable)
+* [reflectable](#reifiable--reflectable)
 * opaque (deprecated ?)
-* reifiable
-* reflectable
 * default (F# extraction only)
 
 ## assume
@@ -151,3 +151,6 @@ x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant
 ## logic
 
 **The `logic` qualifier** serves as a way to trigger an optimization in the SMT encoding by translating a term shallowly to SMT, rather than the default deep embedding. F* usually infers when to add this qualifier. (according to #638)
+
+## reifiable && reflectable
+**The `reifiable` and `reflectable` qualifiers** indicates if a `new_effect_for_free` obtained through the Djiksta monads for free elaboration should be able to reify and reflect computations.
