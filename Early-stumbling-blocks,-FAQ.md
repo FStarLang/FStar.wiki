@@ -83,7 +83,7 @@ run `make -C ulib/ml clean` in the F* main directory.
 
 This doesn't work because of a bug (#682)
 
-```
+```F#
 val map2:
   n:nat ->
   f:('a -> 'b -> Tot 'c) ->
@@ -100,7 +100,7 @@ let rec map2 n f l1 l2 =
 
 Instead, do:
 
-```
+```F#
 val map2:
   n:nat ->
   f:('a -> 'b -> Tot 'c) ->
@@ -119,4 +119,23 @@ let rec map2 n f l1 l2 =
       | Nil ->
           Nil
       end
+```
+
+<a name="error-pairs"></a>
+### Inconsistent implicit argument annotation on argument x
+
+Mixing OCaml-style type variables (`'a`) and implicit arguments is brittle. The best is to avoid mixing them, unless source compatibility with OCaml is required. 
+
+Results vary and are not very predictable. For instance, this doesn't type check
+
+```F#
+val f: #u:unit -> x:'a -> Tot unit
+let f #u x = ()
+```
+
+whereas it type checks swapping the order of arguments
+
+```F#
+val f: x:'a -> #u:unit -> Tot unit
+let f x #u = ()
 ```
