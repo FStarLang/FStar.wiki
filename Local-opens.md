@@ -13,7 +13,7 @@ let example2 =
 
 The latter is sugar for the former. Please note that the latter form is slightly different from the OCaml syntax, which would be: `L.(rev (append [] []))`.
 
-Bug: you cannot do
+**Bug:** you cannot do
 
 ```
 open FStar
