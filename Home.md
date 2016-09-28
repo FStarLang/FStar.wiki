@@ -26,6 +26,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Parsing and operator precedence]]
 * [[Machine integers]]
 * [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
+* [[Local opens]]
 
 ### Tips and tricks when using F★
 
