@@ -50,6 +50,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Top-level effects]]
 * [[Cheap functors]]
+* [[Style guide]]
 
 ### List of project topics on F*
 
