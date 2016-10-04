@@ -61,6 +61,24 @@ let g = f 0
 
 The user, outside of module `Foo`, cannot refer to the type `t`; the type-checker will still refer to it, though, when manipulating the type of `f`. As such, a client module can apply `f 0` and the program will type check, since the type-checker knows that `t = int`.
 
+Note, a common misunderstanding is to use the `private` qualifier to enforce abstraction---use the `abstract` qualifier for that, described next. The `private` qualifier is solely a mechanism to control namespaces. For example, consider:
+
+```
+module A
+let t = 0
+```
+
+```
+module B
+private let t = true
+```
+
+```
+module C
+open A
+open B
+let f (x:int) = x + t //the t is resolved to A.t, despite B being opened
+```
 
 ## abstract
 
