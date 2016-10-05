@@ -10,7 +10,7 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
 
 
 **General recommendations**
-- The naming convention is in flux. Stay tuned for some consensus, hopefully soon.
+- The naming convention is in flux. Stay tuned for some consensus, hopefully soon (see [#687](https://github.com/FStarLang/FStar/issues/687)).
 - `Seq`, `Set`, `Map`, `OrdMap`, `OrdSet` contain a minimalistic interface. It is recommended to use the `Properties` module (e.g. `SeqProperties`) to write lemmas / extend these modules.
 - My understanding is that the `hyperheap` folder is only meant to contain modules that must be overridden via `--include path/to/hyperheap`. In clear, no new files should be created in `hyperheap`.
 
