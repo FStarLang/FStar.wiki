@@ -45,6 +45,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Writing code in the intersection of F★, F# and OCaml]]
 * [[Creating binary packages for your platform]]
 * [[F* release process]]
+* [[Editing F* compiler sources in Visual Studio]]
 
 ### Proposals
 
