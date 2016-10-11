@@ -10,4 +10,6 @@ Thereafter, you should have what you need for editing F# in Visual Studio.
 
 Open src/VS/FStar.sln to start working on the compiler sources.
 
+See also https://github.com/FStarLang/FStar/blob/master/INSTALL.md#on-windows-7810
+
 
