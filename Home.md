@@ -8,11 +8,6 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
 
-### More advanced topics ###
-
-* [[Understanding and using fuel]]
-* [[Running F* from a docker image]]
-
 ### Structuring your project; modularity, extraction
 
 * [[Dealing-with-F★-dependencies]]
@@ -20,6 +15,11 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[F★ interfaces (split-file, more complicated version)]]
 * [[Generating documentation with fsdoc comments]]
 * [[Executing F* code]]
+
+### More advanced topics ###
+
+* [[Understanding and using fuel]]
+* [[Running F* from a docker image]]
 
 ### Language design
 
