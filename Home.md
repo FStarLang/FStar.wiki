@@ -43,7 +43,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [[Bootstrap-process-of-F★-(the-gory-details)]]
 * [[Editing F* compiler sources in Visual Studio]]
-* [[Structure-of-the-F*-sources-(partially-outdated)]]
+* [[Structure-of-the-F*-sources-(very-outdated)]]
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
 * [[Writing code in the intersection of F★, F# and OCaml]]
