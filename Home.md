@@ -41,6 +41,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 ### Hacking on F★ itself!
 
+* [[Some general guidelines about src syntax, the core AST]]
 * [[Bootstrap-process-of-F★-(the-gory-details)]]
 * [[Editing F* compiler sources in Visual Studio]]
 * [[The-many-Makefile-targets]]
