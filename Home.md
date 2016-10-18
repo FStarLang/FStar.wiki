@@ -4,6 +4,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 ### Beginners guide ###
 
+* [F* tutorial]
 * [Installing F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md)
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
