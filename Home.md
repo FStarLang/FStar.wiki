@@ -45,7 +45,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Some general guidelines about src syntax, the core AST]]
 * [[Bootstrap-process-of-F★-(the-gory-details)]]
 * [[Editing F* compiler sources in Visual Studio]]
-* [Structure of src dir](https://github.com/FStarLang/FStar/tree/master/src)
+* [Structure of src dir](https://github.com/FStarLang/FStar/blob/master/src/README)
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
 * [[Writing code in the intersection of F★, F# and OCaml]]
