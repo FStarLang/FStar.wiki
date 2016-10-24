@@ -6,6 +6,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 * [F* tutorial]
 * [Installing F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md)
+* [[Editor-support-for-F*]]
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
 
@@ -37,7 +38,6 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Hints (or how to replay verification in milliseconds instead of minutes)]]
 * [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
-* [[Editor-support-for-F*]]
 * [[Pragmas (#set-options, #reset-options)]]
 
 ### Hacking on F★ itself!
