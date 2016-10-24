@@ -1,7 +1,4 @@
-Summarizing several discussions between Danel, Catalin, Jonathan, Kenji, Tahina and Nik
------------------
-
-** The problem **
+The problem
 
 Computation types in F\* currently must have the from `M t wp`, i.e., an effect label applied to a result type and a wp. 
 
@@ -10,6 +7,9 @@ We would like instead to allow a computation type to carry other indices, i.e., 
 This would allow us to treat families of related effects polymorphically, compensating somewhat for the lack of effect polymorphism in F\*.
 
 For example, we could type the action `ST.get` as `h:Type -> unit -> ST h h (fun post h0 -> post (h0, h0))`
+
+This not summarizing several discussions between Danel, Catalin, Jonathan, Kenji, Tahina and Nik.
+
 
 # An initial proposal
 
