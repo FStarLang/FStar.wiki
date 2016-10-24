@@ -8,7 +8,7 @@ This would allow us to treat families of related effects polymorphically, compen
 
 For example, we could type the action `ST.get` as `h:Type -> unit -> ST h h (fun post h0 -> post (h0, h0))`
 
-This not summarizing several discussions between Danel, Catalin, Jonathan, Kenji, Tahina and Nik.
+This note summarizes several discussions between Danel, Catalin, Jonathan, Kenji, Tahina and Nik.
 
 
 # An initial proposal
