@@ -72,4 +72,4 @@ let pos : Type0 = i:int{i>0}
 
 # Using fsdoc
 To generate the documentation for a set of modules, use ```fstar --doc a.fst b.fst ...```. One file will be written for each module declaration and written in the current directory, or the directory provided in the ```--odir``` argument.
-The name of the produced files is ```<module name>.mk``` (and thus may not correspond to the input file name). In addition, an index file ```index.mk``` is generated with the list of documented modules.
+The name of the produced files is ```<module name>.md``` (and thus may not correspond to the input file name). In addition, an index file ```index.md``` is generated with the list of documented modules.
