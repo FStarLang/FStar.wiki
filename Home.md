@@ -7,16 +7,16 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [F* tutorial]
 * [Installing F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md)
 * [[Editor-support-for-F*]]
+* [[Executing F* code]]
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
 
-### Structuring your project; modularity, extraction
+### Structuring your project; modularity
 
 * [[Dealing-with-F★-dependencies]]
 * [[F★-Interfaces (simple version)]]
 * [[F★ interfaces (split-file, more complicated version)]]
 * [[Generating documentation with fsdoc comments]]
-* [[Executing F* code]]
 
 ### More advanced topics ###
 
