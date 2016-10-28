@@ -58,6 +58,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Cheap functors]]
 * [[Indexed effects]]
 * [[Style guide]]
+* [[let mutable]]
 
 ### List of project topics on F*
 
