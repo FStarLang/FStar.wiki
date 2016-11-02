@@ -1,6 +1,6 @@
 Use the VS 2015 community edition, available here https://www.visualstudio.com/vs/community/
 
-Open and .fs file in the installed editor and it should prompt you to install the F# language support
+Open an .fs file in the installed editor and it should prompt you to install the F# language support
 
 Once you install that, it will probably restart and then you can open your .fs file again.
 
