@@ -39,6 +39,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Pragmas (#set-options, #reset-options)]]
+* [[Debugging an FStar program]]
 
 ### Hacking on F★ itself!
 
