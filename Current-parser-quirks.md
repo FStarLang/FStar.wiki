@@ -2,10 +2,15 @@ This page list examples of programs which are currently (as of 11/09/2016, commi
 
 # Accepted by FStar
 
-````let f ((x : unit) : int) = x````
+````
+let f ((x : unit) : int) = x
+````
 The inner unit ascription is dropped.
 
-````let f ((Bidule x): bidule{x = 5}) = x````
+````
+type bidule = | Bidule : int -> bidule
+let f ((Bidule x): bidule{x = 5}) = x
+````
 The refinement is dropped.
 
 
