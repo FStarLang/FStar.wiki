@@ -35,6 +35,8 @@ We would need to propagate this change throughout the existing code. One difficu
 where all the `j_1 ... j_m` are distinct and are included in the set `{i_1, ..., i_n}`.
 The `k`'s are unconstrained, except for the obvious property that both the LHS and RHS of the relation have to be well-typed applications of effect labels to _all_ their indices (excluding the result type and the wp).
 
+There can be at most 1 sub_effect relation between `M` and `N` regardless of their indices.
+
 ## Some examples
 
 This will already let us define things like
