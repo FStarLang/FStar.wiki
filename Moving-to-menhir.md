@@ -24,14 +24,28 @@ instead of the more cumbersome
 ```` val f : (x:int) -> (b:bool) -> unit ````
 can be written
 ```` val f (x:int) (b:bool) : unit````
+
 There is still a restriction that these parameters are binders and not patterns so you still
 can't write `val g (Some x: option int) : unit` whereas this syntax is valid for `let`.
 
-### infix definition of operators
+### Definition of infix operators
+The natural syntax ````val ( op ) : ...```` and ````let ( op ) x y = ... ```` is now valid in order to declare and define infix operators.
+
+### Generalisation of wildcard `_` in bindings
+The wildcard `_` can now be used in most binding constructs for example ````fun _ -> ...````.
+
+There is currently one specific restriction in `let`-multibinders : in that case all the binders must be named (so ````let f (x _ : int) = 42```` is forbidden).
+
+### Pattern-refinement
+Fstar now accept refinements annotations on arbitrary patterns such as
+
+````let h (Some (x,y):(option (int * int)){x + y = 3}) = x````
+
+This annotation is desugared to the following code
+
+````let f (Some (x,y):(z:(option (int * int)){ match z with | Some (x,y) -> x + y = 3 | _ -> False})) = x````
 
 
-### generalisation of wildcard `_` in bindings
-### pattern-refinement
 
 There are also some regressions/syntactic fixes which might break existing code : 
 - `(| t |)` is no longer accepted as a variant of `( t )` in particular the correct syntax for defining a dependent pair *type* is `(x:a & b(x))` (if the parens are necessary)
