@@ -13,11 +13,25 @@ If you are not modifying the parser, there is currently no change to your workfl
 
 # Modification in the parser
 A lot of small syntax fixes have been incorporated in  this new parser.
-### Multi-binders : 
-### `val` can take parameters : 
-### infix definition of operators : 
-### generalisation of wildcard `_` in bindings :
-### pattern-refinement :   
+### Multi-binders
+A long-standing request for FStar : having the possibility of writing 
+````let f (#a b #c : Type) = ... ```` 
+instead of the more cumbersome 
+````let f (#a : Type) (b : Type) (#c : Type) =...````
+ 
+### `val` can take parameters
+`val` is now syntactically closer to `let` and accepts binders before the type ascription e.g.
+```` val f : (x:int) -> (b:bool) -> unit ````
+can be written
+```` val f (x:int) (b:bool) : unit````
+There is still a restriction that these parameters are binders and not patterns so you still
+can't write `val g (Some x: option int) : unit` whereas this syntax is valid for `let`.
+
+### infix definition of operators
+
+
+### generalisation of wildcard `_` in bindings
+### pattern-refinement
 
 There are also some regressions/syntactic fixes which might break existing code : 
 - `(| t |)` is no longer accepted as a variant of `( t )` in particular the correct syntax for defining a dependent pair *type* is `(x:a & b(x))` (if the parens are necessary)
