@@ -54,7 +54,7 @@ is now parsed as ````fun x -> (x <: int)````
 
 Note that in the previous parser, the rule for ascription was `( term <: type )` and that the parens are no longer necessary.
 
-
+## Other changes
 There are also some regressions/syntactic fixes which might break existing code : 
 - `(| t |)` is no longer accepted as a variant of `( t )` in particular the correct syntax for defining a dependent pair *type* is `(x:a & b(x))` (if the parens are necessary)
 - The focusing let has been slightly modified : `let ~> rec bidule = ...` has been replaced by `let rec ~> bidule = ...`
