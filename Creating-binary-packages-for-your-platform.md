@@ -6,7 +6,7 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 0. Make sure you have installed all the dependencies to build
    F\* using the OCaml snapshot (cf. step 3 in INSTALL.md)
 
-1. Make sure you have the Z3 4.4.1 binary in your `$PATH` or
+1. Make sure you have the Z3 4.5.0 binary in your `$PATH` or
    in the `$FSTAR_HOME/bin` directory.
    Please make sure it's precisely this version!
 
