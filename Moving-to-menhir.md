@@ -54,7 +54,7 @@ This annotation is desugared to the following code
 ### Precedence of `<:` modified
 The ascription operator `<:` is now tighter than before for example
 
-````(fun x -> x <: int)``` 
+```(fun x -> x <: int)``` 
 
 is now parsed as ````fun x -> (x <: int)````
 
