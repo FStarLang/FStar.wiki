@@ -10,6 +10,11 @@ Until now, the main parser was written in fsyacc and sed-compiled into a ocamlya
 
 # Inpact on FStar users
 If you are not modifying the parser, there is currently no change to your workflow. You only need menhir if you start modifying the parser. In that case do not forget to regenerate the ocamlyacc and fsyacc parsers by calling `make -C src/ocaml-output parser` before pushing your changes.
+To recapitulate we now have 3 different parsers : 
+- `src/parser/parse.mly` is the original menhir parser
+- `src/parser/ml/parse.mly` is the preprocessed-from-menhir ocamlyacc parser
+- `src/parser/parse.fsy` is the sed-processed-from-ocamlyacc fsyacc parser
+and the rules to (re)generate them are in `src/ocaml-output/Makefile`.
 
 # Modification in the parser
 A lot of small syntax fixes have been incorporated in  this new parser.
