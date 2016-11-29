@@ -14,6 +14,7 @@ To recapitulate we now have 3 different parsers :
 - `src/parser/parse.mly` is the original menhir parser
 - `src/parser/ml/parse.mly` is the preprocessed-from-menhir ocamlyacc parser
 - `src/parser/parse.fsy` is the sed-processed-from-ocamlyacc fsyacc parser
+
 and the rules to (re)generate them are in `src/ocaml-output/Makefile`.
 
 # Modification in the parser
