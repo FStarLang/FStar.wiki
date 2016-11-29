@@ -9,7 +9,7 @@ The main motivation for this major change are :
 Until now, the main parser was written in fsyacc and sed-compiled into a ocamlyacc-compatible file which was used for the ocaml based FStar. The introduction of menhir swap the situation : the official parser is written in a menhir compatible file format and then preprocessed to ocamlyacc and fsyacc.
 
 # Inpact on FStar users
-If you are not modifying the parser, there is currently no change to your workflow. You only need menhir if you start modifying the parser. In that case do not forget to regenerate the ocamlyacc and fsyacc parsers by calling `make -C src/ocaml-output parser` before pushing your changes.
+If you are not modifying the parser, there is currently no change to your workflow. You only need menhir (version 20161115) if you start modifying the parser. In that case do not forget to regenerate the ocamlyacc and fsyacc parsers by calling `make -C src/ocaml-output parser` before pushing your changes.
 To recapitulate we now have 3 different parsers : 
 - `src/parser/parse.mly` is the original menhir parser
 - `src/parser/ml/parse.mly` is the preprocessed-from-menhir ocamlyacc parser
