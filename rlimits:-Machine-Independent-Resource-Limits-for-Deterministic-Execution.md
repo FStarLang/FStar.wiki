@@ -7,4 +7,4 @@ You can set the rlimit using the new `--z3rlimit n` F* flag, where `n` is a natu
 Please note that while the correspondance between rlimit and time is quite good, it's not perfect. The following graph plots time against raw Z3 rlimit, before the normalization we do to try to emulate "seconds on a mythical powerful laptop":
 ![Time vs RLimit](https://cloud.githubusercontent.com/assets/5850655/20737904/6b3a07be-b664-11e6-8294-33d097a77b6c.png)
 
-In particular, if you're porting code from the old `--z3timeout n` to `z3rlimit n`, things will work just fine most of the time, but some times you will need to increase the `n` quite a bit even if things don't take very long.
+In particular, if you're porting code from the old `--z3timeout n` to `--z3rlimit n`, things will work just fine most of the time, but some times you will need to increase the `n` quite a bit even if things don't take very long.
