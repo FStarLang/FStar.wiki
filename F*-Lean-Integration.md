@@ -10,7 +10,8 @@ There are more options for encoding these F* definitions:
   + the advantage of this would be for implementing fold/unfold tactics in F*
 - **Russel for Lean**
   + direct encoding: F* match maps to Lean match, F* fixpoints map to Lean fixpoints
-  + this requires extensions to the Lean equation compiler, but that's anyway good to have for Lean
+  + this requires extensions to the Lean equation compiler,
+    but that's anyway good for making Lean easier to use
 
 Challenges to overcome:
 - extensional to intensional equality
