@@ -40,3 +40,7 @@ Operations we envision exporting for the tactic effect:
 - `intro: name -> Tactic unit`
 - `revert`
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
+
+## Board pictures
+
+
