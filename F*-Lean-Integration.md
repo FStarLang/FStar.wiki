@@ -17,9 +17,10 @@ Challenges to overcome:
 - extensional to intensional equality
   + semi-automatic casts in Lean (marking just position)
 - refiments mapped to sigma types with calls to Lean automation
-  (e.g. an untrusted Z3 tactic) for finding the witness
+  (e.g. an untrusted Z3 tactic) for discharging the proof obligation
 - semantic termination checking and termination metrics to accessibility predicates
 - need to introduce coercions for subtyping?
+- automation in Lean: done by calling Z3 at first
 - ... 
 
 ## Demo for May
