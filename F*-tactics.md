@@ -26,9 +26,9 @@ As in Lean, we will provide a `term` datatype that exposes the internal term rep
 
 ### Implementation strategy
 
-By linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
+By dynamically linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
 
-CH: Does this mean that we're giving up the F# variant of the type-checker? (for anything other than bootstrapping maybe?)
+Longer-term we could do the same story in F# too.
 
 ## Tactic effect
 
@@ -51,7 +51,12 @@ Operations we envision exporting for the `Tactic` effect:
 
 Where `<tactic> ∈ {z3, lean, christoph, nonlinear}`
 
+## Interaction story
+
+To be determined
+
 ## Board pictures
 
 ![Board](https://i.imgsafe.org/f8b1f19a12.jpg)
 ![Board](https://i.imgsafe.org/f8b218565f.jpg)
+
