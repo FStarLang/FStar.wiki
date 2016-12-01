@@ -1,5 +1,7 @@
 # Discussion from Nov 30, 2016
 
+We would like to design and implement a tactic language for F* inspired by the tactic language of Lean.
+
 ## Effect order
 
 `Pure <: ML <: Tactic <: Meta`
