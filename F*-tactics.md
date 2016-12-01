@@ -33,11 +33,11 @@ CH: Does this mean that we're giving up the F# variant of the type-checker? (for
 The `Tactic` effect is a sub-effect of `Meta` aimed at preserving soundness, by only allowing the type-checker's internal state to be changed in safe ways. It can still read the type-checker's state without further restrictions. This seems like a pragmatic way to ensure soundness without going into the pain of having proof terms or even a small LCF-style kernel.
 
 Operations we envision exporting for the tactic effect:
-- reading the state (e.g. get_locals in Lean)
+- reading the state (e.g. [`get_local`](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L256) in Lean)
 - `z3 : unit -> Tactic unit`
 - `exact: term -> Tactic unit`
 - `normalize: term -> Tactic term`
-- `unify: term -> term -> Tactic unit` (with a variant for definitional equality, which doesn't instantiate unification variables)
+- `unify: term -> term -> Tactic unit` (with a variant for [definitional equality](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
 - `intro: name -> Tactic unit`
 - `revert`
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
@@ -46,4 +46,3 @@ Operations we envision exporting for the tactic effect:
 
 ![Board](https://i.imgsafe.org/f8b1f19a12.jpg)
 ![Board](https://i.imgsafe.org/f8b218565f.jpg)
-
