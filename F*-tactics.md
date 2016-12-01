@@ -39,4 +39,4 @@ Operations we envision exporting for the tactic effect:
 - `unify: term -> term -> Tactic unit` (with a variant for definitional equality, which doesn't instantiate unification variables)
 - `intro: name -> Tactic unit`
 - `revert`
-- ...
+- ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
