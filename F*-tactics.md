@@ -4,7 +4,9 @@
 
 ## Implementation strategy
 
-By linking in the OCaml native code compiler, per dicussion with Jonathan.
+By linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
+
+CH: Does this mean that we're giving up the F# variant of the type-checker? (for anything other than bootstrapping maybe?)
 
 ## Effect order
 
