@@ -14,12 +14,13 @@ This is the `ML` effect (divergence, exceptions, state) with additional support 
 - ...
 
 Internal state includes:
-- list of top-level definitions
-- typing context
+- list of imported modules
+- list of previous top-level definitions for current module
+- typing context (bound variables)
 - the statement we're trying to prove
 - (Lean has: list of proof goals and a distinguished final one)
 
-As in Lean, we will provide an `term` data type that exposes the internal term representation of F*. Uses of `term` are compiled directly to uses of F*'s internal data types.
+As in Lean, we will provide a `term` data type that exposes the internal term representation of F* (called `expr` in Lean). Uses of `term` are compiled directly to uses of F*'s internal `term/term'` data type.
 
 ### Implementation strategy
 
