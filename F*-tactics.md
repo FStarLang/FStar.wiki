@@ -15,8 +15,10 @@ This is the ML effect with additional support for reading and writing the type-c
 Internal state includes:
 - list of top-level definitions
 - typing context
+- the statement we're trying to prove
+- (Lean has: list of proof goals and a distinguished final one)
 
-As in Lean, we will provide an `expr` data type that exposes the internal term representation of F*. Uses of `expr` are compiled directly to uses of F*'s internal data types.
+As in Lean, we will provide an `term` data type that exposes the internal term representation of F*. Uses of `term` are compiled directly to uses of F*'s internal data types.
 
 ### Implementation strategy
 
@@ -28,6 +30,12 @@ CH: Does this mean that we're giving up the F# variant of the type-checker? (for
 
 The `Tactic` effect is a sub-effect of Meta aimed at preserving soundness, by only allowing the type-checker's internal state to be changed in safe ways. It can still read the type-checker's state without further restrictions. This seems like a pragmatic way to ensure soundness without going into the pain of having proof terms or even a small LCF-style kernel.
 
-
-
-
+Operations we envision exporting for the tactic effect:
+- reading the state (e.g. get_locals in Lean)
+- `z3 : unit -> Tactic unit`
+- `exact: term -> Tactic unit`
+- `normalize: term -> Tactic term`
+- `unify: term -> term -> Tactic unit` (with a variant for definitional equality, which doesn't instantiate unification variables)
+- `intro: name -> Tactic unit`
+- `revert`
+- ...
