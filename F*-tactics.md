@@ -13,7 +13,7 @@ This is the `ML` effect (divergence, exceptions, state) with additional support 
 - program generation, e.g. by [lightweight modular staging](https://scala-lms.github.io/)
 - ...
 
-Internal state includes:
+Internal state of the type-checker includes:
 - list of imported modules
 - list of previous top-level definitions for current module
 - typing context (bound variables)
