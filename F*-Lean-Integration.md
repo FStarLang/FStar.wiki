@@ -1,5 +1,5 @@
 
-# Encoding F* proof obligations in Lean (Nov 30)
+# Encoding F* obligations in Lean (Nov 30)
 
 In any case we need a way to convert the proof obligations obtained by the Dijkstra monads to Lean. These proof obligations do not include things like pattern matching and recursion. However, these proof obligations have to be checked in a context that includes arbitrary F* definitions with pattern matching and recursion.
 
