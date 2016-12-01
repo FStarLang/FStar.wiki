@@ -43,4 +43,6 @@ Operations we envision exporting for the tactic effect:
 
 ## Board pictures
 
+![Board](https://s17.postimg.org/sswmhohnf/20161130_163607_HDR.jpg)
+![Board](https://s17.postimg.org/3o5m49i6z/20161130_163602_HDR.jpg)
 
