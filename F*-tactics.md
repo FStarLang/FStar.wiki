@@ -37,7 +37,8 @@ Operations we envision exporting for the tactic effect:
 - `z3 : unit -> Tactic unit`
 - `exact: term -> Tactic unit`
 - `normalize: term -> Tactic term`
-- `unify: term -> term -> Tactic unit` (with a variant for [definitional equality](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
+- `unify: term -> term -> Tactic unit`
+(with a variant for [definitional equality](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
 - `intro: name -> Tactic unit`
 - `revert`
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
