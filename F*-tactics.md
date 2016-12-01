@@ -1,7 +1,5 @@
 # Discussion with Leo et al (Nov 30, 2016)
 
-
-
 ## Implementation strategy
 
 By linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
@@ -17,6 +15,7 @@ Pure <: ML <: Tactic <: Meta
 This is the ML effect with additional support for reading and writing the type-checker's internal state. Useful for implementing tactics as well as other meta-programs such as:
 - the Dijkstra monad transformations
 - parser and pretty printer extensions
+- program generation, e.g. by [lightweight modular staging](https://scala-lms.github.io/)
 - ...
 
 ## Tactic effect
