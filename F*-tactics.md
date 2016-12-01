@@ -6,7 +6,7 @@
 
 ## Meta effect
 
-This is the `ML` effect with additional support for reading and writing the type-checker's internal state. Useful for implementing tactics as well as other meta-programs such as:
+This is the `ML` effect (divergence, exceptions, state) with additional support for reading and writing the type-checker's internal state. Useful for implementing tactics as well as other meta-programs such as:
 - the Dijkstra monad transformations
 - parser and pretty printer extensions
 - program generation, e.g. by [lightweight modular staging](https://scala-lms.github.io/)
