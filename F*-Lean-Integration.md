@@ -8,7 +8,8 @@ There are more options for encoding these F* definitions:
 - we could turn them into equations that get converted to Lean using the same conversion as for proof obligations
   + but then we would be duplicating quite a lot of work that's already happening in Lean's equation compiler and we get none of the soundness guarantees it obtains by producing proof terms
   + the advantage of this would be for implementing fold/unfold tactics in F*
-- **Russel for Lean** we could try a direct encoding: F* match maps to Lean match, F* fixpoints map to Lean fixpoints
+- **Russel for Lean**
+  + direct encoding: F* match maps to Lean match, F* fixpoints map to Lean fixpoints
   + this requires extensions to the Lean equation compiler, but that's anyway good to have for Lean
 
 Challenges to overcome:
