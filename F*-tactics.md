@@ -1,4 +1,4 @@
-# Discussion with Leo et al (Nov 30, 2016)
+# Discussion on Nov 30, 2016
 
 ## Implementation strategy
 
@@ -19,4 +19,7 @@ This is the ML effect with additional support for reading and writing the type-c
 - ...
 
 ## Tactic effect
+
+The tactic effect is a subeffect of Meta that's aimed at preserving soundness, by only allowing the type-checker's internal state to be changed in safe ways. It can still read the internal state without further restrictions.
+
 
