@@ -61,6 +61,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Cheap functors]]
 * [[Indexed effects]]
 * [[F* tactics]]
+* [[F* Lean Integration]]
 * [[Style guide]]
 * [[let mutable]]
 
