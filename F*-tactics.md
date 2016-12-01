@@ -42,6 +42,12 @@ Operations we envision exporting for the tactic effect:
 - `revert`
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
 
+## First use case of this (May demo?)
+
+`let f (x:t) = e <: ST t wp by <tactic>`
+
+Where `<tactic> ∈ {z3, lean, christoph, nonlinear}`
+
 ## Board pictures
 
 ![Board](https://i.imgsafe.org/f8b1f19a12.jpg)
