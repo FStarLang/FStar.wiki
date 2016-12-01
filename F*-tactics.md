@@ -1,4 +1,4 @@
-# Discussion on Nov 30, 2016
+# Discussion from Nov 30, 2016
 
 ## Implementation strategy
 
