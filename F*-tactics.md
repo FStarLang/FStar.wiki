@@ -22,7 +22,7 @@ Internal state of the type-checker includes:
 - the statement we're trying to prove
 - (Lean has: list of proof goals and a distinguished final one)
 
-As in Lean, we will provide a `term` datatype that exposes the internal term representation of F* (called `expr` in Lean). Uses of `term` are compiled directly to uses of F*'s internal `term/term'` datatype.
+As in Lean, we will provide a `term` datatype that exposes the internal term representation of F* (called `expr` in Lean). Uses of `term` are compiled directly to uses of F*'s internal `term/term'` datatype. The representation of terms in tactics could be named and only behind the scenes desugar to locally nameless.
 
 ### Implementation strategy
 
