@@ -8,7 +8,7 @@ CH: Does this mean that we're giving up the F# variant of the type-checker? (for
 
 ## Effect order
 
-Pure <: ML <: Tactic <: Meta
+`Pure <: ML <: Tactic <: Meta`
 
 ## Meta effect
 
