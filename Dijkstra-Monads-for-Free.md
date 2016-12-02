@@ -195,6 +195,7 @@ Please note that the scrutinee of a match does **not** get the bind-insertion tr
 
 ## Elaboration of other effect combinators
 
+
 See `src/typechecker/dmff.fs`. Most importantly, you can use the following names after the effect has been defined:
-- `STATE.pre`, `STATE.post`, `STATE.wp`: extracted from the CPS'd version of `repr`
-- `STATE.repr`: the elaborted version of `repr` with a full type that mentions its `wp`
+- `STATE?.pre`, `STATE?.post`, `STATE?.wp`: extracted from the CPS'd version of `repr`
+- `STATE?.repr`: the elaborted version of `repr` with a full type that mentions its `wp`
