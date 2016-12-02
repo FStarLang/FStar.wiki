@@ -1,12 +1,12 @@
 F* has had modules and namespaces since its inception. Pull request [772](../../pull/772) introduces a number of related improvements, which this article explains in extenso.
 
-* [Modules](#modules-)
-* [`open`](#open--)
-* [Shadowing and local `open`](#shadowing-and-local-open-)
-* [Local `open` and interleaving](#local-open-and-interleaving-)
-* [Namespaces](#namespaces-)
-* [Module abbreviations](#module-abbreviations-)
-* [Summary: name resolution](#summary-name-resolution-)
+* [Modules](#modules)
+* [`open`](#open)
+* [Shadowing and local `open`](#shadowing-and-local-open)
+* [Local `open` and interleaving](#local-open-and-interleaving)
+* [Namespaces](#namespaces)
+* [Module abbreviations](#module-abbreviations)
+* [Summary: name resolution](#summary-name-resolution)
 
 # Modules
  
