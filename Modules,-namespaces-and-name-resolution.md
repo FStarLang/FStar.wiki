@@ -1,14 +1,14 @@
 F* has had modules and namespaces since its inception. Pull request [772](../../pull/772) introduces a number of related improvements, which this article explains in extenso.
 
-* [Modules](#modules)
-* [`open`](#open)
-* [Shadowing and local `open`](#local-open)
-* [Local `open` and interleaving](#local-open-interleaving)
-* [Namespaces](#namespaces)
-* [Module abbreviations](#module-abbrevs)
-* [Summary: name resolution](#summary)
+* [Modules](#modules-)
+* [`open`](#open--)
+* [Shadowing and local `open`](#shadowing-and-local-open-)
+* [Local `open` and interleaving](#local-open-and-interleaving-)
+* [Namespaces](#namespaces-)
+* [Module abbreviations](#module-abbreviations-)
+* [Summary: name resolution](#summary-name-resolution-)
 
-# Modules <a id="modules"></a>
+# Modules
  
 Similarly to OCaml, a F* module is a collection of top-level definitions of types, terms (and also effects), introduced by a module name:
  
@@ -41,7 +41,7 @@ let example : ModuleA.typ =
 
 **IMPORTANT:** Contrary to OCaml, F* has no nested modules. In other words, a module cannot contain other modules. Thus, a F* source file always contains exactly one module.
 
-# `open`  <a id="open"></a>
+# `open`
  
 However, it is not always necessary to manually qualify every access to `ModuleA` in `ModuleB`. Similarly to OCaml, F* allows users to access definitions of `ModuleA` without qualifying them, using the `open` keyword. Thus `ModuleB` can be equivalently rewritten as `ModuleC` below:
 
@@ -70,7 +70,7 @@ let term2 = ModuleC.term (* <-- this will fail. *)
 let term3 = ModuleA.term (* <-- this will succeed. *)
 ```
 
-# Shadowing and local `open` <a id="local-open"></a>
+# Shadowing and local `open`
 
 Consider the following example:
 ```
@@ -118,7 +118,7 @@ let example = left + U.(middle + right)
 
 **NOTE:** `.(` is a token, i.e. no whitespace is allowed in between `.` and `(` 
 
-# Local `open` and interleaving <a id="local-open-interleave"></a>
+# Local `open` and interleaving
 
 Consider the following example:
 
@@ -137,7 +137,7 @@ let example =
 
 Here, `example` will have value 1+4 because `let open M` makes `M.a` shadow the locally-defined `a`, but since `b` is defined after `let open M`, it thus shadows `M.b`.
 
-# Namespaces <a id="namespaces"></a>
+# Namespaces
 
 A module name can itself be qualified by names (each starting with an upper-case letter), yielding a _long module name_. For instance:
 
@@ -195,7 +195,7 @@ In this example, `A` is said to be a _namespace_ that is opened to resolve modul
   let example = Y.u (* resolves to Y.u, not A.X.Y.u, thus fails *)
   ```
 
-# Module abbreviations <a id="module-abbrevs"></a>
+# Module abbreviations
 
 Long module names can be too long. So, it is possible to define module abbreviations:
 
@@ -264,7 +264,7 @@ open C (* <-- module abbrev allowed, so actually opens module A *)
 let example = x (* <-- works, resolves to A.x *)
 ```
 
-# Summary: name resolution <a id="summary"></a>
+# Summary: name resolution
 
 `open A` 
 * `A` must be a fully qualified namespace or module name, or a module abbrev. In other words, `open` is not honored to resolve `A` itself, but `module A = ...` is.
