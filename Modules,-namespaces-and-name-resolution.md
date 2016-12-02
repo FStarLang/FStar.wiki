@@ -1,13 +1,13 @@
 F* has had modules and namespaces since its inception. Pull request [772](../../pull/772) introduces a number of related improvements, which this article explains in extenso.
 
-* [Modules](#modules)
+* [Modules](modules)
 * `open`
 * Shadowing and local `open`
 * Namespaces
 * Module abbreviations
 * Summary: name resolution
 
-# Modules <a id="modules" />
+# Modules <a id=modules />
  
 Similarly to OCaml, a F* module is a collection of top-level definitions of types, terms (and also effects), introduced by a module name:
  
