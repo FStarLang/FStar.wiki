@@ -1,6 +1,5 @@
-# Discussion from Nov 30, 2016
 
-Would like to design and implement a tactic language for F* inspired by the tactics of Lean.
+Would like to design and implement a tactic language for F* inspired by the tactics of Lean. This is the summary of a discussion in Redmond on Nov 30, 2016, and some more thinking afterwards.
 
 ## Effect order
 
