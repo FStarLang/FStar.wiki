@@ -1,25 +1,38 @@
 Similarly to the OCaml `let open` construct, we have:
-
+ 
+```
+let example1 =
+let open FStar.List in
+rev (append [] [])
+ 
+let example2 =
+FStar.List.(rev (append [] []))
+```
+ 
+The two notations exactly have the same meaning.
+ 
+Modules or namespaces must be either fully qualified, or be a module abbrev, such as in the following examples, which have exactly the same meaning:
+ 
 ```
 module L = FStar.List
-
+ 
 let example1 =
   let open L in
   rev (append [] [])
-
+ 
 let example2 =
-  L (rev (append [] []))
+  L.(rev (append [] []))
 ```
-
-The latter is sugar for the former. Please note that the latter form is slightly different from the OCaml syntax, which would be: `L.(rev (append [] []))`.
-
-**Bug:** you cannot do
-
+ 
+However, you cannot do the following:
+ 
 ```
 open FStar
-
+ 
 let example3 =
-  List (rev (append [] []))
+  List.(rev (append [] []))
 ```
-
-this is a bug and should be fixed.
+ 
+because `List` would be treated as the namespace `List`, not `FStar.List` as one might think. (In other words, module name `M` in `let open M` is rewritten only with module abbrevs, not with namespaces.)
+ 
+**NOTE:** the `Namespace.(term)` notation now supersedes the `Namespace (term)` notation, per pull request  [#772](../../pull/772).
