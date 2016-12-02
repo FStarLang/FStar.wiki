@@ -51,9 +51,9 @@ Operations we envision exporting for the `Tactic` effect:
 
 Where `<tactic> ∈ {z3, lean, christoph, nonlinear}`
 
-## Interaction story
+## Editor integration / User interaction story
 
-To be determined
+To be determined, but of course very important
 
 ## Board pictures
 
