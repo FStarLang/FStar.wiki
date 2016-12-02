@@ -28,7 +28,7 @@ As in Lean, we will provide a `term` datatype that exposes the internal term rep
 
 By dynamically linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
 
-Longer-term we could do the same story in F# too.
+Longer-term we could implement the same story in F# too, so that we can still use the F# type-checker for debugging even programs that have tactics in them.
 
 ## Tactic effect
 
