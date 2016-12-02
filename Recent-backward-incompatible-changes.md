@@ -11,6 +11,11 @@
  
   As a consequence of these changes, `Namespace.ident` can now always be understood as `ident` belonging to module `Namespace` (i.e. `Namespace` is always a valid module name, not a data constructor or effect name) (except for module names or namespaces themselves)
 
+* Backward-incompatible changes introduced by the [new parser](Moving-to-menhir) :
+  - `(| t |)` is no longer accepted as a variant of `( t )` in particular the correct syntax for defining a dependent pair *type* is `(x:a & b(x))` (if the parens are necessary)
+  - The focusing let has been slightly modified : `let ~> rec bidule = ...` has been replaced by `let rec ~> bidule = ...`
+  - The stratified specific `=` qualifier is not available anymore on binders i.e. the deprecated `fun (=x:t) -> ...` must be changed to `fun ($x:t) -> ...`
+
 * `ulib/ml/hyperheap` has been removed in favour of a unified implementation of `FStar_ST.ml` in `ulib/ml`. 
 Targets which use `make -C ulib/ml hyperheap` will break. Use `make -C ulib/ml` and `ulib/ml/fstarlib.cmxa` instead of `ulib/ml/fstarlib-hyperheap.cmxa`.
 
