@@ -1,6 +1,6 @@
 F* has had modules and namespaces since its inception. Pull request [772](../../pull/772) introduces a number of related improvements, which this article explains in extenso.
 
-* [Modules](modules)
+* [Modules](#modules)
 * `open`
 * Shadowing and local `open`
 * Namespaces
