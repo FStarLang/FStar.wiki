@@ -35,4 +35,4 @@ let example3 =
  
 because `List` would be treated as the namespace `List`, not `FStar.List` as one might think. (In other words, module name `M` in `let open M` is rewritten only with module abbrevs, not with namespaces.)
  
-**NOTE:** the `Namespace.(term)` notation now supersedes the `Namespace (term)` notation, per pull request  [#772](../../pull/772).
+**NOTE:** the `Namespace.(term)` notation now supersedes the `Namespace (term)` notation, per pull request  [#772](../pull/772).
