@@ -64,7 +64,7 @@ and
   b = | X | Y of a
 
 (**
-positive number
+top-level let comment 
 @inline
 *)
 let pos : Type0 = i:int{i>0}
