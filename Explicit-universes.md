@@ -14,4 +14,4 @@ A universe variable *must* be prefixed by `'u`. Universe variables are bound at 
 For such an invalid term an error 'Generalized universe in a term containing explicit universe annotation' is reported.
 The compiler options ```--print_universes --print_bound_var_types``` may help debugging such an issue.
 
-Note that now `'u...` is reserved for universe variables, and you can't have type variables named `'u...`.
+Note that `'u...` is solely for universe variables, and you can't have type variables named `'u...`.
