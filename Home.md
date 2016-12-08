@@ -34,6 +34,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Deriving hasEq predicate for inductive types, and types of equalities in F*]]
 * [[Modules, namespaces and name resolution]]
 * [[Local opens]]
+* [[Explicit universes]]
 
 ### Tips and tricks when using F★
 
