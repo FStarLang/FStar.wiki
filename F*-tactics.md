@@ -36,17 +36,17 @@ Longer-term we could implement the same story in F# too, so that we can still us
 The `Tactic` effect is a sub-effect of `Meta` aimed at preserving soundness, by only allowing the type-checker's internal state to be changed in safe ways. It can still read the type-checker's state without further restrictions. This seems like a pragmatic way to ensure soundness without going into the pain of having proof terms or even a small LCF-style kernel.
 
 Operations we envision exporting for the `Tactic` effect:
-- reading the state (e.g. [`get_local`](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L256) in Lean)
+- reading the state (e.g. [`get_local`](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean#L256) in Lean)
 - `z3 : unit -> Tactic unit`
 - `exact: term -> Tactic unit`
 - `normalize: term -> Tactic term`
 - `unify: term -> term -> Tactic unit`
-(with a variant for [definitional equality](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
+(with a variant for [definitional equality](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
 - `intro: name -> Tactic unit`
 - `revert`
 - `type_of: term -> Tactic term`
 - `sorry`/`admit` - allows the user to cheat, but should issue a warning
-- ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
+- ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean))
 
 ## First use case of this (May demo?)
 
