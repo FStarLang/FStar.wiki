@@ -63,3 +63,11 @@ To be determined, but of course very important
 ![Board](https://i.imgsafe.org/f8b1f19a12.jpg)
 ![Board](https://i.imgsafe.org/f8b218565f.jpg)
 
+## Learning Lean tactics, some starting points
+
+  https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean
+  https://github.com/leanprover/lean/blob/master/library/init/meta/mk_dec_eq_instance.lean
+  https://github.com/leanprover/lean/blob/master/library/init/meta/converter.lean
+  https://github.com/leanprover/lean/blob/master/tests/lean/run/converter.lean
+  https://github.com/leanprover/lean/blob/master/library/init/monad.lean
+
