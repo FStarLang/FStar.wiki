@@ -23,6 +23,8 @@ Internal state of the type-checker includes:
 
 As in Lean, we will provide a `term` datatype that exposes the internal term representation of F* (called `expr` in Lean). Uses of `term` are compiled directly to uses of F*'s internal `term/term'` datatype. The representation of terms in tactics could be named and only behind the scenes desugar to locally nameless.
 
+TODO: Discuss quoting and anti-quoting constructs
+
 ### Implementation strategy
 
 By dynamically linking the OCaml native code compiler in the F* binary, per discussion with Jonathan. A bit technical but doesn't seem too hard.
