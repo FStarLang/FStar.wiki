@@ -67,13 +67,13 @@ To be determined, but of course very important
 
 ### Some starting points
 
-  https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean
-  https://github.com/leanprover/lean/blob/master/library/init/meta/mk_dec_eq_instance.lean
-  https://github.com/leanprover/lean/blob/master/library/init/meta/converter.lean
-  https://github.com/leanprover/lean/blob/master/tests/lean/run/converter.lean
-  https://github.com/leanprover/lean/blob/master/library/init/monad.lean (gone?)
+ - https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean
+ - https://github.com/leanprover/lean/blob/master/library/init/meta/mk_dec_eq_instance.lean
+ - https://github.com/leanprover/lean/blob/master/library/init/meta/converter.lean
+ - https://github.com/leanprover/lean/blob/master/tests/lean/run/converter.lean
+ - https://github.com/leanprover/lean/blob/master/library/init/monad.lean (gone?)
 
 ### Bigger examples
 
-  https://github.com/leanprover/library_dev
-  https://github.com/avigad/auto
+ - https://github.com/leanprover/library_dev
+ - https://github.com/avigad/auto
