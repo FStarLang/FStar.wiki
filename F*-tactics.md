@@ -44,6 +44,7 @@ Operations we envision exporting for the `Tactic` effect:
 (with a variant for [definitional equality](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
 - `intro: name -> Tactic unit`
 - `revert`
+- `type_of`: term -> Tactic term
 - `sorry`/`admit` - allows the user to cheat, but should issue a warning
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/lean3/library/init/meta/tactic.lean))
 
