@@ -27,6 +27,7 @@ instead of the more cumbersome
  
 In the case of a multibinder with a refinement `(x y : t { phi })` no 
 variable is bound in `phi`  (which is different from the one-binder case).
+
 So `(x y : t { phi })` is elaborated to `(x:(z:t { phi })) (x:(z:t { phi }))` with z fresh,
 whereas `(x : t { phi })` is elaborated to `(x:(x:t { phi }))`  
 
