@@ -25,6 +25,11 @@ A long-standing request for FStar : having the possibility of writing
 instead of the more cumbersome 
 ````let f (#a : Type) (b : Type) (#c : Type) =...````
  
+In the case of a multibinder with a refinement `(x y : t { phi })` no 
+variable is bound in `phi`  (which is different from the one-binder case).
+So `(x y : t { phi })` is elaborated to `(x:(z:t { phi })) (x:(z:t { phi }))` with z fresh,
+whereas `(x : t { phi })` is elaborated to `(x:(x:t { phi }))`  
+
 ### `val` can take parameters
 `val` is now syntactically closer to `let` and accepts binders before the type ascription e.g.
 ```` val f : (x:int) -> (b:bool) -> unit ````
