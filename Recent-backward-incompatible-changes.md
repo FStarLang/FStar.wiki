@@ -2,6 +2,8 @@
 
 *Please list any other breaking changes you notice here*
 
+* The parser was rewritten using Menhir, which did introduce some changes:
+  https://github.com/FStarLang/FStar/wiki/Moving-to-menhir
 * Pull request [#772](../../pull/772) introduces the following non-backward-compatible syntax changes:
   + `Modul (term)`  now becomes `Modul.(term)`
   + `Datacon.param` now becomes `Datacon?.param` (e.g. `Some.v` now becomes `Some?.v`)
