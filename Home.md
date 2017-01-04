@@ -67,6 +67,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Style guide]]
 * [[let mutable]]
 * [[Large-scale separate verification & compilation]]
+* [[Roadmap for usable interfaces]]
 
 ### List of project topics on F*
 
