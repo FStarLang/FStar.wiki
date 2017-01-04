@@ -16,9 +16,9 @@ Ideally, we want the following dependency graph:
 ```
 
 `-,
-   \              ,--- Crypto.fsti   <----   miTLS
-C1  `-,  <--,     |
-       \     \    v
+   \                 ,--- Crypto.fsti   <----   miTLS
+C1  `-,  <--,        |
+       \     \       v
   C2    | <--'-- Crypto.fst
         |    ____,|
   C3   /  <-'    /
