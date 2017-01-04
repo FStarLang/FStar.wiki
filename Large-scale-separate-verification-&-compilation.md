@@ -16,10 +16,10 @@ Ideally, we want the following dependency graph:
 ```
 
 `-,
-   \                 ,--- Crypto.fsti   <----   miTLS
-C1  `-,  <--,        |
-       \     \       v
-  C2    | <--'-- Crypto.fst
+   \                      Crypto.fsti  <---   miTLS (contains "Crypto.foo") 
+C1  `-,  <--,                 ^                      |
+       \     \                |                      |
+  C2    | <--'----,-----  Crypto.fst   <-------------'        
         |    ____,|
   C3   /  <-'    /
 C4  ,-'  <------'
@@ -38,13 +38,13 @@ This means that we can split verification, extraction and build in two steps:
 - verify miTLS _against_ Crypto.fsti *ONLY*.
 
 The latter step is a net improvement, because we operate in a special mode where:
-- the dependency graph is cut off (the arrow from Crypto.fsti to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
+- the dependency graph is cut off (the arrow from miTLS to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
 - we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
 - people can work on C1 .. C4 separately.
 
 ## Achieving modularity right now
 
-Right now, when faced with both Crypto.fst and Crypto.fsti, F\* generates a dependency on both files. We introduce a new option, `--partial`, that controls whether the arrow from Crypto.fsti to Crypto.fst exists in the dependency graph or not.
+Right now, when faced with both Crypto.fst and Crypto.fsti, F\* generates a dependency on both files. We introduce a new option, `--partial`, that controls whether the arrow from miTLS to Crypto.fst exists in the dependency graph or not.
 
 ### Verification
 
@@ -62,7 +62,8 @@ Implementation note: this is a two-liner because the code for `--partial` is sti
 Corner cases:
 - `fstar --partial foo.fsti foo.fst` (still verifies both)
 - `fstar --partial --verify_module Foo foo.fsti foo.fst` (must verify the interleaving of the two)
-- `fstar --interactive` (implies `--partial` to make sure that opening `foo.fsti` does not trigger an interleaving with `foo.fst`)
+- `fstar --interactive` (implies `--partial`)
+- `fstar foo.fsti` (does NOT pick up `foo.fst` because the arrow is from the `fst` to the `fsti`)
 
 ### Extraction
 
