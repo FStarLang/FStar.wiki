@@ -80,3 +80,12 @@ let test =
 ## Precedence of array assignment operators
 
 Assignment operators sit at the precedence level of statements, which bind looser than expressions. This means that you cannot use `h.[x] <- e` in an expression, for instance, if you overload `op_String_Assignment` to represent functional updates of the heap in a specification. In practice, you'll have to write `(ensures (h' == (h.[x] <- e)))`. This is unlike OCaml, where you can write the (not very useful) `() = e1.[e2] <- e3`.
+
+# Usage conventions
+
+(tentative)
+
+- `op_String_` variants (with square brackets) are used for HyperHeap (and possibly other heap models) -- this are functional updates
+- `op_Array_` variants (with parentheses) are used for Buffers (and possibly other Array variants) -- these are stateful updates
+- `op_Curly_` variants (to be added) are used for Sequences -- these are functional updates
+- `op_Angle_` variants (to be added)
