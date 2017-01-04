@@ -41,7 +41,7 @@ The latter step is a net improvement, because:
 - we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
 - people can work on C1 .. C4 separately.
 
-## Achieving modularity
+## Achieving modularity right now
 
 Right now, when faced with both Crypto.fst and Crypto.fsti, F\* generates a dependency on both files. We introduce a new option, `--partial`, that controls whether the arrow from Crypto.fsti to Crypto.fst exists in the dependency graph or not.
 
@@ -52,7 +52,35 @@ We have:
 - `--verify_module Mi`: this implies `--partial`, because we're only interested in specific modules Mi; the dependency graph may have several connected components, but each Mi MUST be in the graph (JP: check that this is indeed a hard error)
 - default behavior: verify modules passed on the command-line only; rely on the user-provided `--partial` to determine whether to follow dependency arrows from interfaces to implementations
 
+Workflow:
+- Verifying the Crypto part means invoking `fstar Crypto.fst`, which discovers the entire dependency graph.
+- Verifying miTLS against Crypto means invoking `fstar miTLSMain.fst --partial`, which stops at the `Crypto.fsti` boundary.
+
 Implementation note: this is a two-liner because the code for `--partial` is still there with a note saying that this is the `--stratified` behavior.
 
 ### Extraction
 
+We have:
+- `--no_extract``
+- `--codegen (OCaml|FSharp|Kremlin)`
+
+Workflow:
+- `fstar --codegen OCaml Crypto.fst` for the crypto library
+- `fstar --partial --codegen OCaml miTLSMain.fst` for miTLS
+
+Since the latter invocation "sees" only `Crypto.fsti`, and since having only an `fsti` in the dependency graph means "realized module, don't extract" (see [[F★ Interfaces (simple version)]] for a reminder), this means that the latter invocation of F\* generates ML modules that assume a properly-implemented `Crypto.ml`, which is great because we produced it using the first invocation of F\*.
+
+### Build
+
+We can even go further, and build a `crypto.cmxa` (OCaml) and `crypto.a` (Kremlin) for the crypto library, and never rebuild it.
+
+## Going further: F* bundles
+
+This is all fine, but:
+- no one enforces that `Crypto.fsti` is up-to-date with regards to the Crypto modules. That is, miTLS may keep verifying against a modified Crypto.fsti that no one verified against Crypto.fst
+- proliferation of files
+
+Cédric suggests (for the long-term), a `fstx` package that contains:
+- `Crypto.fsti`
+- `crypto.cmxa`
+- `crypto.a`
