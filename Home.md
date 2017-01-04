@@ -66,6 +66,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[F* Lean Integration]]
 * [[Style guide]]
 * [[let mutable]]
+* [[Large-scale separate verification & compilation]]
 
 ### List of project topics on F*
 
