@@ -57,7 +57,7 @@ We have:
 - default behavior: verify modules passed on the command-line only; rely on the user-provided `--partial` to determine whether mentioning "Crypto" generates a dependency on `Crypto.fsti` only OR `Crypto.fsti` and `Crypto.fst`
 
 Workflow:
-- Verifying the Crypto part means invoking `fstar Crypto.fst`, which discovers the entire dependency graph.
+- Verifying the Crypto part means invoking `fstar Crypto.fst`
 - Verifying miTLS against Crypto means invoking `fstar miTLSMain.fst --partial`, which stops at the `Crypto.fsti` boundary.
 
 Implementation note: this is a two-liner because the code for `--partial` is still there with a note saying that this is the `--stratified` behavior.
