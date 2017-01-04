@@ -24,7 +24,7 @@ C1  `-,  <--,        |
   C3   /  <-'    /
 C4  ,-'  <------'
    /
-  |
+  |                              (a dependency graph -- artist's view)
 ,-'
 ```
 
