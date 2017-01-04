@@ -16,11 +16,11 @@ Ideally, we want the following dependency graph:
 ```
 
 `-,
-   \              Crypto.fsti   <----   miTLS
+   \              ,--- Crypto.fsti   <----   miTLS
 C1  `-,  <--,     |
        \     \    v
-  C2    | <-- Crypto.fst
-        |    ____ |
+  C2    | <--'-- Crypto.fst
+        |    ____,|
   C3   /  <-'    /
 C4  ,-'  <------'
    /
@@ -28,9 +28,10 @@ C4  ,-'  <------'
 ,-'
 ```
 
+- there are series of cryptographic modules C1 .. C4;
 - miTLS only needs a handful of functions exported by Crypto.fsti;
 - Crypto.fsti does NOT depend on any of the crypto modules C1 ...C4; rather, it uses a combination of abstract types and type abbreviations to expose a standalone cryptographic interface
-- the _implementation_ of Crypto.fsti, that is, Crypto.fst, provides concrete functions and contains a myriad of dependencies of each of the crypto modules C1 through C4.
+- the _implementation_ of Crypto.fsti, that is, Crypto.fst, provides concrete functions and contains a myriad of dependencies against each of the crypto modules C1 through C4.
 
 This means that we can split verification, extraction and build in two steps: 
 - verify C1 .. C4, Crypto.fst _and_ Crypto.fsti together
