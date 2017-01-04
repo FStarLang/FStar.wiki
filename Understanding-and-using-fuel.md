@@ -46,3 +46,4 @@ Such proof obligations could be reduced directly by F★'s normalizer, which is 
   assert (normalize (List.Tot.length (l1 @ l3 @ l5)) = 9)
 ```
 
+**JP**: I think this has been implemented and the syntax is `assert_norm e`
