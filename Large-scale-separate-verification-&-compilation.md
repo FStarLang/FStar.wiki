@@ -11,7 +11,7 @@ The running example is miTLS, which wants to verify against HACL/lib (née `low-
 
 ## A look at the dependency graph
 
-Ideally, we want the following dependency graph:
+Consider the following dependency graph. Arrows are found by the dependency discovery mechanism, starting from miTLS as the root of the traversal.
 
 ```
 
