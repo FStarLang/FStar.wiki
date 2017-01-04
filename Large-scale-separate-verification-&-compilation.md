@@ -54,7 +54,7 @@ Right now, when faced with both Crypto.fst and Crypto.fsti, F\* generates a depe
 We have:
 - `--verify_all`: this implies NOT(`--partial`), because we want to verify all the project
 - `--verify_module Mi`: this implies `--partial`, because we're only interested in specific modules Mi; the dependency graph may have several connected components, but each Mi MUST be in the graph (JP: check that this is indeed a hard error)
-- default behavior: verify modules passed on the command-line only; rely on the user-provided `--partial` to determine whether to follow dependency arrows from interfaces to implementations
+- default behavior: verify modules passed on the command-line only; rely on the user-provided `--partial` to determine whether mentioning "Crypto" generates a dependency on `Crypto.fsti` only OR `Crypto.fsti` and `Crypto.fst`
 
 Workflow:
 - Verifying the Crypto part means invoking `fstar Crypto.fst`, which discovers the entire dependency graph.
