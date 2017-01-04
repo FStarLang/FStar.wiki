@@ -37,7 +37,7 @@ This means that we can split verification, extraction and build in two steps:
 - verify C1 .. C4, Crypto.fst _and_ Crypto.fsti together
 - verify miTLS _against_ Crypto.fsti *ONLY*.
 
-The latter step is a net improvement, because:
+The latter step is a net improvement, because we operate in a special mode where:
 - the dependency graph is cut off (the arrow from Crypto.fsti to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
 - we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
 - people can work on C1 .. C4 separately.
@@ -58,6 +58,11 @@ Workflow:
 - Verifying miTLS against Crypto means invoking `fstar miTLSMain.fst --partial`, which stops at the `Crypto.fsti` boundary.
 
 Implementation note: this is a two-liner because the code for `--partial` is still there with a note saying that this is the `--stratified` behavior.
+
+Corner cases:
+- `fstar --partial foo.fsti foo.fst` (still verifies both)
+- `fstar --partial --verify_module Foo foo.fsti foo.fst` (must verify the interleaving of the two)
+- `fstar --interactive` (implies `--partial` to make sure that opening `foo.fsti` does not trigger an interleaving with `foo.fst`)
 
 ### Extraction
 
