@@ -18,7 +18,7 @@ Ideally, we want the following dependency graph:
 `-,
    \                      Crypto.fsti  <---   miTLS (contains "Crypto.foo") 
 C1  `-,  <--,                 ^                      |
-       \     \                |                      |
+       \     \                |                      | !!dubious arrow!!
   C2    | <--'----,-----  Crypto.fst   <-------------'        
         |    ____,|
   C3   /  <-'    /
@@ -28,6 +28,9 @@ C4  ,-'  <------'
 ,-'
 ```
 
+**The gist of the proposal is to add an option to control whether the "dubious arrow" exists or not in the dependency graph**. In other words, what it means to "have a dependency on Crypto".
+
+The situation is as follows:
 - there are series of cryptographic modules C1 .. C4;
 - miTLS only needs a handful of functions exported by Crypto.fsti;
 - Crypto.fsti does NOT depend on any of the crypto modules C1 ...C4; rather, it uses a combination of abstract types and type abbreviations to expose a standalone cryptographic interface
@@ -38,7 +41,7 @@ This means that we can split verification, extraction and build in two steps:
 - verify miTLS _against_ Crypto.fsti *ONLY*.
 
 The latter step is a net improvement, because we operate in a special mode where:
-- the dependency graph is cut off (the arrow from miTLS to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
+- the dependency graph is cut off (the dubious arrow from miTLS to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
 - we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
 - people can work on C1 .. C4 separately.
 
@@ -80,6 +83,12 @@ Since the latter invocation "sees" only `Crypto.fsti`, and since having only an 
 ### Build
 
 We can even go further, and build a `crypto.cmxa` (OCaml) and `crypto.a` (Kremlin) for the crypto library, and never rebuild it.
+
+## Notes
+
+`--partial` controls what it means to "take a dependency" on `Crypto`. The dependency arrow from an fst to an fsti **always** exists, meaning that `fstar foo.fst` picks up `foo.fsti` (and interleaves) while `fstar foo.fsti` does NOT pick up `foo.fst` and verifies a standalone interface.
+
+Implementation note (JP): this is a known incorrect behavior that has had a corresponding TODO item on my whiteboard for several months now.
 
 ## Going further: F* bundles
 
