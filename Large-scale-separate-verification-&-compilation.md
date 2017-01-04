@@ -27,3 +27,17 @@ C4  ,-'  <------'
   |
 ,-'
 ```
+
+- miTLS only needs a handful of functions exported by Crypto.fsti;
+- Crypto.fsti does NOT depend on any of the crypto modules C1 ...C4; rather, it uses a combination of abstract types and type abbreviations to expose a standalone cryptographic interface
+- the _implementation_ of Crypto.fsti, that is, Crypto.fst, provides concrete functions and contains a myriad of dependencies of each of the crypto modules C1 through C4.
+
+This means that we can split verification, extraction and build in two steps: 
+- verify C1 .. C4, Crypto.fst _and_ Crypto.fsti together
+- verify miTLS _against_ Crypto.fsti *ONLY*.
+
+The latter step is a net improvement, because:
+- the dependency graph is cut off (the arrow from Crypto.fsti to Crypto.fst is gone), meaning that we ignore all the C1 .. C4 files
+- we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
+- people can work on C1 .. C4 separately.
+
