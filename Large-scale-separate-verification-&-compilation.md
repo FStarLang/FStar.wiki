@@ -41,3 +41,18 @@ The latter step is a net improvement, because:
 - we have a bulletproof argument that miTLS won't traverse the abstraction to use some unsafe low-level crypto primitive (F\* doesn't even read the files)
 - people can work on C1 .. C4 separately.
 
+## Achieving modularity
+
+Right now, when faced with both Crypto.fst and Crypto.fsti, F\* generates a dependency on both files. We introduce a new option, `--partial`, that controls whether the arrow from Crypto.fsti to Crypto.fst exists in the dependency graph or not.
+
+### Verification
+
+We have:
+- `--verify_all`: this implies NOT(`--partial`), because we want to verify all the project
+- `--verify_module Mi`: this implies `--partial`, because we're only interested in specific modules Mi; the dependency graph may have several connected components, but each Mi MUST be in the graph (JP: check that this is indeed a hard error)
+- default behavior: verify modules passed on the command-line only; rely on the user-provided `--partial` to determine whether to follow dependency arrows from interfaces to implementations
+
+Implementation note: this is a two-liner because the code for `--partial` is still there with a note saying that this is the `--stratified` behavior.
+
+### Extraction
+
