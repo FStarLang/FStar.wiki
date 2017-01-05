@@ -137,6 +137,22 @@ See, `examples/metatheory/LambdaOmega.fst` for many examples.
 
 **The `unfoldable` qualifier** is the default qualifier on a definition. It states that both F\*'s normalizer and the SMT solver may unfold the definition as needed for type-checking.
 
+While it is hard to specify precisely when a definition may be unfolded, a useful rule of thumb is the following. 
+
+A `unfoldable` definition will be unfolded only if needed for checking that two terms unify or if one is a subtype of another. For example, consider
+
+```
+type nat = x:int{x >= 0}
+let f (x:nat) : int = x
+```
+To check the body of `f` we need to prove that `x:nat` is a subtype of `int`, the annotated result type of `f`.
+
+In this case, F* will unfold the definition of `nat` and check that `x:int{x >= 0}` is a subtype of `int`, which succeeds by refinement subtyping.
+
+Note, in the annotation `x:nat` on the argument of `f`, the definition of `nat` is not unfolded, since it is not necessary for type-checking `f`. As such, in the context for the rest of the program, the type of `f` will appear as `x:nat -> Tot int`, rather than `x:int{x >= 0} -> Tot int` (although these two latter types are definitionally equal, since they are related by an unfolding). 
+
+
+
 ## inline
 
 **The `inline` qualifier** indicates that a type definition must always be reduced by F\*'s normalizer. This is designed for power users that need specific improvements in verification performance.
