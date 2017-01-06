@@ -27,4 +27,35 @@ In particular, we fail to normalize boolean operations (boo!), modulo operations
 
 Decidable equalities are also reduced by the normalizer, using a comparison routine (see `eq_tm` in `syntax/util.fs`) that hopefully corresponds to the same thing as the run-time OCaml polymorphic comparison (which is what we use for extracted code).
 
-### Other
+### Example
+
+Pure applications are normalized, of course. This allows you to leverage partial evaluation to do code specialization as follows:
+
+```
+jonathan@chartreuse:/tmp $ cat Test.fst
+module Test
+
+type alg = | Alg1 | Alg2
+
+inline_for_extraction
+let generic (a: alg): Tot (unit -> ML unit) =
+  fun () ->
+    match a with
+    | Alg1 ->
+        FStar.IO.print_string "special case 1"
+    | Alg2 ->
+        FStar.IO.print_string "special case 2"
+
+let specialized1 = generic Alg1
+let specialized2 = generic Alg2
+```
+
+the final two lines are extracted as:
+
+```
+# 14 "Test.fst"
+let specialized1 : Prims.unit  ->  Prims.unit = (fun uu____31 -> (FStar_IO.print_string "special case 1"))
+
+# 15 "Test.fst"
+let specialized2 : Prims.unit  ->  Prims.unit = (fun uu____38 -> (FStar_IO.print_string "special case 2"))
+```
