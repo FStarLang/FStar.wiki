@@ -8,3 +8,13 @@ The normalization depends on a selected set of steps; these are listed at https:
                                              N.Exclude N.Zeta; N.PureSubtermsWithinComputations; N.Primops]
                                 tcenv lb.lbdef in
 ```
+
+This is not configurable by the user.
+
+Of particular relevance are the `Primops` and `PureSubtermsWithinComputations`.
+
+`Primsops` means that the F\* normalizer reduces some primitive operations. Currently, these are:
+- `Const.op_Addition`, `Const.op_Subtraction`, `Const.op_Multiply`, `Const.op_Division`, `Const.op_LT`, `Const.op_LTE`, `Const.op_GT`, `Const.op_GTE`, `Const.op_Modulus` -- these are the primitive operations that operate on the `int` type defined in Prims
+- for the following classes of machine integers: `Int8`, `UInt8`, `Int16`, `UInt16`, `Int32`, `UInt32`, `Int64`, `UInt64`, `UInt128`, we normalize three operations: `add`, `sub` and `mul` -- this is **insufficient** and we should normalize more operations
+
+In particular, we fail to normalize boolean operations (boo!), modulo operations for machine integers, divisions, underspecified additions, shifts, etc. etc.
