@@ -35,6 +35,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Modules, namespaces and name resolution]]
 * [[Local opens]]
 * [[Explicit universes]]
+* [[Normalization]]
 
 ### Tips and tricks when using F★
 
