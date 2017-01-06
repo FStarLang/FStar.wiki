@@ -23,7 +23,11 @@ In particular, we fail to normalize boolean operations (boo!), modulo operations
 
 ### Pure subterms within computations
 
-For extraction...? 
+Recursively descend under effectful abstractions to find pure subterms that can be normalized according to the current normalization steps.
+
+### Inline for extraction
+
+References to top-level definitions, such `generic` below, *may* reduce into their definition, if marked as `inline_for_extraction`, or `unfold`.
 
 ### Misc.
 
