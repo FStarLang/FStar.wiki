@@ -21,6 +21,10 @@ Of particular relevance are the `Primops` and `PureSubtermsWithinComputations` n
 
 In particular, we fail to normalize boolean operations (boo!), modulo operations for machine integers, divisions, underspecified additions, shifts, etc. etc. We don't even have boolean negation.
 
+### Pure subterms within computations
+
+For extraction...? 
+
 ### Misc.
 
 `list_of_string` is properly reduced by the normalizer -- I suspect this is for the evaluation of Printf.
