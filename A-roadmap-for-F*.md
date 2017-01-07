@@ -1,5 +1,7 @@
 This is intended to be a continually evolving page, describing the planned evolution of F* in the time-frame of 6 months to 1 year. The description here is intentionally high-level---we reference specific issues for more detail, where appropriate. 
 
+Associated with each item is a list of the main people involved in working on that feature. More help is, of course, welcomed.
+
 A roadmap of work items currently underway and expected to be delivered in a shorter time-frame, e.g., weeks, is described on a separate page.
 
 # Releasing F* v1.0
@@ -77,8 +79,45 @@ Tomer, Catalin, Aseem, Nik
 
 The revised lax mode of F* is already a crude approximation of the 1st phase type-checker. It now longer computes any WPs at all. 
 
-We expect in February to start working on refactoring the type-checker based on this design, possibly taking ~2 months to complete a revised 2-phase type-checker.
+We expect in February to start a separate branch for work on refactoring the type-checker based on this design, possibly taking several months to complete a revised 2-phase type-checker.
 
+Targeting, e.g., June, for completion of this branch for merging with master.
 
+# R3: Relational Reasoning via Reification
 
+We plan to demonstrate the use of our new `reify` construct (from DM4F) for doing relational proofs of effectful programs. 
+
+Our immediate goal is to adapt and improve several examples of relational security proofs (`examples/relational/new`), and to write a paper describing this work in February. 
+
+## People involved
+
+Niklas, Cedric, Catalin, Santiago, Aseem, Matteo, Kenji, Guido, Nik
+
+## Timeline
+
+### February 
+
+Wrap up a basic demo and writeup of R3 for CSF
+
+### March and beyond
+
+We plan to further apply this work to treat Low* imperative implementations of crypto algorithms (written for closeness to RFCs) as specifications of optimized, assembly implementations of the same algorithms in Vale, with many other folks involved.
+
+# Recall for Free: Reasoning about monotonic state
+
+During his internship, Danel worked out the metatheory behind F*'s `witness/recall` style of monotonic state.
+
+There are two key ideas: 
+
+1. A state monad, when treated abstractly, can be equipped with a pre-order that restrict how the state evolves, allowing one to conclude that certain properties stable with respect to this pre-order, once observed remain true.
+
+2. While this is a powerful feature, it comes at a cost, i.e., forcing the state monad to be abstract, thereby preventing some kinds of reasoning principles, including, notably extrinsic reasoning. The second main idea is to show that through the use of an indexed state monad, we can control when to break the abstraction giving up monotonic reasoning in favor of extrinsic reasoning, but only when needed.
+
+## People involved
+
+Danel, Kenji, Catalin, Aseem, Nik
+
+## Timeline 
+
+We hope to write this up also by the end of February.
 
