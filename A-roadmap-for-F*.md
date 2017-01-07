@@ -53,6 +53,10 @@ At least: Tahina, Jonathan, Leo, Catalin, Kenji, Aseem, Nik
 
 * By the end of April, plan to release a tactic framework for F*, with Z3 as one end-game tactic (no Lean yet). The release should be backed by a demo illustrate the use of tactics in both Vale and miTLS applications.
 
+### August
+
+Integration of Lean as one of the end-game tactics callable from F* tactics.
+
 # Moving towards a 2-phase type-checker
 
 F\* currently infers universes, types, implicit arguments, effect labels, and WPs all in a single stage. We have started work on revising the type-checker so that we infer universes, types, implicit arguments and effect labels in a first phase, and then infer WPs in a second phase. 
