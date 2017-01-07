@@ -22,6 +22,10 @@ We have for long wanted a tactic language for better controlling proofs.
 
 Now, we have a design proposal, inspired by the design of [Lean 3.0](https://leanprover.github.io), The main page discussing this is: https://github.com/FStarLang/FStar/wiki/F%2A-tactics.
 
+## People involved
+
+At least: Tahina, Jonathan, Leo, Catalin, Kenji, Aseem, Nik
+
 ## Timeline
 
 ### February
@@ -45,7 +49,35 @@ Now, we have a design proposal, inspired by the design of [Lean 3.0](https://lea
 
 * With an intern, work on providing Lean as one of the end-game tactics callable from the F\* tactic framework.
 
+* By the end of April, plan to release a tactic framework for F*, with Z3 as one end-game tactic (no Lean yet). The release should be backed by a demo illustrate the use of tactics in both Vale and miTLS applications.
 
+# Moving towards a 2-phase type-checker
+
+F\* currently infers universes, types, implicit arguments, effect labels, and WPs all in a single stage. We have started work on revising the type-checker so that we infer universes, types, implicit arguments and effect labels in a first phase, and then infer WPs in a second phase. 
+
+The single-phase design was chosen originally because, technically, the choice of WPs can influence the choice of the other inferred terms. However, despite this possibility, our experience in writing a significant number of F* programs shows that we rarely require this kind of close coupling between WPs and the rest of type inference. 
+
+By moving to a 2-phase type-checker, we expect to gain in several dimensions.
+
+* Significantly simplify the implementation of higher-order unification and subtyping (rel.fs) and, as a result, much of the rest of the type-checker. 
+
+* Be able to provide better type-inference results, thereby solving long-standing bug reports that are very difficult to solve in the current design, e.g., https://github.com/FStarLang/FStar/issues/606
+
+* Inferred VCs can be more compact, since we no longer have to speculate while computing VCs about the verification conditions associated with as-yet-unknown implicit arguments. This will also allow us to solve persistent pain points such as https://github.com/FStarLang/FStar/issues/580
+
+* The simplification gains will allow us to contemplate the addition of new, much requested features, e.g., type classes, which would be quite hard to add now to the already overly complex rel.fs
+
+* Finally, the second WP inference phase should essentially amount to implementing almost exactly the systems that we formalize in our papers, allowing us to consider certifying its correctness.
+
+## People involved
+
+Tomer, Catalin, Aseem, Nik
+
+## Timeline
+
+The revised lax mode of F* is already a crude approximation of the 1st phase type-checker. It now longer computes any WPs at all. 
+
+We expect in February to start working on refactoring the type-checker based on this design, possibly taking ~2 months to complete a revised 2-phase type-checker.
 
 
 
