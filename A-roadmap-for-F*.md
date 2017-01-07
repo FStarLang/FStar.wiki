@@ -1,4 +1,4 @@
-This is intended to be a continually evolving page, describing the planned evolution of F* in the time-frame of 6 months to 1 year. The description here is intentionally high-level---we reference specific issues for more detail, where appropriate. 
+This is intended to be a continually evolving page, describing the planned evolution of F* in the time-frame of ~6 months. The description here is intentionally high-level---we reference specific issues for more detail, where appropriate. 
 
 Associated with each item is a list of the main people involved in working on that feature. More help is, of course, welcomed.
 
@@ -125,3 +125,19 @@ Danel, Kenji, Catalin, Aseem, Nik
 
 We hope to write this up also by the end of February.
 
+# Other significant features
+
+Many of these are prerequisites for the larger items mentioned above.
+
+* A new pretty printer
+
+* Indexed effects
+
+* Visualizing proof states
+
+* F* IDE improvements
+   - Jump to definition
+   - Type of a term
+   - Reformat term
+
+* Proofs that rely exclusively on unification and normalization, not SMT
