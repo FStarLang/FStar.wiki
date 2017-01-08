@@ -127,6 +127,14 @@ Danel, Kenji, Catalin, Aseem, Nik
 
 We hope to write this up also by the end of February.
 
+# Vale: Verified interoperability between Low* and ASM
+
+Retargeting Spartan to F* and reconciling the Low*/Vale memory models
+
+## People involved
+
+Chris, Nik, Tahina, Catalin, ...
+
 # Other significant features
 
 Many of these are prerequisites for the larger items mentioned above.
