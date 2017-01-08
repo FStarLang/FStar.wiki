@@ -27,6 +27,8 @@ Now, we have a design proposal, inspired by the design of [Lean 3.0](https://lea
 ## People involved
 
 At least: Tahina, Jonathan, Leo, Catalin, Kenji, Aseem, Nik
+(CH: Victor just started and was hoping he would work on this;
+ Clement joining in summer could work on the interaction/IDE part)
 
 ## Timeline
 
