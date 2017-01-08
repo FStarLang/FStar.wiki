@@ -133,7 +133,7 @@ Retargeting Spartan to F* and reconciling the Low*/Vale memory models
 
 ## People involved
 
-Chris, Nik, Tahina, Aseem, Cedric, Catalin, ...
+Chris, Nik, Tahina, Jonathan, Aseem, Cedric, Catalin, ...
 
 # Other significant features
 
