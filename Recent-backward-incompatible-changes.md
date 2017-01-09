@@ -2,6 +2,7 @@
 
 *Please list any other breaking changes you notice here*
 
+* **17/01/09** breaking change for the interactive mode: F\* no longer accepts `--fsi` and now demands that the path to the file currently edited be passed as an argument to F\* -- see https://github.com/FStarLang/fstar-mode.el/pull/41 for a sample diff for the emacs mode
 * **17/01/09** changes in the semantics of what gets extracted; see [[What is verified, what is extracted?]] for the new semantics and use `--extract_all` to get the old semantics.
 * The parser was rewritten using Menhir, which did introduce some changes:
   https://github.com/FStarLang/FStar/wiki/Moving-to-menhir
