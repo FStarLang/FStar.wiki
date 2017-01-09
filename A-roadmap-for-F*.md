@@ -153,3 +153,5 @@ Many of these are prerequisites for the larger items mentioned above.
    - Reformat term
 
 * Proofs that rely exclusively on unification and normalization, not SMT
+
+* A clean standard library
