@@ -1,5 +1,7 @@
 This is a summary of a lengthly discussion between Cédric Fournet, (jet-lagged) Tahina Ramananandro, and Jonathan Protzenko (current author).
 
+**New:** the new behavior has been implemented! See [[What is verified, what is extracted?]]
+
 ## Problem statement
 
 With Project Everest making steady progress, we are now facing the problem of large-scale F\* developments, and how to achieve some degree of modularity. This is important for:
