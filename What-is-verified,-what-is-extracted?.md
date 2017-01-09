@@ -48,7 +48,7 @@ Extraction is triggered by the presence of a `--codegen` flag.
 
 - *By default, the dependency discovery is partial. All the modules in the dependency graph are extracted. All the extracted modules are written out to disk.*
   
-  **Example:** `fstar --codegen OCaml Main.fsti` will write to disk the interleaving of `Lib.fsti` and Lib.fst` as `Lib.ml` and the extracted interface `Main.fsti` as `Main.ml` -- most likely, `Main.ml` will contain a bunch of `failwith "Not implemented"`
+  **Example:** `fstar --codegen OCaml Main.fsti` will write to disk the interleaving of `Lib.fsti` and `Lib.fst` as `Lib.ml` and the extracted interface `Main.fsti` as `Main.ml` -- most likely, `Main.ml` will contain a bunch of `failwith "Not implemented"`
 
 - `--extract_all` controls the dependency discovery; when present, F\* performs a complete dependency discovery that takes dependencies on implementations too, as above.
 
