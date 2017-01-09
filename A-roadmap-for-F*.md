@@ -131,6 +131,8 @@ We hope to write this up also by the end of February.
 
 Retargeting Spartan to F* and reconciling the Low*/Vale memory models
 
+Demo for May, paper for POPL (early July).
+
 ## People involved
 
 Chris, Nik, Tahina, Jonathan, Aseem, Cedric, Catalin, ...
