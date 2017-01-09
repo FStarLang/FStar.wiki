@@ -52,7 +52,7 @@ Extraction is triggered by the presence of a `--codegen` flag.
 
 - `--extract_all` controls the dependency discovery; when present, F\* performs a complete dependency discovery that takes dependencies on implementations too, as above.
 
-  **Example:** `fstar --codegen OCaml Main.fst` will write to disk the interleaving of `Lib.fsti` and Lib.fst` as `Lib.ml` and the interleaving of `Main.fsti` and `Main.fst` as `Main.ml`
+  **Example:** `fstar --codegen OCaml Main.fst` will write to disk the interleaving of `Lib.fsti` and `Lib.fst` as `Lib.ml` and the interleaving of `Main.fsti` and `Main.fst` as `Main.ml`
 
 - `--no_extract M` affects which modules are written out to disk; it just instructs F\* to skip writing out a specific file to disk.
   
