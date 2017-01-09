@@ -6,16 +6,16 @@ Consider the following situation:
 - `Lib.fst` has an interface `Lib.fsti`
 - everything depends on `Prims` which only has `Prims.fst`
 
-The complete dependency graph (minus Prims) is:
+The complete, non-transitive dependency graph (minus Prims) is:
 
 ```
 Lib.fsti <- Main.fsti
-   ^     ↖     ^
-   |       ↖   |
+   ^      ↙    ^
+   |    ↙      |
 Lib.fst     Main.fst
 ```
 
-The partial dependency graph (minus Prims) is:
+The partial, non-transitive dependency graph (minus Prims) is:
 
 ```
 Lib.fsti <- Main.fsti
