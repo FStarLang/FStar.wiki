@@ -2,6 +2,7 @@
 
 *Please list any other breaking changes you notice here*
 
+* **17/01/09** changes in the semantics of what gets extracted; see [[What is verified, what is extracted?]] for the new semantics and use `--extract_all` to get the old semantics.
 * The parser was rewritten using Menhir, which did introduce some changes:
   https://github.com/FStarLang/FStar/wiki/Moving-to-menhir
 * Pull request [#772](../../pull/772) introduces the following non-backward-compatible syntax changes:
