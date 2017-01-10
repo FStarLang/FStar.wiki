@@ -48,7 +48,7 @@ Operations we envision exporting for the `Tactic` effect:
 - `sorry`/`admit` - allows the user to cheat, but should issue a warning
 - ... ([here are Lean's combinators](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean))
 
-## First use case of this (May demo?)
+## First use case of this (April-May demo?)
 
 `let f (x:t) = e <: ST t wp by <tactic>`
 
@@ -56,7 +56,7 @@ Where `<tactic> ∈ {z3, lean, christoph, nonlinear}`
 
 ## Editor integration / User interaction story
 
-To be determined, but of course very important
+To be determined, but of course very important. Could start with a tactic that prints the current proof goal for "printf tactic debugging".
 
 ## Board pictures
 
