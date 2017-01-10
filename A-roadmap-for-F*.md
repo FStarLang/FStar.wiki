@@ -34,9 +34,9 @@ At least: Tahina, [Jared Roesch](https://jroesch.github.io/), Jonathan, Leo, Cat
 
 * Begin the work of compiling tactics (user-defined F\* terms that manipulate F\* abstract syntax and typing environments) to OCaml binaries that can be dynamically linked with the F\* compiler.
 
-* Deliver by end of Feb, a basic prototype complete by the end of February, which should allow users to:
+* Deliver by end of Feb a basic but complete prototype that should allow users to:
 
-    - Visualize the proof state
+    - Visualize the proof state (largely orthogonal!)
     - Write trusted, ad hoc tactics to pre-process F* VCs before they are fed to Z3.
 
 ### March 
