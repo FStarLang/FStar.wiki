@@ -67,3 +67,5 @@ let specialized1 : Prims.unit  ->  Prims.unit = (fun uu____31 -> (FStar_IO.print
 # 15 "Test.fst"
 let specialized2 : Prims.unit  ->  Prims.unit = (fun uu____38 -> (FStar_IO.print_string "special case 2"))
 ```
+
+JP: actually turns out you don't even need to do the explicit currification
