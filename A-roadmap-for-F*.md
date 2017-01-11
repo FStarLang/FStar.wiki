@@ -87,6 +87,9 @@ We expect in February to start a separate branch for work on refactoring the typ
 
 Targeting, e.g., June, for completion of this branch for merging with master.
 
+## Resources
+ * [Brainstorming page](type_checker_brainstorming) about the best ways to approach this problem 
+
 # R3: Relational Reasoning via Reification
 
 We plan to demonstrate the use of our new `reify` construct (from DM4F) for doing relational proofs of effectful programs. 
