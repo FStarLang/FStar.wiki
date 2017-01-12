@@ -1,11 +1,10 @@
 # A basic run
 
-This invocation will cause F* to verify a bunch of files, emitting a separate .smt2 file for each verification condition it produces.
+This `make` invocation shown below will cause F* to verify a bunch of files, emitting a separate .smt2 file for each verification condition it produces.
 
 I usually first remove all .smt2 files from the FStar working tree and then start the regression run.
 
 ```
-find src -name "*.smt2" -print0 | xargs -0 rm  # remove all existing smt2 files
 make -C src utest -k 12 OTHERFLAGS='--z3refresh --log_queries` # regenerate all of them 
 ```
 
