@@ -6,6 +6,9 @@ TODO (tl): review approaches by Matthieu Sozeau (Coq - new unification algorithm
 
 ## FStar versus Coq/Matita
 
+The POPL2017 paper [DM4F](https://www.fstar-lang.org/papers/dm4free/) proves correctness of the core calculus EMF* (Explicitly Monadic F*) by embedding it into Coq. The main lacking point of this formalization wrt the actual F* implementation seems to be fixpoints and recursion (KM : at least that's my understanding of the situation as 01/2017). The elaboration and type inference from actual F* to EMF* seem to have been treated in the POPL2016 paper [Multi-monadic effects](https://www.fstar-lang.org/papers/mumon/).
+Building up on recent papers on Coq plugin system and [syntactic models](https://www.xn--pdrot-bsa.fr/articles/cpp2017.pdf), it might be possible to have an elaboration of F* to Coq (KM : the main problems that I foresee is the difference about universes : Coq has a predicative Prop universe and cumulativity whereas F* has only predicative universes - and prop is *not* (syntactically at least) a universe - without cumulativity ). In particular the parametric syntactic model of then [weaning translation](https://www.xn--pdrot-bsa.fr/articles/weaning.pdf) has quite some similarity with the elaborations of DM4F. 
+  
 TODO (tl): understand the differences between the type systems
 
 ## Define several alternatives for implementing the algorithm 
@@ -15,3 +18,4 @@ TODO (tl): define several approaches for the problem, do we want:
 2) reference implementation (i.e. lambda-prolog/elpi)
 3) specify the code by extensively testing it
 4) refactor existing code only
+5) Elaboration to a more mainstream typechecker (Coq, Agda, ...)
