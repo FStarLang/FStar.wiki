@@ -19,8 +19,8 @@ TODO (tl): understand the differences between the type systems
 ## Define several alternatives for implementing the algorithm 
 
 TODO (tl): define several approaches for the problem, do we want:
-1. a specification on paper
-2. reference implementation (i.e. lambda-prolog/elpi)
-3. specify the code by extensively testing it
-4. refactor existing code only
-5. Elaboration to a more mainstream typechecker (Coq, Agda, ...)
+* 1) a specification on paper
+* 2) reference implementation (i.e. lambda-prolog/elpi)
+* 3) specify the code by extensively testing it
+* 4) refactor existing code only
+* 5) Elaboration to a more mainstream typechecker (Coq, Agda, ...)
