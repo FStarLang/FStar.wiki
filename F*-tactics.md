@@ -38,7 +38,7 @@ The `Tactic` effect is a sub-effect of `Meta` aimed at preserving soundness, by 
 Operations we envision exporting for the `Tactic` effect:
 - reading the state (e.g. [`get_local`](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean#L256) in Lean)
 - `z3 : unit -> Tactic unit`
-- `exact (t : term) : Tactic unit = if type_of t = goal then ...`
+- `exact (t : term) : Tactic unit = if type_of t <: goal then ...`
 - `normalize: term -> Tactic term`
 - `unify: term -> term -> Tactic unit`
 (with a variant for [definitional equality](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean#L452), which doesn't instantiate unification variables)
