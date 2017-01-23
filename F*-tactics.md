@@ -36,6 +36,7 @@ Longer-term we could implement the same story in F# too, so that we can still us
 The `Tactic` effect is a sub-effect of `Meta` aimed at preserving soundness, by only allowing the type-checker's internal state to be changed in safe ways. It can still read the type-checker's state without further restrictions. This seems like a pragmatic way to ensure soundness without going into the pain of having proof terms or even a small LCF-style kernel.
 
 Operations we envision exporting for the `Tactic` effect:
+- `print/show` ... could start more specialized
 - reading the state (e.g. [`get_local`](https://github.com/leanprover/lean/blob/master/library/init/meta/tactic.lean#L256) in Lean)
 - `z3 : unit -> Tactic unit`
 - `exact (t : term) : Tactic unit = if type_of t <: goal then ...`
