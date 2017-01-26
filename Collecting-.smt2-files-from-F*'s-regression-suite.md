@@ -5,12 +5,14 @@ This `make` invocation shown below will cause F* to verify a bunch of files, emi
 I usually first remove all .smt2 files from the FStar working tree and then start the regression run.
 
 ```
-make -C src utest -k 12 OTHERFLAGS='--z3refresh --log_queries' # regenerate all of them 
+make -C src utest -j 12 OTHERFLAGS='--hint_info --log_queries' HINTS_ENABLED= # regenerate all of them 
 ```
 
-The `--z3refresh` option causes F* to create a separate .smt2 file for each problem.
+The `--hint_info` option causes F* to create a separate .smt2 file for each problem.
 The `--log_queries` causes it to actually write out the .smt2 files to disk.
-The `-k 12` says to use 12 cores; tune it to the number of cores you actually want to use.
+The `-j 12` says to use 12 cores; tune it to the number of cores you actually want to use.
+The `HINTS_ENABLED=` flag disables hints
+(CH: we need a better way to do this even after someone has already passed `-use-hints`)
 
 The generated files are named like
 
