@@ -8,11 +8,11 @@ I usually first remove all .smt2 files from the FStar working tree and then star
 make -C src utest -j 12 OTHERFLAGS='--hint_info --log_queries' HINTS_ENABLED= # regenerate all of them 
 ```
 
-The `--hint_info` option causes F* to create a separate .smt2 file for each problem.
-The `--log_queries` causes it to actually write out the .smt2 files to disk.
-The `-j 12` says to use 12 cores; tune it to the number of cores you actually want to use.
-The `HINTS_ENABLED=` flag disables hints
-(CH: we need a better way to do this even after someone has already passed `-use-hints`)
+- The `--hint_info` option causes F* to create a separate .smt2 file for each problem.
+- The `--log_queries` causes it to actually write out the .smt2 files to disk.
+- The `-j 6` says to use 6 cores; tune it to the number of cores you actually want to use.
+- The `HINTS_ENABLED=` flag disables hints
+  (CH: we need a better way to do this even after someone has already passed `-use-hints`)
 
 The generated files are named like
 
