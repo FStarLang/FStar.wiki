@@ -5,7 +5,7 @@ This `make` invocation shown below will cause F* to verify a bunch of files, emi
 I usually first remove all .smt2 files from the FStar working tree and then start the regression run.
 
 ```
-make -C src utest -j 12 OTHERFLAGS='--hint_info --log_queries' HINTS_ENABLED= # regenerate all of them 
+make -C src utest -j 6 OTHERFLAGS='--hint_info --log_queries' HINTS_ENABLED= # regenerate all of them 
 ```
 
 - The `--hint_info` option causes F* to create a separate .smt2 file for each problem.
