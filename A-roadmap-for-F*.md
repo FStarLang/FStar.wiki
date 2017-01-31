@@ -81,7 +81,7 @@ Tomer, Catalin, Aseem, Nik
 
 ## Timeline
 
-The revised lax mode of F* is already a crude approximation of the 1st phase type-checker. It now longer computes any WPs at all. 
+The revised lax mode of F* is already a crude approximation of the 1st phase type-checker. It no longer computes any WPs at all. 
 
 We expect in February to start a separate branch for work on refactoring the type-checker based on this design, possibly taking several months to complete a revised 2-phase type-checker.
 
