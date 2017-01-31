@@ -126,13 +126,13 @@ Danel, Kenji, Catalin, Aseem, Nik
 
 ## Timeline 
 
-We hope to write this up also by the end of February.
+Start in April when Danel starts in Paris; Paper for POPL (7 July).
 
 # Vale: Verified interoperability between Low* and ASM
 
 Retargeting Spartan to F* and reconciling the Low*/Vale memory models
 
-Demo for May, paper for POPL (early July).
+Demo for May, paper for POPL (7 July).
 
 ## People involved
 
