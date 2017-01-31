@@ -24,7 +24,7 @@ type t =
 
 Since data constructors are always total.
 
-## Type types of `Type`-returning functions
+## The types of `Type`-returning functions
 
 We tend to write `t -> Type` rather than `t -> Tot Type`, since non-total `Type` returning functions are very uncommon.
 
