@@ -27,7 +27,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 
 ### Language design
 
-* [[Syntax of arrow types and default effects]]
+* [[The syntax of arrow types and default effects]]
 * [[Recent backward incompatible changes]]
 * [[Qualifiers-for-definitions-and-declarations]]
 * [[Migrating-code-to-universes]]
