@@ -4,7 +4,7 @@ Associated with each item is a list of the main people involved in working on th
 
 A roadmap of work items currently underway and expected to be delivered in a shorter time-frame, e.g., weeks, is described on a separate page.
 
-# Releasing F* v1.0
+# Releasing F* v0.9.4
 
 We plan to deliver a new release of F\*, consolidating the many gains we've made since our last release.
 
