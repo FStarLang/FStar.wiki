@@ -94,7 +94,7 @@ Targeting, e.g., June, for completion of this branch for merging with master.
 
 We plan to demonstrate the use of our new `reify` construct (from DM4F) for doing relational proofs of effectful programs. 
 
-Our immediate goal is to adapt and improve several examples of relational security proofs (`examples/relational/new`), and to write a paper describing this work in February. 
+Our immediate goal is to adapt and improve several examples of relational security proofs (`examples/rel`), and to write a paper describing this work in February. 
 
 ## People involved
 
