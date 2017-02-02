@@ -4,7 +4,7 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 **Note**: no cross-platform compilation supported at the moment
 
 0. Make sure you have installed all the dependencies to build
-   F\* using the OCaml snapshot (cf. step 3 in INSTALL.md)
+   F\* using the OCaml snapshot (cf. [INSTALL.md](https://github.com/FStarLang/FStar/blob/master/INSTALL.md#prerequisite-for-steps-2-and-3-working-ocaml-setup))
    and you are able to build F* in OCaml using:
 
         $ make -C src ocaml-fstar-ocaml
