@@ -15,9 +15,11 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 
         $ z3 --version
 
-2. Run the following commands:
+2. If this is a release make sure you're at the head of the release branch and that your git status is clean
+
+3. Run the following commands:
 
         $ cd src/ocaml-output
         $ make package
 
-3. Run the [testing of binary packages](https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package)
+4. Run the [testing of binary packages](https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package)
