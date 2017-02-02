@@ -27,7 +27,9 @@ See also [[Creating binary packages for your platform]]
 [issues closed between two dates]: https://github.com/FStarLang/FStar/issues?page=1&q=is%3Aissue+is%3Aclosed+closed%3A%222015-08-29+..+2015-10-09%22&utf8=%E2%9C%93
 
 * Have the volunteers create packages for their platform and add
-  them to the release
+  them to the release. Make sure the volunteers use the right
+  branch and that the commit field in `fstar.exe --version` points
+  to the right commit and is not marked dirty.
 
 * Have the volunteers test the binaries for their platform
   https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
