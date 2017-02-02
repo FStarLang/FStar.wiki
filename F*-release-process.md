@@ -14,9 +14,9 @@ See also [[Creating binary packages for your platform]]
 
 * Bump the version in `version.txt`
 
-* Create a new tag with `git tag v0.9.x.y` and `git push origin --tags`
+* Create a new branch called `v0.9.x.y`
 
-* [Draft a new release] on GitHub using the new tag,
+* [Draft a new release] on GitHub using the new branch,
   the version maybe followed by some mnemonic as the
   release title, and a description of the changes. Can use GitHub for
   a list of [changes between two releases] or of
@@ -31,9 +31,6 @@ See also [[Creating binary packages for your platform]]
 
 * Have the volunteers test the binaries for their platform
   https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
-
-* If something goes terribly wrong, fix it and move the tag
-  http://stackoverflow.com/a/21127037/340297
 
 * At the end of a release, please remember to update the links at:
   https://www.fstar-lang.org/#download
