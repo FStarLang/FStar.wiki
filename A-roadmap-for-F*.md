@@ -98,7 +98,7 @@ Our immediate goal is to adapt and improve several examples of relational securi
 
 ## People involved
 
-Niklas, Cedric, Catalin, Santiago, Aseem, Matteo, Kenji, Guido, Nik
+Niklas, Cedric, Catalin, Santiago, Aseem, Matteo, Kenji, Guido, Nik, Jonathan
 
 ## Timeline
 
