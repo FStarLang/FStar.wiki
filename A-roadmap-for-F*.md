@@ -77,7 +77,7 @@ By moving to a 2-phase type-checker, we expect to gain in several dimensions.
 
 ## People involved
 
-Tomer, Catalin, Aseem, Nik
+Tomer, Aseem, Nik, Kenji, Catalin
 
 ## Timeline
 
