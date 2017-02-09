@@ -11,7 +11,7 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
 
 **General recommendations**
 - The naming convention is in flux. Stay tuned for some consensus, hopefully soon (see [#687](https://github.com/FStarLang/FStar/issues/687)).
-- `Seq`, `Set`, `Map`, `OrdMap`, `OrdSet` contain a minimalistic interface. It is recommended to use the `Properties` module (e.g. `SeqProperties`) to write lemmas / extend these modules.
+- `Seq`, `Set`, `Map`, `OrdMap`, `OrdSet` contain a minimalistic interface. It is recommended to use the `Properties` module (e.g. `Seq.Properties`) to write lemmas / extend these modules.
 - My understanding is that the `hyperheap` folder is only meant to contain modules that must be overridden via `--include path/to/hyperheap`. In clear, no new files should be created in `hyperheap`.
 
 **JP**: putting some questions below that I and others have.
@@ -23,3 +23,4 @@ Here are some tips&tricks if you plan to edit these files and/or submit a pull r
  - `FStar.TSet` vs `FStar.List.Tot`
  - `FStar.MRef` vs `FStar.Monotonic.RRef` 
  - From the names it is not obvious that `FStar.Array` works only with `FStar.Heap` and `FStar.Monotonic.Seq` works only with `FStar.HyperHeap`
+ - Should it be `FStar.Squash.Properties.fst` instead of `FStar.SquashProperties.fst`?
