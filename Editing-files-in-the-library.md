@@ -1,4 +1,4 @@
-F★'s standard library currently resides in `ulib` (as in **u**niverses). The `lib` directory contains the old (stratified) standard library. See [[https://github.com/FStarLang/FStar/blob/master/src/README]] to make sure you don't get confused between the (old) stratified code and the (new) universes code. The former shall go away soon, hopefully.
+F★'s standard library currently resides in `ulib` (as in **u**niverses). The `lib` directory contained the old (stratified) standard library. See [[https://github.com/FStarLang/FStar/blob/master/src/README]] to make sure you don't get confused between the (old) stratified code and the (new) universes code. The former is now mostly gone, so we might want to remove this comment and might consider renaming `ulib` back to `lib`.
 
 Here are some tips&tricks if you plan to edit these files and/or submit a pull request.
 
