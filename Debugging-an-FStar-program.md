@@ -26,3 +26,4 @@ Aside from this linear hierarchy you can have some more debugging information fo
 - Simplification
 - SMTEncoding
 - SMTQuery
+- SMTEncodingReify -- prints the result of reification
