@@ -24,3 +24,20 @@ TODO (tl): define several approaches for the problem, do we want:
 * 3) specify the code by extensively testing it
 * 4) refactor existing code only
 * 5) Elaboration to a more mainstream typechecker (Coq, Agda, ...)
+
+## Details of the "Lax Experiments"
+
+Discussion with Aseem (14/2/2017)
+
+* The Lax mode of the compiler does type inference but does not compute WPs and does not propagate obligations to SMT. Q: I understood form Nik that subtyping is also checked using SMT. Is it planned to test it in the second phase?
+* Aseem has implemented the separation, see commit: https://github.com/FStarLang/FStar/commit/10bc5c4f8f31d2ebc5792d51984a28875ad043ef#diff-c8e927bd0241868682ede8eb0bc1afd2
+Some problems are:
+ * Universe instantiation problem: Aseem thinks it is because of State effects. Universes should not play a role in second phase.
+ * Qualifiers for let binders are computed in first phase and should be used for second phase. Aseem plans on storing errors and load them for second phase.
+ * Some ecoding of obligations to SMT done twice when separating phases right now. Only Prims should be encoded in first phase right now.
+* Lax originated as a compiler for FStar since there are no proofs right now. Name originated from Relax?
+* It is a proof of concept right now
+* Once Aseem's approach works on tests, we can try to optimize each phase and simplify the code
+* Files in focus:
+ * `rel.fs` - a change with regard to honoring universe_lax
+ * `tc.fs` - main separation, see commit above 
