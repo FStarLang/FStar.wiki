@@ -1,1 +1,1 @@
-- Much prettier OCaml extracted code (Victor)
+- Much prettier OCaml extracted code (Victor, #857)
