@@ -12,6 +12,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Sliding admit verification style]]
 * [[rlimits: Machine Independent Resource Limits for Deterministic Execution]]
 * [[What is verified, what is extracted?]]
+* [[Quantifiers and patterns]]
 
 ### Structuring your project; modularity
 
