@@ -41,3 +41,8 @@ Some problems are:
 * Files in focus:
  * `rel.fs` - a change with regard to honoring universe_lax
  * `tc.fs` - main separation, see commit above 
+
+## Ongoing documentation
+
+* [Typechecking internals](_tc_internal) about the actual implementation
+* [Typechecking theory](_tc_theory) about the TC algorithm
