@@ -20,7 +20,15 @@ val test: x:t -> y:t -> z:t -> Lemma
 let test x y z = cut (trigger z y); cut (trigger x (z + y))
 ```
 
-The `SMTPat` pattern in the associativity lemma results in the equality "((x + y) + z == x + (y + z))" being added to Z3's environment, whenever F* sees the pattern `((x+y)+z)`.
+The `SMTPat` pattern in the associativity lemma results in the equality `((x + y) + z == x + (y + z))` being added to Z3's environment, whenever F* sees the pattern `((x+y)+z)`.
 
-The `:pattern` in the `forall` defines an explicit trigger that introduces the equality `a + b == b + a` whenever the `trigger (a + b)` appears in a cut. 
+The `:pattern` in the `forall` defines an explicit trigger that adds the equality `a + b == b + a` whenever the `trigger (a + b)` appears in a cut.
 
+The proof of the `test` lemma follows from the 3 equalities 
+
+```
+(x + y) + z == x + (y + z))    plus_associative lemma
+            == x + (z + y))    z + y = y + z
+            == (z + y) x       x (z + y) = (z + y) x
+QED
+```
