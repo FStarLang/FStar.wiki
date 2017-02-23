@@ -2,7 +2,7 @@ Use `SMTPat` and `pattern` for fine control over SMT proof.
 
 The following example demonstrates the use of patterns in lemmas and forall quantifiers.
 
-The proof of the `test` lemma uses an assumed lemma that defines associativity for `(+): t -> t -> t` and the `forall` pre-condition requiring commutativity for all `t * t`.
+The proof of the `test` lemma uses an assumed lemma that defines associativity for `(+): t -> t -> t` and the `forall` pre-condition requiring commutativity for all `(a:t) * (b:t)`.
 
 ```F#
 assume type t
