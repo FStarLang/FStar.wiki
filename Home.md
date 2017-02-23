@@ -8,10 +8,10 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [Installing F*](https://github.com/FStarLang/FStar/blob/master/INSTALL.md)
 * [[Editor-support-for-F*]]
 * [[Executing F* code]]
+* [[What is verified, what is extracted?]]
 * [[Early stumbling blocks, FAQ]]
 * [[Sliding admit verification style]]
 * [[rlimits: Machine Independent Resource Limits for Deterministic Execution]]
-* [[What is verified, what is extracted?]]
 * [[Quantifiers and patterns]]
 
 ### Structuring your project; modularity
