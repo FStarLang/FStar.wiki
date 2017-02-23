@@ -1,8 +1,9 @@
 Use `SMTPat` and `pattern` for fine control over SMT proof.
 
-The following example demonstrates the use of patterns in lemmas and forall quantifiers.
+The following example demonstrates the use of patterns in lemmas and universal quantifiers.
 
-The proof of the `test` lemma below uses an assumed associativity lemma for `(+): t -> t -> t` and the `forall` pre-condition requiring commutativity of `(+)`.
+The proof of the `test` lemma below uses an assumed associativity lemma for the operation
+`(+): t -> t -> t` and the `forall` quantified formula in the pre-condition, stating commutativity of `(+)`.
 
 ```F#
 assume type t
@@ -26,7 +27,7 @@ The `SMTPat` annotation in `plus_associative` results in the lemma being instant
 
 The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`.
 
-The proof of the `test` lemma from the 3 equalities:
+The proof of the `test` lemma follows from:
 ```
 (x + y) + z == x + (y + z)     SMTPat ((x + y) + z)    (x + y) + z == x + (y + z)
             == x + (z + y)     trigger z y             z + y == y + z
