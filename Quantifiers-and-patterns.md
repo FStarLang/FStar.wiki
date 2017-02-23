@@ -27,8 +27,8 @@ The `:pattern` in the `forall` defines an explicit trigger that adds the equalit
 The proof of the `test` lemma follows from the 3 equalities 
 
 ```
-(x + y) + z == x + (y + z))    plus_associative lemma
-            == x + (z + y))    z + y = y + z
-            == (z + y) x       x (z + y) = (z + y) x
+(x + y) + z == x + (y + z))    SMTPat ((x + y) + z    plus_associative lemma
+            == x + (z + y))    trigger z y            z + y = y + z
+            == (z + y) x       trigger x (z + y)      x (z + y) = (z + y) x
 QED
 ```
