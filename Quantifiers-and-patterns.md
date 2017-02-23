@@ -24,7 +24,7 @@ The `SMTPat` pattern in the associativity lemma results in the equality `((x + y
 
 The `:pattern` in the `forall` defines an explicit trigger that adds the equality `a + b == b + a` whenever the `trigger (a + b)` appears in a cut.
 
-The proof of the `test` lemma follows from the 3 equalities 
+The proof of the `test` lemma follows from the 3 equalities:
 
 ```
 (x + y) + z == x + (y + z)     SMTPat ((x + y) + z    (x + y) + z == x + (y + z)
