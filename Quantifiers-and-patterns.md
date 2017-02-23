@@ -1,4 +1,5 @@
 Use `SMTPat` and `pattern` for fine control over SMT proof.
+
 Example
 
 ```F#
@@ -18,3 +19,8 @@ val test: x:t -> y:t -> z:t -> Lemma
   (ensures  ((x + y) + z == (z + y) + x))
 let test x y z = cut (trigger z y); cut (trigger x (z + y))
 ```
+
+The `SMTPat` pattern in the associativity lemma results in the equality "((x + y) + z == x + (y + z))" being added to Z3's environment, whenever F* sees the pattern `((x+y)+z)`.
+
+The `:pattern` in the `forall` defines an explicit trigger that introduces the equality `a + b == b + a` whenever the `trigger (a + b)` appears in a cut. 
+
