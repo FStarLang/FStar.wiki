@@ -321,6 +321,7 @@ Within `B`, `include A` behaves like `open A`, so `x` resolves into `A.x`. What 
   module U
   let z = T.y (* succeeds, resolves into R.y *)
   let t = T.x (* succeeds, resolves into S.x *)
+  ```
 
 * `include` is transitive
 
