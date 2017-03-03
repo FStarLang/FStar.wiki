@@ -6,6 +6,7 @@ F* has had modules and namespaces since its inception. Pull request [772](../../
 * [Local `open` and interleaving](#local-open-and-interleaving)
 * [Namespaces](#namespaces)
 * [Module abbreviations](#module-abbreviations)
+* [`include`](#include)
 * [Summary: name resolution](#summary-name-resolution)
 
 # Modules
@@ -264,6 +265,112 @@ open C (* <-- module abbrev allowed, so actually opens module A *)
 let example = x (* <-- works, resolves to A.x *)
 ```
 
+# `include`
+
+It is sometimes desirable to split a library into several distinct modules `A1`, `A2`, etc. (for instance, when `A1` contains abstract definitions and `A2` should be based only on `A1`'s definition types) and still have the end user access all definitions through a single module name `A`. To this end, we provide the `include` feature.
+
+From within a module, `include` behaves like `open` except that it is restricted to modules (namespaces are not allowed.)
+
+The main impact of `include` is outside of the module it is declared. Consider the following example:
+
+```
+module A
+let x : int = 18
+
+module B
+include A
+let y : bool = true
+let k = x (* succeeds, resolves into A.x *)
+
+module C
+let z = B.y (* succeeds *)
+let t = B.x (* succeeds, resolves into A.x *)
+```
+
+Within `B`, `include A` behaves like `open A`, so `x` resolves into `A.x`. What `includes` offers more is that this resolution exposes `x` as if it were defined in `B`, so that any occurrence of `B.x` resolves into `A.x`. (Internally however, the definition of `x` in `A` is not copied into `B`; instead, `include` is fully based on name resolution.)
+
+* `include` is sensitive to shadowing of definitions:
+
+  ```
+  module U
+  let x = 18
+  let y = 42
+  
+  module V
+  include U
+  let y = 1 (* shadows U.y *)
+
+  module W
+  let z = V.x (* resolves into U.x *)
+  let t = V.y (* resolves into V.y *)
+  ```
+
+* `include` is sensitive to shadowing by `include` itself:
+  ```
+  module R
+  let x = 18
+  let y = 42
+
+  module S
+  let x = 1729
+
+  module T
+  include R
+  include S (* shadows R.x *)
+
+  module U
+  let z = T.y (* succeeds, resolves into R.y *)
+  let t = T.x (* succeeds, resolves into S.x *)
+
+* `include` is transitive
+
+  ```
+  module K
+  let x = 18
+
+  module L
+  include K
+
+  module M
+  include L
+
+  module N
+  let y = M.x (* succeeds, resolves into K.x *)
+  ```
+
+* `include` is compatible with `open`
+
+  ```
+  module D
+  let x = 18
+
+  module E
+  include D
+
+  module F
+  open E
+  let y = x (* succeeds, resolves into D.x *)
+  ```
+
+* `include B` does not expose module abbreviations defined in `B` or its `include`d ancestors:
+  ```
+  module A
+  let x = 18
+
+  module B
+  module Z = A
+
+  module C
+  include B
+
+  module D
+  let y = C.Z.x (* resolves into C.Z.x, not A.x, thus fails *)
+  ```
+
+`include` is now actively used in the standard library:
+* `FStar.Seq` is obtained by "merging" `FStar.Seq.Base` and `FStar.Seq.Properties` through `include`
+* similarly, `FStar.List.Tot` is obtained from `FStar.List.Tot.Base` and `FStar.List.Tot.Properties`
+
 # Summary: name resolution
 
 `open A` 
@@ -275,3 +382,9 @@ let example = x (* <-- works, resolves to A.x *)
 * `A` must be a short name (not qualified)
 * `B` must be a fully qualified module name, so neither `module B = ...` nor `open B` are honored to resolve `B` itself.
 * Only rewrites module `A`, not namespace prefix `A`.
+
+`module A  include B`
+* `B` must be a fully qualified module name, or a module abbrev (not a namespace.)
+* From within `A`, behaves like `open B`
+* From outside of `A`, any term or type `x` (but not module abbrev) defined in `B` not subsequently shadowed by a definition of `x` in `A` (or another `include` that brings another `x`) can be used as if it were defined in `B`
+* `include` is transitive
