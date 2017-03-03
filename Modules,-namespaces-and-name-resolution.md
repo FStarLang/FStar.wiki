@@ -387,5 +387,5 @@ Within `B`, `include A` behaves like `open A`, so `x` resolves into `A.x`. What 
 `module A  include B`
 * `B` must be a fully qualified module name, or a module abbrev (not a namespace.)
 * From within `A`, behaves like `open B`
-* From outside of `A`, any term or type `x` (but not module abbrev) defined in `B` not subsequently shadowed by a definition of `x` in `A` (or another `include` that brings another `x`) can be used as if it were defined in `A`
+* From outside of `A`, any term or type `x` (but not module abbrev) defined in `B` not subsequently shadowed in `A` can be referred to as `A.x`
 * `include` is transitive
