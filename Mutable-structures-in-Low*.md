@@ -1,4 +1,4 @@
-Besides homogeneous buffers, the F* standard library provides mutable structures based on heterogeneous dependent maps. This wiki page presents the candidate formalization and implementation as of February 27th 2017.
+Besides homogeneous buffers, the F* standard library provides mutable structures based on heterogeneous dependent maps. This wiki page presents the formalization and implementation as of February 27th 2017.
 
 # Dependent maps
 The `FStar.DependentMap` module provides a library for pure heterogeneous maps.
