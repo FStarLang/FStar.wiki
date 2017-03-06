@@ -58,7 +58,7 @@ Welcome to the F* wiki! This wiki contains additional, usually more in-depth, te
 * [[Editing files in the library]]
 * [[Writing code in the intersection of F★, F# and OCaml]]
 * [[Creating binary packages for your platform]]
-* [[F* release process]]
+* [[F* release process]]; [[Release notes for F* 0.9.5]]
 * [[Moving to menhir]]
 
 ### Proposals
