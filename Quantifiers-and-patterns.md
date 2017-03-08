@@ -25,7 +25,7 @@ let test x y z = cut (trigger z y /\ trigger x (z + y))
 
 The `SMTPat` annotation in `plus_associative` results in the lemma being instantiated for `x`,`y`, and `z` whenever Z3 creates a term that matches the pattern `(x + y) + z` during proof search.
 
-The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`.
+The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`. Note that [irreducible](https://github.com/FStarLang/FStar/wiki/Qualifiers-for-definitions-and-declarations#irreducible) increases verification performance.
 
 The proof of the `test` lemma follows from:
 ```
