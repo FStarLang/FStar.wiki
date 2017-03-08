@@ -35,3 +35,8 @@ The proof of the `test` lemma follows from:
 QED
 ```
 This hints at one possible strategy that Z3 could use to deduce the validity of the lemma.
+
+Multitple patterns can be used as follows:
+```
+ forall (a:t) (b:t).{:pattern (a + b); (b + a)} a + b == b + a
+```
