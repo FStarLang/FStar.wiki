@@ -129,7 +129,7 @@ If a specific type is modeled in F* one way (e.g. `type array a = ref (Seq.seq a
 
 **The `irreducible` qualifier** indicates that a definition may never be reduced by F\*'s normalizer nor by the SMT solver. In effect, `irreducible` makes a definition `abstract` immediately, even for the current module. 
 
-This is useful when the type of a variable carries all the information one wishes to reveal about it. Hiding the definition of that variable can improve the performance of the verified.
+This is useful when the type of a variable carries all the information one wishes to reveal about it. Hiding the definition of that variable can improve the performance of the verification.
 
 See, `examples/metatheory/LambdaOmega.fst` for many examples.
 
