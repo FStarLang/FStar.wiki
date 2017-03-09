@@ -56,4 +56,4 @@ The first [env]() and [se](https://gist.github.com/shaolintl/e4f4c0b5e42f90b3128
     val simple: x:int{x>=0} -> Tot int
 
 1. Current uvs is []
-* We use check_and_gen with the env from above and the type [t](https://gist.github.com/shaolintl/74699234b204df1ba2078a6cca81d973) to get [t](https://gist.github.com/shaolintl/1a4ea12410064e2dac20091eadd0bc3d) (uvs stays the same) 
+* We use check_and_gen with the env from above and the type [t](https://gist.github.com/shaolintl/eb0cd28762de18a11ad7bf915939da55) to get [t](https://gist.github.com/shaolintl/1a4ea12410064e2dac20091eadd0bc3d) (uvs stays the same) 
