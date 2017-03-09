@@ -3,12 +3,12 @@
 ## Description
 
 In this example, we will try to type check the program
-
+````
     module Simple
     val simple: x:int{x>=0} -> Tot int                                                                                                            
     let rec simple n =
       if n = 0 then 1 else n + (simple (n - 1))
-
+````
 In order to be able to use the ocaml debugger, we need a lighter version of prims.fst (especially without recursive definitions). The version I have been using is [prims.fst](https://gist.github.com/shaolintl/28b079e4a62267e7fac785aa6d1db82c).
 
 This experiment was started on 7/3/2017 by @shaolintl
@@ -53,7 +53,23 @@ For using the debugger, we skip tc_prims and jump to the declarations of Simple 
 #### Type declaration 1
 
 The first [env]() and [se](https://gist.github.com/shaolintl/e4f4c0b5e42f90b3128894a9dbc09750) correspond to the type declaration
+```
     val simple: x:int{x>=0} -> Tot int
+```
 
 1. Current uvs is []
 * We use check_and_gen with the env from above and the type [t](https://gist.github.com/shaolintl/eb0cd28762de18a11ad7bf915939da55) to get [t](https://gist.github.com/shaolintl/1a4ea12410064e2dac20091eadd0bc3d) (uvs stays the same) 
+* The last step used the env in order to populate the type with information such as the sort of `x` changed from Unknown to U_zero, positions are set of the different elements and in general types from Prims are assigned.
+* We modify the declaration to contain the new t, push_sigelt it in the environment and return it
+
+#### Program 1
+
+The second [env]() and [se](https://gist.github.com/shaolintl/d39a4cf6da961ced1468e556481cd121) correspond to the program
+```
+let rec simple n =
+      if n = 0 then 1 else n + (simple (n - 1))
+```
+
+1. the first part is to annotate all [lbs](https://gist.github.com/shaolintl/1bb991774f05e22a367ed0b99d8ad0f1) in the program using types from the declaration, if possible.
+  1. On the first [lb](https://gist.github.com/shaolintl/6de76ab6fd7dfb51eab2db62a2e1936f)
+<stopped at Tc.ml line 3433> 
