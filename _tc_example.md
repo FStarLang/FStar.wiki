@@ -1,4 +1,4 @@
-``# A full example of type checking a simple FStar program
+# A full example of type checking a simple FStar program
 
 ## Description
 
