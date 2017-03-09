@@ -1,4 +1,4 @@
-# A full example of type checking a simple FStar program
+``# A full example of type checking a simple FStar program
 
 ## Description
 
@@ -41,12 +41,14 @@ We process declaration by declaration using tc_decl.
 tc_decl does also elaboration and therefore, it might return further declarations which should be parsed recursively. We will display for each rule the input and output environments, type checked and elaborated returned declarations as well as calls to further type checking.
 
 For using the debugger, we skip tc_prims and jump to the declarations of Simple using the following debugger commands (master version 0cfdfabaf30467b617ecc789bcfa0778ae897644):
+```
     set print_length 999999999999999999
     set print_depth 10000
     break @ FStar_TypeChecker_Tc 4199
     run
     run
     break @ FStar_TypeChecker_Tc 2808
+```
 
 #### Type declaration 1
 
