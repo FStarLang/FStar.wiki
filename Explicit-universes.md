@@ -26,9 +26,9 @@ is ```a, b, c```.
 If you are ever unsure about how the variables are bound (or want to find out if there is a bug in the implementation) you can use `fstar test.fst --dump_module Test --print_universes` where `test.fst` is the file in which you put the above example. This will result in something like 
 ```
 module Test
-assume val Test.dtuple3 <> : (a:Type u#(a) -> b:(_:a@0 -> Type u#(b)) -> _:(x:a@1 -> _:(b@1 x@0) -> Type u#(c)) -> Type(0))
+assume val Test.dtuple3 <> : (a:Type u#(a) -> b:(_:a@0 -> Type u#(b)) -> _:(x:a@1 -> _:(b@1 x@0) -> Type u#(c)) -> Type u#(0))
 module Test
-assume val Test.dtuple3 <u___174, u___175, u___176> : (a:Type u#(u___174) -> b:(uu___:a@0 -> Type u#(u___175)) -> uu___:(x:a@1 -> uu___:(b@1 x@0) -> Type u#(u___176)) -> Type u#(0))
+assume val Test.dtuple3 <uu___174, uu___175, uu___176> : (a:Type u#(uu___174) -> b:(uu___:a@0 -> Type u#(uu___175)) -> uu___:(x:a@1 -> uu___:(b@1 x@0) -> Type u#(uu___176)) -> Type u#(0))
 ```
 
 where you can see that the variables have been correctly bound (with `a` renamed to `u__174`, `b` to `u__175` and `c` to `u__176`).
