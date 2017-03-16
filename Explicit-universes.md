@@ -31,4 +31,4 @@ module Test
 assume val Test.dtuple3 <uu___174, uu___175, uu___176> : (a:Type u#(uu___174) -> b:(uu___:a@0 -> Type u#(uu___175)) -> uu___:(x:a@1 -> uu___:(b@1 x@0) -> Type u#(uu___176)) -> Type u#(0))
 ```
 
-where you can see that the variables have been correctly bound (with `a` renamed to `u__174`, `b` to `u__175` and `c` to `u__176`).
+where you can see that the variables have been correctly bound (with `a` renamed to `uu__174`, `b` to `uu__175` and `c` to `uu__176`).
