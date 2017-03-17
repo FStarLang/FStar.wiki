@@ -92,5 +92,24 @@ let rec simple n =
  
 #### Term type checking of Program 1 let expression
 
-1. We first compress the [expression](https://gist.github.com/shaolintl/0b3dab7221603b1983dd36dac914a5d4) into [this term](https://gist.github.com/shaolintl/20157945df24a423ce2aa78c88364692)
-2. 
+1. We first compress the [expression](https://gist.github.com/shaolintl/24379ca47e21daeee60e1ce879c39156)  from before into [this term](https://gist.github.com/shaolintl/20157945df24a423ce2aa78c88364692)
+2. We now call check_top_level_let_rec on the expression, containng this [lbs](https://gist.github.com/shaolintl/880491e3eeb6bfda70642baedae06e63)
+3. We set Env.instantiate_imp=true
+4. Calling Subst.open_let_rec does nothing on top level letrecs
+5. We clear the expected_typ field in env
+6. We update the labels and the env (we have only one label in this example)
+  1. We extract the let rec annotations by calling (in our case) Subst.open_univ_vars
+    1. This function takes the empty univ_vars we have right now and the term and is supposed (it seems) to replace the variable names in the term with new names
+    2. In our case, there are no univ_vars so the function does nothing
+  2. We push the (empty list of) univ_vars to the env
+  3. We call Syntax.Subst.unascribe on the [label.lbdef]  (https://gist.github.com/shaolintl/6e38004d8f2f36c88c18da7d1cb76a22) which, since the term is not    Tm_ascribed, does nothing
+  4. The type remains the same as extract_let_rec_annotation told us not to check the type
+  5. We now set the new env
+    1. First we check if there is a termination check
+    2. We check the type, it is an arrow type to [int](https://gist.github.com/shaolintl/fc19ffb99223f7ab34f0cddb8033901d)
+    3. What does we do to it? and to the rest of the type? It is handled by the function arrow_formals_comp (check Syntax.Subst 854)
+    4. Anyway, there is a termination check since the function's type is Tot and also Env.should_verify env is true (we are trying now with lax=false)
+    5. We add to the env.letrecs the [lb](https://gist.github.com/shaolintl/de9bfd43104410681f0c800aa58bb3a2) with type [t](https://gist.github.com/shaolintl/4dbb24c0c5a91ce51ce5064238608712)
+  6. We set lb to contain [lbtyp=t](https://gist.github.com/shaolintl/4dbb24c0c5a91ce51ce5064238608712), lbunivs=univ_vars=[] and [lbdef=e](https://gist.github.com/shaolintl/77880f9a544c6859c30170cea5a7f28c)
+  7. We return the constructed lb and env computed in the previous step
+7. We check_let_recs (break @ FStar_TypeChecker_TcTerm 5127)
