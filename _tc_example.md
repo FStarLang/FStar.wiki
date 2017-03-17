@@ -79,7 +79,7 @@ let rec simple n =
 2. We now compute qualifiers
   1. Since there are no qualifiers over this let program, we add the Visible_default qualifier
 3. We type check the let declaraion
-  1. We transform the (top level) let declaration into a let term with an empty body
+  1. We transform the (top level) let declaration into a [let term with an empty body](https://gist.github.com/shaolintl/24379ca47e21daeee60e1ce879c39156)
   2. We change the environment to mention that it is top level and should be generalized
   3. We call TcTerm.tc_maybe_toplevel_term on the let expression (see below) with the above environment
   4. We translate back the term into a top level declaraion
