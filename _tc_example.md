@@ -40,14 +40,14 @@ This experiment was started on 7/3/2017 by @shaolintl
 We process declaration by declaration using tc_decl.
 tc_decl does also elaboration and therefore, it might return further declarations which should be parsed recursively. We will display for each rule the input and output environments, type checked and elaborated returned declarations as well as calls to further type checking.
 
-For using the debugger, we skip tc_prims and jump to the declarations of Simple using the following debugger commands (master version 0cfdfabaf30467b617ecc789bcfa0778ae897644):
+For using the debugger, we skip tc_prims and jump to the declarations of Simple using the following debugger commands (shaolintl_two_phase_experiment 2c9771a7a3eb63c7d52ec6bcf3430f8c1c37adc0):
 ```
     set print_length 999999999999999999
     set print_depth 10000
-    break @ FStar_TypeChecker_Tc 4199
+    break @ FStar_Universal 362
     run
+    break @ FStar_TypeChecker_Tc 2840
     run
-    break @ FStar_TypeChecker_Tc 2808
 ```
 
 #### Type declaration 1
@@ -70,6 +70,27 @@ let rec simple n =
       if n = 0 then 1 else n + (simple (n - 1))
 ```
 
-1. the first part is to annotate all [lbs](https://gist.github.com/shaolintl/1bb991774f05e22a367ed0b99d8ad0f1) in the program using types from the declaration, if possible.
+1. The first part is to annotate all [lbs](https://gist.github.com/shaolintl/1bb991774f05e22a367ed0b99d8ad0f1) in the program using types from the declaration, if possible.
   1. On the first [lb](https://gist.github.com/shaolintl/6de76ab6fd7dfb51eab2db62a2e1936f)
-<stopped at Tc.ml line 3433> 
+  2. We are searching the env for the declared type of the label name [simple](https://gist.github.com/shaolintl/61ef733bbc33725f49a05f5a98aca316)
+  3. We get the following [type annotation](https://gist.github.com/shaolintl/3b6432d0ed8688fcd131b498d0bed998) for the 'simple' program.
+  4. We annotate the label with the above type to get an [annotated version](https://gist.github.com/shaolintl/029f2172464e7b4692ed4639a83c4e83)
+  5. There are no more labels
+2. We now compute qualifiers
+  1. Since there are no qualifiers over this let program, we add the Visible_default qualifier
+3. We type check the let declaraion
+  1. We transform the (top level) let declaration into a let term with an empty body
+  2. We change the environment to mention that it is top level and should be generalized
+  3. We call TcTerm.tc_maybe_toplevel_term on the let expression (see below) with the above environment
+  4. We translate back the term into a top level declaraion
+4. We add the returned [type checked top level let declaration](https://gist.github.com/shaolintl/6a3e2cec06d9bc9c710cc31a594f4028) to the environment (Env.push_sigelt)
+5. We add the declaration to the exported values
+6. We go to finish finish_partial_modul
+  1. We set the previously computed exports into the module
+  2. Since we are lax, we are not using Z3 to encode the module and try it out
+7. We need to look deeper into type checking the let term and encoding the module for 
+ 
+#### Term type checking of Program 1 let expression
+
+1. We first compress the [expression](https://gist.github.com/shaolintl/0b3dab7221603b1983dd36dac914a5d4) into [this term](https://gist.github.com/shaolintl/20157945df24a423ce2aa78c88364692)
+2. 
