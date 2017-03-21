@@ -112,4 +112,7 @@ let rec simple n =
         5. We add to the env.letrecs the [lb](https://gist.github.com/shaolintl/de9bfd43104410681f0c800aa58bb3a2) with type [t](https://gist.github.com/shaolintl/4dbb24c0c5a91ce51ce5064238608712)
     6. We set lb to contain [lbtyp=t](https://gist.github.com/shaolintl/4dbb24c0c5a91ce51ce5064238608712), lbunivs=univ_vars=[] and [lbdef=e](https://gist.github.com/shaolintl/77880f9a544c6859c30170cea5a7f28c)
     7. We return the constructed lb and env computed in the previous step
-7. We check_let_recs (break @ FStar_TypeChecker_TcTerm 5127)
+7. So far,we have taken care of the top_level part by building the correct environment, etc., we now go to actually check the let_recs by calling check_let_recs on the [lb](https://gist.github.com/shaolintl/c82a7f7942ea3c38a58d020c388cdabf)
+    1. We start by tc_tot_or_gtot_term using the [lb.lbdef](https://gist.github.com/shaolintl/116246bda5797863f601fc9260134801) against [lb.lbtyp](https://gist.github.com/shaolintl/5f0e2adebe02dbc3e4fc3fb595bcb865) which is stored in the environment as the target type
+    1. We start by type checking the term using tc_maybe_toplevel_term env [e](https://gist.github.com/shaolintl/f9d4c4fc34206b49061939ee9d096dab)
+    2. Call tc_value 
