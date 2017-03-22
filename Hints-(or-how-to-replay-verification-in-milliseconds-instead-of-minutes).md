@@ -11,3 +11,6 @@ Hints only work with the OCaml-built F\*. F\* no longer tries to minimize the un
 ### When working in F* itself
 
 Usually, `make OTHERFLAGS=--record_hints` is a good way to regenerate hints in the current directory. To regenerate all hints (it's good practice): `cd src && make utest OTHERFLAGS=--record_hints`
+
+### When hints fail to replay
+Sometimes hints don't replay. Life is tough. https://github.com/FStarLang/FStar/issues/900
