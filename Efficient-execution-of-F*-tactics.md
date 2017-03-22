@@ -8,7 +8,7 @@ We can use a union-find to keep track of metavariable instantiations as part of 
 In order to allow the rest of the F* compiler to use this implementation, we would also need to have a second interface to it which duplicates the current one (which exposes methods for creating and rolling back transactions).
 
 ## 2. Extraction of user-defined effects
-Since tactics are written in the `Tac` effect, a pre-requisite for extracting tactics is extraction of user-defined effects ([#886](https://github.com/FStarLang/FStar/issues/886)).
+Since tactics are written in the `Tac` effect, a pre-requisite for extracting tactics is extraction of user-defined effects ([#886](https://github.com/FStarLang/FStar/issues/886)). This raises the question of how to extract code which combines primitive and user-defined effects (we can take join, but not reify the result), since we don't want to extract the model of primitive effects.
 
 ## 3. Pre-compiled tactics
 Once tactics can be extracted, they can be compiled ahead of time into a `.cmxs`. A corresponding `.fsti` would expose the tactics to the user, but the actual code would be dynamically loaded when compiling the F* program which uses them. It is critical to make sure that the loaded compiled tactics behave in the same way as the original F* tactics.
