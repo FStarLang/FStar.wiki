@@ -8,8 +8,7 @@ In this example, we will try to type check the program
     val simple: x:int{x>=0} -> Tot int                                                                                                            
     let rec simple n =
       if n = 0 then 1 else n + (simple (n - 1))
-````
-In order to be able to use the ocaml debugger, we need a lighter version of prims.fst (especially without recursive definitions). The version I have been using is [prims.fst](https://gist.github.com/shaolintl/28b079e4a62267e7fac785aa6d1db82c).
+````In order to be able to use the ocaml debugger, we need a lighter version of prims.fst (especially without recursive definitions). The version I have been using is [prims.fst](https://gist.github.com/shaolintl/28b079e4a62267e7fac785aa6d1db82c).
 
 This experiment was started on 7/3/2017 by @shaolintl
 
@@ -128,6 +127,17 @@ against the type:
 (x:(x#6:int{(b2t (op_GreaterThanOrEqual x@0 0))}) -> Tot int)
 
 1. Type checking an abstraction with [binders](https://gist.github.com/shaolintl/b670a04e3e5bc50e51d840907c1b325e) and [body](https://gist.github.com/shaolintl/0abcfe06951248a023ffb0f1d707b0cf)
+    which should follow the rule (from EMF*)
+     S; G      |- t : Type_i
+     S; G, x:t |- e : C
+    ------------------------------------- [T-Abs]
+     S; G |- fun (x:t) -> e : (x:t -> C)
 2. We use the [expected type](https://gist.github.com/shaolintl/e3d1940d403e986eea92065a4e2bbd8f) in the environment (and then reset it) with the body of the abstraction to compute the [expected function type]()
 3. Matching on the expected type, we get that it is an arrow with [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852) and [c_expected](https://gist.github.com/shaolintl/32c1a2790b7a9ef46f2eb4349ab4ccf2)
-4. We check the body ([bs](https://gist.github.com/shaolintl/f7f7083687bc403d0d08bb6e1ee07638) against [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852)) using check_binders. Both lists contain only one element
+4. We check the binders ([bs](https://gist.github.com/shaolintl/f7f7083687bc403d0d08bb6e1ee07638) against [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852)) using check_binders. Both lists contain only one element.
+    1. We first compute the [expected_t](https://gist.github.com/shaolintl/591b47957a63cd797999f411c731bba3)     based on the sort of the expected binder and (the empty) subst.
+    2. The meta data of the bs of the program is Unknown and therefore we just set it to the expected type
+    3. We push the new [binder](https://gist.github.com/shaolintl/db852beefddba91b5db1cf54b6f13e4c) into the environment. Since we have only one binder, we dont care about extending the substs.
+    4. Where do we check the first obligation above?
+         S; G      |- t : Type_i
+       Is it implicit since we created t in the function signature?
