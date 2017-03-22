@@ -130,4 +130,4 @@ against the type:
 1. Type checking an abstraction with [binders](https://gist.github.com/shaolintl/b670a04e3e5bc50e51d840907c1b325e) and [body](https://gist.github.com/shaolintl/0abcfe06951248a023ffb0f1d707b0cf)
 2. We use the [expected type](https://gist.github.com/shaolintl/e3d1940d403e986eea92065a4e2bbd8f) in the environment (and then reset it) with the body of the abstraction to compute the [expected function type]()
 3. Matching on the expected type, we get that it is an arrow with [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852) and [c_expected](https://gist.github.com/shaolintl/32c1a2790b7a9ef46f2eb4349ab4ccf2)
-4. We check the body ([bs](https://gist.github.com/shaolintl/f7f7083687bc403d0d08bb6e1ee07638) against [bs_expected]((https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852)) using check_binders. Both lists contain only one element
+4. We check the body ([bs](https://gist.github.com/shaolintl/f7f7083687bc403d0d08bb6e1ee07638) against [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852)) using check_binders. Both lists contain only one element
