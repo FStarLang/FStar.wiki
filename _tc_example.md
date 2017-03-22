@@ -13,6 +13,8 @@ In order to be able to use the ocaml debugger, we need a lighter version of prim
 
 This experiment was started on 7/3/2017 by @shaolintl
 
+Running with --debug_level Extreme --debug simple gives the following [output](https://gist.github.com/shaolintl/5372d3f3ea57ee7f3d3ee5da88dc29e3)
+
 ## Goals
 
 1. Allow @shaolintl to understand what is going on in the type checker, how SMT obligations are generation and how the communication between the type checker and the solver is happening.
@@ -114,5 +116,18 @@ let rec simple n =
     7. We return the constructed lb and env computed in the previous step
 7. So far,we have taken care of the top_level part by building the correct environment, etc., we now go to actually check the let_recs by calling check_let_recs on the [lb](https://gist.github.com/shaolintl/c82a7f7942ea3c38a58d020c388cdabf)
     1. We start by tc_tot_or_gtot_term using the [lb.lbdef](https://gist.github.com/shaolintl/116246bda5797863f601fc9260134801) against [lb.lbtyp](https://gist.github.com/shaolintl/5f0e2adebe02dbc3e4fc3fb595bcb865) which is stored in the environment as the target type
-    1. We start by type checking the term using tc_maybe_toplevel_term env [e](https://gist.github.com/shaolintl/f9d4c4fc34206b49061939ee9d096dab)
-    2. Call tc_value 
+    2. We start by type checking the term using tc_maybe_toplevel_term env [e](https://gist.github.com/shaolintl/f9d4c4fc34206b49061939ee9d096dab)
+    3. Call tc_value on env e
+
+Here starts the interesting part of type checking the term:
+(fun n -> (match (op_Equality n@0 0) with
+ 12   | true  -> 1
+ 13   |_  -> (op_Addition n@1 (simple (op_Subtraction n@1 1)))))  
+
+against the type:
+(x:(x#6:int{(b2t (op_GreaterThanOrEqual x@0 0))}) -> Tot int)
+
+1. Type checking an abstraction with [binders](https://gist.github.com/shaolintl/b670a04e3e5bc50e51d840907c1b325e) and [body](https://gist.github.com/shaolintl/0abcfe06951248a023ffb0f1d707b0cf)
+2. We use the [expected type](https://gist.github.com/shaolintl/e3d1940d403e986eea92065a4e2bbd8f) in the environment (and then reset it) with the body of the abstraction to compute the [expected function type]()
+3. Matching on the expected type, we get that it is an arrow with [bs_expected](https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852) and [c_expected](https://gist.github.com/shaolintl/32c1a2790b7a9ef46f2eb4349ab4ccf2)
+4. We check the body ([bs](https://gist.github.com/shaolintl/f7f7083687bc403d0d08bb6e1ee07638) against [bs_expected]((https://gist.github.com/shaolintl/4bf6eaa2597d2b8c9fe0e903a84ab852)) using check_binders. Both lists contain only one element
