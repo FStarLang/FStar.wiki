@@ -48,6 +48,6 @@ Some problems are:
 
 ## Ongoing documentation
 
-* [Full typechecking example](_tc_example)
-* [Typechecking internals](_tc_internal) about the actual implementation
-* [Typechecking theory](_tc_theory) about the TC algorithm
+* [Full typechecking example](tc_example)
+* [Typechecking internals](tc_internal) about the actual implementation
+* [Typechecking theory](tc_theory) about the TC algorithm
