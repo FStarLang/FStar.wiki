@@ -68,12 +68,17 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Top-level effects]]
 * [[Cheap functors]]
 * [[Indexed effects]]
-* [[F* tactics]]
 * [[F* Lean Integration]]
 * [[Style guide]]
 * [[let mutable]]
 * [[Large-scale separate verification & compilation]]
 * [[Roadmap for usable interfaces]]
+
+#### Tactics proposals
+
+* [[Efficient execution of F* tactics]] (native compilation scheme)
+* [[F* tactics]] (design of tactics in relation to Lean)
+* [[Generalizing tactics to customize the behavior of F*]]
 
 ### List of project topics on F*
 
