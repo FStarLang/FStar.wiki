@@ -4,10 +4,16 @@
 
 Tactics enable user-defined behavior in order to solve one specific problem: rewriting proof obligations by applying trusted terms, in order to, hopefully, end up with `True`. In essence, tactics provide an extension point where the user can plug in a general term-rewriting function... while still dealing with a crafted API that prevents unsoundness.
 
-Tactics are thus a specific instance of a general pattern where the user plugs in custom behavior tailored to their application domain. Another such instance is extraction, wherein the user might want to provide custom behavior to rewrite some terms before, say, they are extracted to C. For instance, the user might want to inspect a term, and rewrite things such as:
+Tactics are thus a specific instance of a general pattern where the user plugs in custom behavior tailored to their application domain.
+
+### Extraction tactics
+
+Another such instance is extraction, wherein the user might want to provide custom behavior to rewrite some terms before, say, they are extracted to C. The programmer should be provided with "safe" combinators that implement reduction rules from our EMF\* formalization. These "extraction tactics" would be another entry point in F\* for the user to provide custom behavior.
+
+For instance, the user might want to inspect a term, and rewrite things such as:
 
 ```
-load32_le b 0
+load32_le b
 ```
 
 into:
@@ -22,8 +28,8 @@ into:
 One way to perform this in a safe manner is to provide a set of combinators, say:
 
 ```
-lookup: term -> term
-beta: term -> term
+lookup: term -> term // replace a name with its definition
+beta: term -> term // beta-reduction when the arguments are values
 ```
 
 then, the "extraction tactic" would rewrite:
@@ -37,7 +43,16 @@ by matching onto the term:
 ```
 match t with
 | App (head, args) when should_inline ->
-    beta (App (lookup head, args))
+    let let_bindings = List.map (fun arg ->
+      if not (is_value arg) then
+        let name = fresh_name () in
+        Some (name, arg), Name name
+      else
+        None, arg
+    in
+    let args = snd (List.split let_bindings) in
+    let let_bindings = List.filter_some (fst (List.split let_bindings)) in
+    Let (let_bindings, beta (App (lookup head, args)))
 ```
 
 There are numerous advantages:
