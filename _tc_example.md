@@ -10,6 +10,8 @@ In this example, we will try to type check the program
       if n = 0 then 1 else n + (simple (n - 1))
 ````In order to be able to use the ocaml debugger, we need a lighter version of prims.fst (especially without recursive definitions). The version I have been using is [prims.fst](https://gist.github.com/shaolintl/28b079e4a62267e7fac785aa6d1db82c).
 
+[A possible proof](_proof_ex)
+
 This experiment was started on 7/3/2017 by @shaolintl
 
 Running with --debug_level Extreme --debug simple gives the following [output](https://gist.github.com/shaolintl/5372d3f3ea57ee7f3d3ee5da88dc29e3)
