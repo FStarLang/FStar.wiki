@@ -141,3 +141,7 @@ against the type:
     4. Where do we check the first obligation above?
          S; G      |- t : Type_i
        Is it implicit since we created t in the function signature?
+    5. The number of binders of expected and actual types is the same and we skip the handle_more function
+    6. We didnt create any other guard except the trivial_guard
+
+This process continues to compute the [expected type of the let statement](https://gist.github.com/shaolintl/c877381b86f143e402065e652d3a0122), [binders](https://gist.github.com/shaolintl/8955d9a27ba5608a0e184c2d7e041a43), [letrecs](https://gist.github.com/shaolintl/8d066532d66c6a1900f46b8a096e1389), [computation](https://gist.github.com/shaolintl/761bce2bff1b869ec079f5c3e890fc97), [body](https://gist.github.com/shaolintl/d7033ae62763c4930074721a046f7802) and [guard](https://gist.github.com/shaolintl/ade819bf7b82e5050a8d34f26b2b94e1).
