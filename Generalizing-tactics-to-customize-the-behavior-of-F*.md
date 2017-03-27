@@ -17,7 +17,7 @@ into:
     |^ int8_to_int32 b.(1ul) <<^ 8ul
     |^ int8_to_int32 b.(2ul) <<^ 16ul
     |^ int8_to_int32 b.(3ul) <<^ 24ul
-```.
+```
 
 One way to perform this in a safe manner is to provide a set of combinators, say:
 
