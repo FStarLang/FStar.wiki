@@ -10,6 +10,8 @@ Tactics are thus a specific instance of a general pattern where the user plugs i
 
 Another such instance is extraction, wherein the user might want to provide custom behavior to rewrite some terms before, say, they are extracted to C. The programmer should be provided with "safe" combinators that implement reduction rules from our EMF\* formalization. These "extraction tactics" would be another entry point in F\* for the user to provide custom behavior.
 
+#### Inlining
+
 For instance, the user might want to inspect a term, and rewrite things such as:
 
 ```
@@ -61,6 +63,8 @@ There are numerous advantages:
 - things such as "determining what gets inlined" would be moved out of F\*; the `inline_for_extraction` and `[@"substitute"]` syntax would be definitely moved out of F\* and `[@"inline"]` would just get a special, user-defined interpretation... one could also implement a policy that any function from the `Inline` module gets inlined, or that anything that has the shape `(load|store)(32|64)_(le|be)` would be inlined... this is much more flexible and allows for much experimentation
 - this potentially serves more use-cases as we need to customize more and more the behavior of extraction.
 
+#### Vale
+
 More generally, this enables a much better meta-programming pattern, wherein the user controls very precisely what kind of meta-programming happens, and can potentially perform much more powerful rewritings.
 
 One could even imagine, for instance, that instead of doing two executions of Vale/F\* programs, one to print the `.S` ASM file, and another one to extract to C, the programmer would just run F\* once, relying on a custom extraction technique to replace:
@@ -77,3 +81,9 @@ assume val f: int -> unit
 ```
 
 while writing out the `.S` file for the deeply embedded syntax.
+
+### Pre-processing tactics
+
+Another case where we might want to perform meta-programming is to generate definitions for data types. For instance, one might want to do "show_deriving", where a universal printer is generated for each datatype. The tactic would then return a new set of toplevel definitions, to be inserted into the program.
+
+This may require operating on the surface syntax of terms; this may also need to happen before desugaring.
