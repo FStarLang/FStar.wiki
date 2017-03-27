@@ -46,8 +46,6 @@ Some problems are:
 
 ## Understanding particular type checking rules
 
-[T-Abs](_t_abs_example)
-
 ## Ongoing documentation
 
 * [Full typechecking example](_tc_example)
