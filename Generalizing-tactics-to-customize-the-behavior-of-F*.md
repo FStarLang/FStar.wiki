@@ -37,14 +37,14 @@ beta: term -> term // beta-reduction when the arguments are values
 then, the "extraction tactic" would rewrite:
 
 ```
-App (FVar "load32_le", BVar b, Int 0)
+App (FVar "load32_le", Name b)
 ```
 
 by matching onto the term:
 
 ```
 match t with
-| App (head, args) when should_inline ->
+| App (head, args) when should_inline head ->
     let let_bindings = List.map (fun arg ->
       if not (is_value arg) then
         let name = fresh_name () in
