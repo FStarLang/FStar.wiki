@@ -1,4 +1,7 @@
 - Use hints (see [[Hints (or how to replay verification in milliseconds instead of minutes)]]). Hints are compatible with interactive-mode.
+
+- Use `C-c C-l` instead of `C-c C-RET` to advance to the current point in `--lax` mode.
+
 - Use `#set-options "--lax" and #reset-options` for the part of the file that verifies already. That is:
 
 ```
