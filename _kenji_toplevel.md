@@ -6,3 +6,4 @@ Top level declarations are being extracted to ocaml code and this has the follow
 let rec f (x: unit) : Dv False = f x                                                                                                          
 let g: False = f ()
 ```
+It produces a warning but type check successfully because it is used in mitls carefully in order to allocate global references like is common in ocaml.
