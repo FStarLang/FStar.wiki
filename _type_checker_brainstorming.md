@@ -56,3 +56,4 @@ Some problems are:
 
 * [Universe Variables](_kenji_universe)
 * [Computation types of top level declarations](_kenji_toplevel)
+* [](_kenji_pure)
