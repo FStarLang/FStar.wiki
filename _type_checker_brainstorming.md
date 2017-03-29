@@ -51,3 +51,7 @@ Some problems are:
 * [Full typechecking example](_tc_example)
 * [Typechecking internals](_tc_internal) about the actual implementation
 * [Typechecking theory](_tc_theory) about the TC algorithm
+
+## Discussions with Kenji
+
+* [Universe Variables](_kenji_universe)
