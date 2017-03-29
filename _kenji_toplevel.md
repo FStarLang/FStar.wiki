@@ -4,5 +4,5 @@ Top level declarations are being extracted to ocaml code and this has the follow
 2. Right now, cannot be anything except Tot (which is added implicitly if needed) since it is unsound, for example:
 ```
 let rec f (x: unit) : Dv False = f x                                                                                                          
-    let g: False = f ()
+let g: False = f ()
 ```
