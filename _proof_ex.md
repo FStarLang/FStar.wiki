@@ -53,5 +53,5 @@ G, a: int{a>=0} |- Tot int : Type_i'
 
 (7)------------------------
 
-G, a:int |- a>-0 : Type_j
+G, a:int |- a>=0 : Type_j
 
