@@ -73,6 +73,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[let mutable]]
 * [[Large-scale separate verification & compilation]]
 * [[Roadmap for usable interfaces]]
+* [[Getting-better-mileage-out-of-Z3]]
 
 #### Tactics proposals
 
