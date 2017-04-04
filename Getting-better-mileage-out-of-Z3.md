@@ -27,7 +27,8 @@ The problem of the unpredictable context is most troublesome when it impacts the
 
 1. We rely heavily on being able to prove properties about sequences. Here's an example of a simple property that's easily proven in `FStar.Seq.Properties`.  But, try proving this same lemma in `Crypto.AEAD.Invariant` and it takes WAY longer, or it may even fail to prove.
 
-```let lemma (#a:Type) (s_0:seq a) (s_1:seq a{length s_0 <= length s_1})
+```
+let lemma (#a:Type) (s_0:seq a) (s_1:seq a{length s_0 <= length s_1})
   :Lemma (requires (Seq.equal s_0 (slice s_1 0 (length s_0))))
          (ensures  (Seq.equal s_1 (Seq.append s_0 (Seq.slice s_1 (length s_0) (length s_1)))))
   = ()
@@ -36,7 +37,8 @@ The problem of the unpredictable context is most troublesome when it impacts the
 2. Proving properties about the footprint of a computation is really the bread and butter of our verification method. Here's a simple lemma about modifies clauses. Proving it in a standalone file on top of HyperStack, or even in Crypto.AEAD.BufferUtils (a file with few dependences) is no problem. But, try proving it in the middle of `Crypto.AEAD.MAC_Wrapper.Invariant` and you'll fail, or at least have to wait a LONG time.
 
 
-```let weaken_modifies (s0:Set.set rid) (s1:Set.set rid)
+```
+let weaken_modifies (s0:Set.set rid) (s1:Set.set rid)
                     (h0:HS.mem) (h1:HS.mem)
    : Lemma (requires (HS.modifies s0 h0 h1 /\
                       Set.subset s0 s1))
