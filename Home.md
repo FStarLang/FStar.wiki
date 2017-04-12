@@ -12,6 +12,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Executing F* code]]
 * [[What is verified, what is extracted?]]
 * [[Early stumbling blocks, FAQ]]
+* [[Different types of equality in F*]]
 * [[Sliding admit verification style]]
 * [[rlimits: Machine Independent Resource Limits for Deterministic Execution]]
 * [[Quantifiers and patterns]]
