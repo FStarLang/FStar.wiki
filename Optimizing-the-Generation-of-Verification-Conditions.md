@@ -11,26 +11,27 @@ Given the program
 let test = assert ((1 - 1) == 0)
 ```
 
-it translates to the VC
-```
-(assert ( (not (forall ((@x0 Term)) ( (implies (and (HasType @x0 Prims.int)
-  (= @x0 (Prims.op_Subtraction (BoxInt 1) (BoxInt 1))) )
-    (forall ((@x1 Term)) ( (implies (and (HasType @x1 Prims.int)
-      (= @x1 @x0))
-        (forall ((@x2 Term)) ( (implies (and (HasType @x2 Prims.int)
-          (= @x2 (BoxInt 0)))
-            (forall ((@x3 Term))
-              ( (implies (and (HasType @x3 Tm_type)
-                (= @x3 (Prims.eq2 Prims.int (Prims.op_Subtraction (BoxInt 1) (BoxInt 1)) (BoxInt 0))))
-                  (forall ((@x4 Term)) ( (implies (and (HasType @x4 Tm_type)
-                    (= @x4 @x3))
-                      (or label_1 (= (Prims.op_Subtraction (BoxInt 1) (BoxInt 1)) (BoxInt 0)))))))))))))))))))))
-```
+it translates to the VC is [Bloat1](https://gist.github.com/shaolintl/88d47a1a2aa7090303eda027e35d4b82)
 
 ## assert_norm
 
-## match
+## match and conditions
 
+Given the program
+```
+let test x = match x with
+| [] -> 0
+| x::xs -> 1
+```
+The generated VCs are [Bloat2](https://gist.github.com/shaolintl/1bc7a2b61180b54db1bdf68d764539ed)
+
+Given the program
+```
+val test: int -> int
+let test x = if (x > 0) then 1 else -1
+```
+
+The generated VCs are [Bloat4](https://gist.github.com/shaolintl/a4e5ebddfd8e2e35afd23d0c317f4c6b)
 ## termination checks
 
 ## refinement subtyping
