@@ -26,3 +26,15 @@ it translates to the VC
                     (= @x4 @x3))
                       (or label_1 (= (Prims.op_Subtraction (BoxInt 1) (BoxInt 1)) (BoxInt 0)))))))))))))))))))))
 ```
+
+## assert_norm
+
+## match
+
+## termination checks
+
+## refinement subtyping
+
+## sub-effecting
+
+## etc...
