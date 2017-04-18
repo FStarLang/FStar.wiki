@@ -27,7 +27,6 @@ The generated VCs are [Bloat2](https://gist.github.com/shaolintl/1bc7a2b61180b54
 
 Given the program
 ```
-val test: int -> int
 let test x = if (x > 0) then 1 else -1
 ```
 
