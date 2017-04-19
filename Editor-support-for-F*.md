@@ -157,7 +157,7 @@ Exit the current F★ subprocess.  This yields a clean exit, though usually just
 * `status`: always `"success"`
 * `response`: `null`
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "exit", "args": {} }
     <<< {"kind":"response","query-id":"0","status":"success","response":null}
     ```
@@ -170,7 +170,7 @@ Replay the welcome message.
 * `status`: always `"success"`
 * `response`: Same as in `protocol-info` messages.
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "describe-protocol", "args": {} }
     <<< { "response": {
               "features": [
@@ -203,7 +203,7 @@ Give information on the current state of the subprocess.  Currently only loaded 
 * `response` (dictionary): Information about the current subprocess state:
     + `loaded-dependencies` (list of strings): A list of currently loaded dependencies.
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "describe-repl", "args": {} }
     <<< { "response": {
               "loaded-dependencies": [
@@ -237,7 +237,7 @@ Undo the last `push`.
 * `status`: `"success"` if there was a segment to pop
 * `response`: `null`
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "pop", "args": {} }
     <<< {"kind":"response","query-id":"0","status":"success","response":null}
     ```
@@ -259,7 +259,7 @@ Send a buffer segment to F★.
         - `beg` (list of int): Line and column where the issue starts
         - `end` (list of int): Line and column where the issue ends
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "push", "args": { kind: "full", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
     <<< { "kind" : "response",
           "query-id" : "0",
@@ -279,7 +279,7 @@ Same as `push` immediately followed by `pop`.  This is useful to implement on-th
 * `status`: Like `push`
 * `response`: Like `push`
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "peek", "args": { kind: "lax", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
     <<< { "kind" : "response",
           "query-id" : "0",
@@ -303,7 +303,7 @@ Find identifiers matching a search term (commonly a prefix).
     + `namespace` (string): where the match lives
     + `candidate` (string): a completion candidate
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "autocomplete", "args": { "partial-symbol": "fs" } }
     <<< { "kind": "response",
           "query-id": "0",
@@ -332,7 +332,7 @@ Find information about an identifier.
     + `"type"` (string): Pretty-printed type
     + `"definition"` (string): Pretty-printed definition
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "lookup",
           "args": { "symbol": "fst", "requested-info": ["name", "defined-at"] } }
     <<< { "response": {
@@ -360,7 +360,7 @@ Reduce a term using F★'s normalizer
 * `status`: `"success"` if the termed reduced successfully; `"failure"` otherwise
 * `response`: A string containing the reduced term, or an error message in case of failure
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "compute", "args": { "term": "let x = (fun x -> x + 1) 1 in x + x" } }
     <<< { "kind": "response", "query-id": "0", "status": "success", "response": "4" }
     ```
@@ -376,7 +376,7 @@ Search the current environment for functions or theorems.
     + `lid`: Result's ame
     + `type`: Result's type
 * Example:
-    ```
+    ```json
     >>> { "query-id": "0", "query": "search", "args": { "terms": "FStar.List.op_At FStar.List.length" } }
     <<< { "response": [{ "type": "(l1:(list 'a@0) -> l2:(list 'a@1) -> Lemma …)",
                          "lid": "append_length" }],
