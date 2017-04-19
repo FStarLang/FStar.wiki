@@ -110,7 +110,9 @@ Client messages are all in the one form.
 
 *   Client queries contain three mandatory fields `query-id`, `query`, and `args`; no other fields are recognized:
 
-        { "query-id": "…", "query": "…", "args": { … } }
+    ```json
+    { "query-id": "…", "query": "…", "args": { … } }
+    ```
 
     + `query-id` is a client chosen, session-unique string (a perpetually increasing counter is a good choice).
     + `query` is a string identifying the query.
@@ -120,21 +122,27 @@ Server messages can take multiple formats.  In all cases, future versions of the
 
 *   Protocol information messages can be sent at any time; one is sent right before F★ starts to listen for client queries:
 
-        { "kind": "protocol-info", "features": [ … ], "version": … }
+    ```json
+    { "kind": "protocol-info", "features": [ … ], "version": … }
+    ```
 
     + `features` is a list of strings indicating which features this build of F★ supports.  Clients should use this list instead of F★'s version number to determine whether a feature is available.
     + `version` is the protocol's version number.  The current version number is 1.  This number is incremented every time the API is changed in backwards-incompatible ways.
 
 *   Status messages can be sent at any time; they provide clients with feedback while F★ is busy preparing a full-fledged `response`.  These messages should be displayed to the user, but even an `error`-level message doesn't indicate that e.g. a `push` failed.
 
-        { "kind": "message", "level": "…", "contents": "…" }
+    ```json
+    { "kind": "message", "level": "…", "contents": "…" }
+    ```
 
     + `level` is one of `"error"`, `"warning"`, or `"info"`.
     + `contents` is a string to be displayed to the user.
 
 *   Response messages are sent in response to client queries (exactly one response per query).  They indicate whether a query completed successfully, and which results it produced if any.  Each response contains the ID of the corresponding query.
 
-        {"kind": "response", "query-id": "…", "status": "…", "response": …}
+    ```json
+    {"kind": "response", "query-id": "…", "status": "…", "response": …}
+    ```
 
     + `query-id` is a string (the one sent by the client).  If `status` is `"protocol-violation"`, however, the `query-id` field may be set to `"?"`.
     + `status` is one of `"success"`, `"failure"`, or `"protocol-violation"`.
@@ -260,7 +268,7 @@ Send a buffer segment to F★.
         - `end` (list of int): Line and column where the issue ends
 * Example:
     ```json
-    >>> { "query-id": "0", "query": "push", "args": { kind: "full", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
+    >>> { "query-id": "0", "query": "push", "args": { "kind": "full", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
     <<< { "kind" : "response",
           "query-id" : "0",
           "response" : [{ "level" : "warning",
@@ -280,7 +288,7 @@ Same as `push` immediately followed by `pop`.  This is useful to implement on-th
 * `response`: Like `push`
 * Example:
     ```json
-    >>> { "query-id": "0", "query": "peek", "args": { kind: "lax", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
+    >>> { "query-id": "0", "query": "peek", "args": { "kind": "lax", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
     <<< { "kind" : "response",
           "query-id" : "0",
           "response" : [{ "level" : "warning",
