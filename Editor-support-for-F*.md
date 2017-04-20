@@ -209,7 +209,12 @@ Give information on the current state of the subprocess.  Currently only loaded 
 * Query `args`: `{}`
 * `status`: always `"success"`
 * `response` (dictionary): Information about the current subprocess state:
-    + `loaded-dependencies` (list of strings): A list of currently loaded dependencies.
+    + `loaded-dependencies` (list of strings): Currently loaded dependencies.
+    + `options` (list of dictionaries): All F* options
+        - `name` (string): Name of the option
+        - `value` (null, bool, string, or list of the same): Value of the option; `null` if unset
+        - `default` (null, bool, string, or list of the same): Default value of the option
+        - `documentation` (string): Docs of the option
 * Example:
     ```json
     >>> { "query-id": "0", "query": "describe-repl", "args": {} }
@@ -230,8 +235,11 @@ Give information on the current state of the subprocess.  Currently only loaded 
                   "/build/fstar/compute/ulib/FStar.PredicateExtensionality.fst",
                   "/build/fstar/compute/ulib/FStar.PropositionalExtensionality.fst",
                   "/build/fstar/compute/ulib/FStar.FunctionalExtensionality.fst"
-              ]
-          },
+              ],
+              "options": [{ "documentation": "JSON-based interactive mode for IDEs",
+                             "default": false,
+                             "value": true,
+                             "name": "ide"}, …] },
           "status": "success",
           "query-id": "0",
           "kind": "response" }
