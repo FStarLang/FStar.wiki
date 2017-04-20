@@ -339,7 +339,7 @@ Find information about an identifier.
 
 * Query `args`:
     + `symbol` (string): A symbol to get information on
-    + `requested-info` (list of string): Which fields to return (among `"name"`, `"defined-at"`, `"documentation"`, `"type"`, and `"definition"`)
+    + `requested-info` (list of string): Which fields to return (among `"name"`, `"defined-at"`, `"documentation"`, `"type"`, and `"definition"`).  Other fields are returned as `null`.
 * `status`: `"success"` if the symbol was found; `"failure"` otherwise
 * `response` (dictionary):
     + `"name"` (string): Full name of the symbol
