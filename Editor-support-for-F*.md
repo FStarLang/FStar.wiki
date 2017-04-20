@@ -237,9 +237,9 @@ Give information on the current state of the subprocess.  Currently only loaded 
                   "/build/fstar/compute/ulib/FStar.FunctionalExtensionality.fst"
               ],
               "options": [{ "documentation": "JSON-based interactive mode for IDEs",
-                             "default": false,
-                             "value": true,
-                             "name": "ide"}, …] },
+                            "default": false,
+                            "value": true,
+                            "name": "ide"}, …] },
           "status": "success",
           "query-id": "0",
           "kind": "response" }
