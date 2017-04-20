@@ -67,6 +67,14 @@ let word' = let open FStar.Int64 in 0L +^ 0L in
 ...
 ```
 
+Or, alternatively:
+
+```F#
+let word = FStar.Int32.( 0l +^ 1l ) in
+let word' = FStar.Int64.( 0L +^ 0L ) in
+...
+```
+
 ## Realization
 
 Those modules have OCaml (all modules) and C ((U)Int[8|16|32|64|128], via KreMLin) realization.
