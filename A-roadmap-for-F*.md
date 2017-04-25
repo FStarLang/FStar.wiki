@@ -149,9 +149,10 @@ Many of these are prerequisites for the larger items mentioned above.
 * Visualizing proof states
 
 * F* IDE improvements
-   - Jump to definition
-   - Type of a term
-   - Reformat term
+   - [x] Jump to definition
+   - [x] Type of a term
+   - [ ] Reformat term
+   - [More](The-future-of-fstar-mode)
 
 * Proofs that rely exclusively on unification and normalization, not SMT
 
