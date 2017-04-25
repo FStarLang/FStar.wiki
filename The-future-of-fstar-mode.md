@@ -4,7 +4,7 @@ Here's a list of features that would be nice to have in F* IDEs, what difficulti
 
 ## Pitch
 
-![type-at-point]()
+![type-at-point](type-at-point.gif)
 
 F* currently records (and fstar-mode displays) the type of all free and bound variables.  This makes it possible to query F* about the type of the symbol that the point is on.  This is too restrictive, though: it would be much nicer to be able to get the type at point, but also the types of all enclosing contexts.
 
