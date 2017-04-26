@@ -19,24 +19,27 @@ where Tot t = PURE t (fun p -> forall (x:t). p x)
 
 G |- a: int{a>=0} -> Tot int : Type
 
-
+_Premises Missing_
 
 (2)------------------
 
 G |- d : Tot (x:int -> Tot t')
 
-
+_Premises Missing_
 
 (3)--------------------
 
 G |- a: int{a>=0} -> Tot int = y:int -> PURE t'' wp
 
-
+_Premises Missing_
 
 (4)-----------------------------------------
 
 G, x:int, simple: (y:int -> PURE t'' (up_PURE (precedes (d y) (d x)) /\_PURE wp))
  |- if x = 0 the 1 else x + simple (x-1) : (PURE t'' wp[x/y])
+
+
+
 
 
 * (-) G |- int : Type_0          (G contains int : Type_0)
@@ -46,10 +49,14 @@ G, x:int, simple: (y:int -> PURE t'' (up_PURE (precedes (d y) (d x)) /\_PURE wp)
 
 G |- int{a>=0} : Type_0
 
+_Premises Missing_
+
 
 (6)-------------------------
 
 G, a: int{a>=0} |- Tot int : Type_i'
+
+_Premises Missing_
 
 
 (7)------------------------
