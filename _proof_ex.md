@@ -1,8 +1,9 @@
 * (1) G |- a: int{a>=0} -> Tot int : Type
 * (2) G |- d : Tot (x:int -> Tot t')
 * (3) G |- a: int{a>=0} -> Tot int = y:int -> PURE t'' (fun p -> forall (x:t). p x)
-* (4) G, x:int, simple: (y:int -> PURE t'' (up_PURE (precedes (d y) (d x)) /\_PURE (fun p -> forall (x:t). p x)))
- |- if x = 0 the 1 else x + simple (x-1) : (PURE t'' (fun p -> forall (x:t). p x)[x/y])
+* (4) G, x:int, simple: (y:int -> PURE t'' (up_PURE (precedes (d y) (d x)) 
+        /\_PURE (fun p -> forall (x:t). p x)))
+        |- if x = 0 the 1 else x + simple (x-1) : (PURE t'' (fun p -> forall (x:t). p x)[x/y])
 
 (Theorem)-------------------------------------------- [T-Fix]
 
