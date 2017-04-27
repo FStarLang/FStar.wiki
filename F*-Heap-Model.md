@@ -41,4 +41,4 @@ let lemma_distinct_addrs_distinct_types
   = ()
 ```
 
-Just something to keep in mind.
+So if you would like to get framing in the new heap model, make sure that you have `contains` for both the references in the context.
