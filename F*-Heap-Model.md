@@ -50,3 +50,5 @@ In the previous model, the type `ref a` came with an axiom for decidable equalit
 In the new heap model, we do not have decidable equality on the `ref` type. Instead one needs to use propositional equality or heterogeneous equality (see [Different types of equalities in F*](https://github.com/FStarLang/FStar/wiki/Different-types-of-equality-in-F%2A)).
 
 But also note that inequality of refs does not provide much in the new heap model. For example, in the previous model if we knew `r1 =!= r2` then we could derive `sel h r1 =!= sel h r2`, not in the current heap model. Again, because the heap is a map from addresses and `r1 =!= r2` does not mean that their addresses are different.
+
+Instead in the new heap model, inequality of addresses is much more useful (i.e. `addr_of r1 <> addr_of r2`).
