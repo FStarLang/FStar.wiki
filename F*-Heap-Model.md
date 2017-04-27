@@ -1,10 +1,10 @@
 ## Overview
 
-F* now has a realized heap model. The new heap model introduces a few changes in the interface. This page summarizes the heap model, and the differences from the previous interface.
+We have recently implemented a new heap model in F*. The model introduces a few changes in the `FStar.Heap` interface. This page summarizes the heap model, and the differences from the previous interface.
 
 ### Heap and refs
 
-The model implements heap as a map from addresses of type `Nat` to a sigma type `a:Type0 & a`. The heap also maintains a source of freshness, i.e. the next address to use when allocating a new reference.
+The model implements heap as a map from addresses of type `nat` to a sigma type `a:Type0 & a`. The heap also maintains a source of freshness, i.e. the next address to use when allocating a new reference.
 
 A reference is an (abstract) record containing an address, and a couple of more fields. A function `Heap.addr_of` returns the address for a reference.
 
@@ -14,7 +14,7 @@ The heap interface provides (abstract) functions `sel`, `upd`, `contains` `equal
 
 * Modifies clauses
 
-The signature of `modifies` is now: `set Nat -> heap -> heap`. Specifically, the first argument is a set of addresses, and not a `TSet Heap.aref` as before. Each heap model `FStar.Heap`, `FStar.HyperHeap`, and `FStar.HyperStack`, exports functions to get addresses of corresponding refs: `addr_of`, `addr_of`, and `as_addr` (in the same spirit as `as_aref`) respectively.
+The signature of `modifies` is now: `set nat -> heap -> heap`. Specifically, the first argument is a set of addresses, and not a `TSet Heap.aref` as before. Each heap model `FStar.Heap`, `FStar.HyperHeap`, and `FStar.HyperStack`, exports functions to get addresses of corresponding refs: `addr_of`, `addr_of`, and `as_addr` (in the same spirit as `as_aref`) respectively.
 
 * Use `unused_in` instead of `~ contains`
 
