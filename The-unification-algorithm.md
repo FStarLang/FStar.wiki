@@ -20,6 +20,8 @@ In case deferring constraints is not allowed and the problem is not rigid-rigid 
 
 Unification applies different rules according to the two types we try to unify. In this section we describe the different possible cases. 
 
+There are three possible relations: EQ (syntactic unification) and the two directions of the sub type relation. Apparently, syntactic unification is the first option on some common sub typing relations. I could not see back tracking applied. What happens if EQ is not the right relation to use?
+
 ### Identity
 
 Checked first.
@@ -62,11 +64,12 @@ Covers when we have a variable on one side and a universe or an arrow type on th
 > besides, in the case of arrows, if we delay it, the arity of various terms built by the unifier goes awry
 > so, don't delay!
 
-These problems are treated as syntactical equality
+These sub-typing problems are treated as syntactical equality instead. Why is it almost always ok to solve them as equality? What happens in the cases it is not ok?
 
 #### General sub-typing
 
-If we can defer these problems, we do so. Otherwise, 
+If we can defer these problems, we do so. Otherwise,
+ 
 ### Flex-flex cases
 
 Cases where we have variables on both sides. They have most general unifiers in patterns and FCU but might have inifinite minimal complete unifiers set otherwise.
