@@ -4,7 +4,7 @@ We have recently implemented a new heap model in F*. The model introduces a few 
 
 ### Heap and refs
 
-The model implements heap as a map from addresses of type `nat` to a sigma type `a:Type0 & a`. The heap also maintains a source of freshness, i.e. the next address to use when allocating a new reference.
+The model implements heap as a map from addresses of type `nat` to a value of some type, i.e., the sigma type `a:Type0 & a`, a pair of some type `a` (in universe 0) and a value of that type. The heap also maintains a source of freshness, i.e. the next address to use when allocating a new reference.
 
 A reference is an (abstract) record containing an address, and a couple of more fields. A function `Heap.addr_of` returns the address for a reference.
 
