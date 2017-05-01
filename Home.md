@@ -64,6 +64,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Creating binary packages for your platform]]
 * [[F* release process]]; [[Release notes for F* 0.9.5]]
 * [[Moving to menhir]]
+* [[The unification algorithm]]
 
 ### Proposals
 
@@ -75,7 +76,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[let mutable]]
 * [[Large-scale separate verification & compilation]]
 * [[Roadmap for usable interfaces]]
-* [[Getting-better-mileage-out-of-Z3]]
+* [[Getting better mileage out of Z3]]
 
 #### Tactics proposals
 
@@ -85,7 +86,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 ### List of project topics on F*
 
-* [[Project-topics-on-F*]]
+* [[Project topics on F*]] (old?)
 
 
 ### Notes
