@@ -86,7 +86,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 ### List of project topics on F*
 
-* [[Project topics on F*]] (old?)
+* [[Project topics on F*]]
 
 
 ### Notes
