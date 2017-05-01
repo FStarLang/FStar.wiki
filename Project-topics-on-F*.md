@@ -69,4 +69,5 @@ https://www.cs.cornell.edu/courses/cs312/2007fa/lectures/lec21-schorr-waite.pdf
 
 ## Verifying toy compilers ##
 - It would be nice to formalize parts of simple toy compiers, like [Tiger]
+
 [Tiger]: https://www.cs.princeton.edu/~appel/modern/ml/project.html
