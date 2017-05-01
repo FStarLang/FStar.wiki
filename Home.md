@@ -50,7 +50,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Pragmas (#set-options, #reset-options)]]
 * [[Debugging an FStar program]]
-* [[F*-Heap-Model]]
+* [[F* Heap Model]]
 
 ### Hacking on F★ itself!
 
