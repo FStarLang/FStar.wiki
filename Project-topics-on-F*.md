@@ -25,6 +25,8 @@ Also a generic formalization of pure type systems would be great
 [Autosubst]: https://www.ps.uni-saarland.de/autosubst/
 [lambda-omega]: https://github.com/FStarLang/FStar/blob/master/examples/metatheory/lambda_omega_reduced.fst
 
+New page on this: [[Mechanized-Metatheory-in-F*]]
+
 ## Verification of purely functional code ##
 - sorting (we have proved correctness for some sorting
 algorithms but not stability)
