@@ -88,9 +88,3 @@ Is applying only unification
 ### force_trivial_guard
 
 Tries both solve_deferred_constraints and resolve_implicits from above and occurs in many places. It asserts that the guard is solvable.
-
-
-
-
-I need to try to understand what is happening right now between SMT and unification. I think that the type checker creates different guards for each, the ones for SM are added to the environment while the unification ones are added as guards. The unification ones contain only syntactic equalities and sub-type constraints. There is an optimization for the subtype constraints assuming they are equalities. What happens if assuming that is incorrect? The logical step is to add an SMT constraint and retract the substitution in the unification algorithm. Is that what is happening?
-Make sure the story above is correct. Is unification dealing only with equalities and subtypes?
