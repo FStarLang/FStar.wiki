@@ -57,7 +57,7 @@ At least: Tahina, [Jared Roesch](https://jroesch.github.io/), Jonathan, Leo, Cat
 
 Integration of Lean as one of the end-game tactics callable from F* tactics.
 
-# Moving towards a 2-phase type-checker
+# [Moving towards a 2-phase type-checker](_two_phase)
 
 F\* currently infers universes, types, implicit arguments, effect labels, and WPs all in a single stage. We have started work on revising the type-checker so that we infer universes, types, implicit arguments and effect labels in a first phase, and then infer WPs in a second phase. 
 
