@@ -92,3 +92,4 @@ This is a best effort thing, so it might be generally less polished and consiste
 ### Notes
 
 * [[CI wishlist]]
+* [[Compiling tactics]]
