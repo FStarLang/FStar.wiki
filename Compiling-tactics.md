@@ -89,3 +89,14 @@ val g: #a -> a -> (a -> bool) -> Tac term
 ```
 
 `a` is a type variable; we don't know how to embed/dembed it! But, by parametricity, `g` ought to be able to deal with any such `a` (remember that `g` is in the Hindley-Milner subset, this wouldn't work with dependent types, as `g` may refine the `a` based on the value of some other parameter). We pick `a = term` which generates the identity embedding/de-embedding.
+
+## More complicated type signatures for tactics
+
+We chatted about having more sophisticated versions of these, but this seems overkill and it looks like we're ok with `g` not having fancy types.
+
+## What to prove about this
+
+- That the parametricity argument is solid.
+- There is a "semantics" recursion loop, because the semantics of the embedded language, due to the presence of `normalize`, "call back" into the semantics of the original language.
+- Use EMF\*, write the EMF\* interpreter into EMF\*, then reduce the interpreter applied to an embedded term... this is similar to JIT compilation. Anything in that area?
+- Typed self-interpreters, but we're not really interested in the well-typedness of it, just like semantics preservation...
