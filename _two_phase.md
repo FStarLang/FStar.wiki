@@ -17,9 +17,11 @@ Clearly, from looking at the code, the two are mixed together. For example, infe
 
 Unification is completely separated from SMT. A constraint is given to unification and the result to SMT and vice versa but there is no backtracking between SMT and unification. It means that the unification algorithm can be implemented as a separate entity. The benefits will be a dedicated unification algorithm for the F* language which is based on well-established papers and algorithms used in other dependent typed languages.
 
-In order to efficiently separate the two phases, one needs first to understand if SMT is required to the constraints which are planned for the first phase. I.e. inferring implicit arguments really requires SMT? This can be checked just by turning SMT off for implicit constraints but is more complex for the other cases.
+In order to efficiently separate the two phases, one needs first to understand if SMT is required to the constraints which are planned for the first phase. I.e. inferring implicit arguments really requires SMT? 
 
-Some subtype relations require SMT as well. Can they be dealt with by a stronger unification algorithm? Should they be deferred for the second phase?
+Some subtype relations require SMT as well. Can they be dealt with by a stronger unification algorithm? Should they be deferred to the second phase?
+
+Aseem's approach was to run it first in Lax mode in order for the SMT call to always succeed and then run it again with SMT turned on.
 
 ## An attempt at approximating what discharging guards is doing
 
