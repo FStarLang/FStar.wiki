@@ -33,7 +33,7 @@ If SMT is supported, unsolved constraints are then being forwarded to Z3.
 
 **There is a loop calling unification, then SMT, then unification, ....**
 
-Guards are conjunctions of problems which are either typing problems or computation problems.
+Guards are conjunctions and implications of problems which are either typing problems or computation problems.
 
 During unification, some problems are being deferred and when the non-deferred ones are all solved, unification is applied recursively. There is a mechanism checking if we have reached a fixed point when applying unification (using a counter which is incremented every time a substitution was applied, i.e. a problem was changed).
 
