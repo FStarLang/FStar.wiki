@@ -45,7 +45,7 @@ There are two types of constraints - computation and typing.
 
 There are 2 types of typing constraints - equality and subtyping.
 
-Each guard can be defined to be trivial or non trivial, **what does it mean**? It seems that non-trivial guards have additional logical constraints. Why cant they be added using conjunctions or implications?
+Each guard can be defined to be trivial or non trivial, **what does it mean**? It seems that non-trivial guards have additional logical constraints which are used as rewriting rules.
 
 The unification algorithms has options for solving patterns and non-patterns, equalities and subtyping relations.
 
