@@ -31,7 +31,7 @@ The type checking code generates and discharge guards using the Rel file.
 When trying to discharge guards, unification is always applied first in order to compute a list of unresolved constraints.
 If SMT is supported, unsolved constraints are then being forwarded to Z3.
 
-**There is a loop calling unification, then SMT, then unification, ....**
+There is a loop calling unification, then SMT, then unification, ....
 
 Guards are conjunctions and implications of problems which are either typing problems or computation problems.
 
@@ -45,7 +45,7 @@ There are two types of constraints - computation and typing.
 
 There are 2 types of typing constraints - equality and subtyping.
 
-Each guard can be defined to be trivial or non trivial, what does it mean? It seems that non-trivial guards have additional logical constraints. Why cant they be added using conjunctions or implications?
+Each guard can be defined to be trivial or non trivial, **what does it mean**? It seems that non-trivial guards have additional logical constraints. Why cant they be added using conjunctions or implications?
 
 The unification algorithms has options for solving patterns and non-patterns, equalities and subtyping relations.
 
