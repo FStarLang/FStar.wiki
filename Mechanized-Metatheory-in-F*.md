@@ -23,6 +23,6 @@
 
 ## Directions
 
-LF, CC, CC-omega, CIC, ..., EMF*, ..., F*
+System F, LF, CC, CC-omega, CIC, ..., EMF*, ..., F*
 
 https://github.com/FStarLang/FStar/wiki/Project-topics-on-F%2A#mechanized-metatheory-in-f
