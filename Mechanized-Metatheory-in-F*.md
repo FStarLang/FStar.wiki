@@ -15,6 +15,8 @@
 
 - **`LambdaOmega.fst`**
 
+- `[System F-omega](https://github.com/FStarLang/FStar/blob/stratified_last/examples/metatheory/FOmega.fst)` -- stratified and never as clean as LambdaOmega
+
 ## Old micro-F* formalization by Simon
 
 - [MicroFStar.fst](https://github.com/FStarLang/FStar/blob/stratified_last/examples/metatheory/MicroFStar.fst)
@@ -23,6 +25,6 @@
 
 ## Directions
 
-System F, System F-omega(?), LF, CC, CC-omega, CIC, ..., EMF*, ..., F*
+System F, LF, CC, CC-omega, CIC, ..., EMF*, ..., F*
 
 https://github.com/FStarLang/FStar/wiki/Project-topics-on-F%2A#mechanized-metatheory-in-f
