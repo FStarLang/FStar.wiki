@@ -15,7 +15,7 @@
 
 - **`LambdaOmega.fst`**
 
-- `[System F-omega](https://github.com/FStarLang/FStar/blob/stratified_last/examples/metatheory/FOmega.fst)` -- stratified and never as clean as LambdaOmega
+- [`System F-omega`](https://github.com/FStarLang/FStar/blob/stratified_last/examples/metatheory/FOmega.fst) -- stratified and never as clean as LambdaOmega
 
 ## Old micro-F* formalization by Simon
 
