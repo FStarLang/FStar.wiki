@@ -10,8 +10,9 @@
 
 - `StlcCbvDbPntSubstLists.fst` variant for CBV + point substitutions + lists for environments (SF style? awkward)
 
-- STLC + ints/pairs/sub/letrec (SF style, old)
-`<fstar-priv>/courses/sb2015/hw/05-sol/`
+- STLC + ints/pairs/sub/letrec
+  + SF style, updated as exercises in [F* tutorial](https://www.fstar-lang.org/tutorial/tutorial.html#sec-case-study--simply-typed-lambda-calculus)
+  + SF style, old but more(?): `<fstar-priv>/courses/sb2015/hw/05-sol/`
 
 - **`LambdaOmega.fst`**
 
