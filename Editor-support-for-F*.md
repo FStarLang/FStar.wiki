@@ -2,7 +2,7 @@ You can edit F★ code using your favourite text editor, but Emacs,
 Atom, and Vim have extensions that add special support for F★,
 including syntax highlighting and interactive development.
 
-### Emacs
+### Emacs (recommended)
 
 [fstar-mode] supports F★'s new IDE protocol, including completion, type hints,
 documentation queries, and quick navigation.
@@ -10,7 +10,7 @@ documentation queries, and quick navigation.
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
 
-### Vim
+### Vim (outdated)
 
 [VimFStar] is a [Vim] plugin for F★ that supports interactive development and
 syntax highlighting.
@@ -18,7 +18,7 @@ syntax highlighting.
 [Vim]: http://www.vim.org/
 [VimFStar]: https://github.com/FStarLang/VimFStar
 
-### Atom (discontinued?)
+### Atom (outdated)
 
 The [Atom] package for F★ supports
 syntax highlighting via [atom-fstar] and interactive development via [fstar-interactive].
@@ -26,6 +26,8 @@ syntax highlighting via [atom-fstar] and interactive development via [fstar-inte
 [Atom]: https://atom.io/
 [atom-fstar]: https://github.com/FStarLang/atom-fstar
 [fstar-interactive]: https://github.com/FStarLang/fstar-interactive
+
+Status: On Jan 11, 2017 it was possible to verify an F* file through atom-script (this is not as sophisticated as the emacs mode which can verify files piece-by-piece). There was also a fork of [atom-fstar](https://github.com/A-Manning/atom-fstar) here. None of these currently supports the new 
 
 ## Adding support for new IDEs
 
