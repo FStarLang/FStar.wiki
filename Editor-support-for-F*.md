@@ -27,7 +27,7 @@ syntax highlighting via [atom-fstar] and interactive development via [fstar-inte
 [atom-fstar]: https://github.com/FStarLang/atom-fstar
 [fstar-interactive]: https://github.com/FStarLang/fstar-interactive
 
-Status: On Jan 11, 2017 it was possible to verify an F* file through atom-script (this is not as sophisticated as the emacs mode which can verify files piece-by-piece). There was also a fork of [atom-fstar](https://github.com/A-Manning/atom-fstar) here. None of these currently supports the new 
+Status: On Jan 11, 2017 it was possible to verify an F* file through atom-script (this is not as sophisticated as the emacs mode which can verify files piece-by-piece). There was also a fork of [atom-fstar](https://github.com/A-Manning/atom-fstar) here. None of these currently supports the new JSON protocol below.
 
 ## Adding support for new IDEs
 
