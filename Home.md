@@ -26,7 +26,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 ### More advanced topics ###
 
-* [[Understanding and using fuel]]
+* [[Using SMT fuel and the normalizer]]
 * [[Running F* from a docker image]]
 
 ### Language design
