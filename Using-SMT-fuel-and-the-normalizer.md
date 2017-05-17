@@ -1,5 +1,5 @@
 
-## Using the SMT fuel to control fixpoint unrolling
+## Using SMT fuel to control fixpoint unrolling
 
 Consider the following program:
 
