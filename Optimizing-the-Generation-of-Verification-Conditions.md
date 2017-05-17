@@ -13,11 +13,11 @@ let test = assert ((1 - 1) == 0)
 
 it translates to the VC is [Bloat1](https://gist.github.com/shaolintl/88d47a1a2aa7090303eda027e35d4b82)
 
-## assert_norm
+## Assert_norm
 
-## match and conditions
+## Matching and Conditions
 
-Given the program
+Given the program:
 ```
 let test x = match x with
 | [] -> 0
@@ -25,7 +25,7 @@ let test x = match x with
 ```
 The generated VCs are [Bloat2](https://gist.github.com/shaolintl/1bc7a2b61180b54db1bdf68d764539ed)
 
-Given the program
+Given the program:
 ```
 let test x = if (x > 0) then 1 else -1
 ```
@@ -45,8 +45,8 @@ let rec factorial n =
 ```
 generates [this](https://gist.github.com/krpcannon/e01fe8b5e8126c87f99e82fed081a3f2) VC query.
 
-## refinement subtyping
+## Refinement types
 
-## sub-effecting
+## Sub-effecting
 
 ## etc...
