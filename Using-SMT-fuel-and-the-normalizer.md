@@ -1,3 +1,6 @@
+
+## Using the SMT fuel to control fixpoint unrolling
+
 Consider the following program:
 
 ```
@@ -8,7 +11,7 @@ let l3 = [ 0; 0; 0 ]
 let l5 = [ 0; 0; 0; 0; 0 ]
 
 let a1 =
-  assert (List.Tot.length l1 = 1)
+  assert (FStar.List.length l1 = 1)
 ```
 
 In order to prove the assertion, the following happens:
@@ -22,7 +25,7 @@ For instance, the following will not succeed:
 
 ```
 let a3 =
-  assert (List.Tot.length (l1 @ l3 @ l5) = 9)
+  assert (FStar.List.length (l1 @ l3 @ l5) = 9)
 ```
 
 This is because z3 is not allowed to unfold at such a depth by default. If you really need to make the assertion above succeed, you can increase the amount of fuel as follows:
@@ -31,19 +34,20 @@ This is because z3 is not allowed to unfold at such a depth by default. If you r
 #set-options "--initial_fuel 10 --initial_ifuel 10"
 
 let a3 =
-  assert (List.Tot.length (l1 @ l3 @ l5) = 9)
+  assert (FStar.List.length (l1 @ l3 @ l5) = 9)
 
 #reset-options
 ```
 
 Increasing the fuel is expensive: it means that z3 will explore more, deeper branches in the solving process, which can lead to increased verification times.
 
-### Note
+## Using the F★ normalizer
 
-Such proof obligations could be reduced directly by F★'s normalizer, which is a symbolic evaluator for F★ total terms. We have not yet done the plumbing, but hopefully soon enough one will be able to write:
-
+Such proof obligations should be reduced directly by F★'s normalizer, which is a symbolic evaluator for F★ total terms. The `assert_norm` construct is the current way we expose this to the user, calling the normalizer before encoding the problem to the SMT solver:
 ```
-  assert (normalize (List.Tot.length (l1 @ l3 @ l5)) = 9)
+  assert_norm (FStar.List.length (l1 @ l3 @ l5) = 9)
 ```
-
-**JP**: I think this has been implemented and the syntax is `assert_norm e`
+For finer grained control there is also a `normalize_term` construct that can appear at arbitrary positions in types. For instance, above we could tell F★ that normalization should only be applied to the LHS:
+```
+  assert (normalize_term (FStar.List.length (l1 @ l3 @ l5)) = 9)
+```
