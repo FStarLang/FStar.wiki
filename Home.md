@@ -51,6 +51,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Pragmas (#set-options, #reset-options)]]
 * [[Debugging an FStar program]]
 * [[F* Heap Model]]
+* [[Some-issues-and-workarounds-when-writing-interfaces]]
 
 ### Hacking on F★ itself!
 
