@@ -31,7 +31,7 @@ let test x = if (x > 0) then 1 else -1
 ```
 
 The generated VCs are [Bloat4](https://gist.github.com/shaolintl/a4e5ebddfd8e2e35afd23d0c317f4c6b)
-## termination checks
+## Termination
 
 The classical factorial total function 
 
