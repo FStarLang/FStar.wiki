@@ -33,6 +33,18 @@ let test x = if (x > 0) then 1 else -1
 The generated VCs are [Bloat4](https://gist.github.com/shaolintl/a4e5ebddfd8e2e35afd23d0c317f4c6b)
 ## termination checks
 
+The classical factorial total function 
+
+```
+let nat = x:int{x>=0}
+
+val factorial: nat -> Tot nat
+
+let rec factorial n =
+        if n = 0 then 1 else Prims.op_Multiply n (factorial (n - 1))
+```
+generates [this](https://gist.github.com/krpcannon/e01fe8b5e8126c87f99e82fed081a3f2) VC query.
+
 ## refinement subtyping
 
 ## sub-effecting
