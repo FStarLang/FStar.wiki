@@ -164,3 +164,36 @@ module A
 let t = nat
 ```
 
+### Issue with `logic` qualifier
+
+The following example gives an error about `Inconsistent logic qualifier`:
+
+```
+A.fsti:
+
+module A
+
+val foo :Type0
+```
+
+and
+
+```
+A.fst:
+
+module A
+
+let foo = True \/ True
+```
+
+This is a known [issue](https://github.com/FStarLang/FStar/issues/638). The workaround, as also discussed in the issue, is to write a dummy `let` in the `.fst`:
+
+```
+A.fst:
+
+module A
+
+let foo =
+  let _ = () in
+  True \/ True
+```
