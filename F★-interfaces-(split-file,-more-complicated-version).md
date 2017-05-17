@@ -66,4 +66,4 @@ let my_inductive = my_inductive'
 
 When passed both `A.fsti` and `A.fst` on the command-line, adjacent, in this exact order, then F* interleaves the two files in order to obtain a valid F* file according to the scoping rules. In particular, when F* hits a `val x` in the `fsti`, it includes every declaration from the `fst` up to `let x`. If another `val` is encountered in the `fst` before `let x` is hit, then this is an error. So, only use `val` if you intend to export the value.
 
-### See [this](https://github.com/FStarLang/FStar/wiki/Some-issues-and-workaround-when-writing-interfaces) for some known issues and workarounds when using interfaces in this manner.
+### See [this](https://github.com/FStarLang/FStar/wiki/Some-issues-and-workarounds-when-writing-interfaces) for some known issues and workarounds when using interfaces in this manner.
