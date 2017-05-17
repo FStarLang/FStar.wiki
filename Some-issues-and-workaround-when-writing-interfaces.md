@@ -164,7 +164,7 @@ module A
 let t = nat
 ```
 
-### Issue with `logic` qualifier
+### Issue with the `logic` qualifier
 
 The following example gives an error about `Inconsistent logic qualifier`:
 
