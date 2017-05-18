@@ -43,7 +43,7 @@ val factorial: nat -> Tot nat
 let rec factorial n =
         if n = 0 then 1 else Prims.op_Multiply n (factorial (n - 1))
 ```
-generates [this](https://gist.github.com/krpcannon/e01fe8b5e8126c87f99e82fed081a3f2) VC query.
+generates [this](https://gist.github.com/krpcannon/e01fe8b5e8126c87f99e82fed081a3f2) VC query, and [this](https://gist.github.com/krpcannon/8d1c03779be4559e616f5ccce071e911) one without type annotation.
 
 ## Refinement types
 
