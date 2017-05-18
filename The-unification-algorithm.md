@@ -1,5 +1,18 @@
 # Documentation of the Unification Algorithm
 
+## Discussion with Nik 18/5 (Draft, to edit)
+
+For each toplevel definition, we accumulate guards. We discharge the guards at the end for each top level definition. This also call SMT. during type inference of this definition, we eagerly apply unification since the accumulated terms become too big. We also try to force unification when we must confirm correct typing (force trivial).
+
+Since we apply SMT, we are not satisfied with unifiability and must have unifiers. Therefore, flex-flex pairs must disappear.
+
+The idea is to postpone type inference and computation of WPs. Nik would like to apply unification eagerly right now, as is actually happening. 
+
+Question: Nik said that the reason for eager unification is implicit arguments, but implicit arguments is calling SMT which happens at the end. So it seems that implicit arguments happens at the end anyway?
+
+To proceed, we need to make all calls to SMT return a guard instead of doing anything (in Rel). At the end, we apply SMT on the accumulated guard for each top level.
+ 
+
 ## General Description
 
 The algorithm is defined in the file `typechecker/FStar.TypeChecker.Rel.fs`
