@@ -6,8 +6,8 @@
 - Serios improvements to interactive mode: including showing the
   types of things, jumping to definition, and auto-complete (Clement, Nik, et al)
 - Support for extracting user-defined effects (Victor, Kenji, et al)
-- Much prettier OCaml extracted code (Victor, #857)
-- Much more reproducible unsat cores (Christoph and Nik)
+- Prettier OCaml extracted code (Victor, #857)
+- More reproducible unsat cores (Christoph and Nik)
 - F* version bootstrapped in F# trailing less behind (Christoph, e.g. #871)
 - Support for `structs` in generated low-level C code (Tahina)
 - Brought back support for parallel processing using
