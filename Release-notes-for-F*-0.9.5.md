@@ -4,7 +4,7 @@
 - Indexed effects (Nik, Kenji -- WIP)
 - Serios improvements to interactive mode: including showing the
   types of things, jumping to definition, and auto-complete (Clement, Nik, et al)
-- Extracting user defined effects (Victor, Kenji, et al)
+- Support for extracting user-defined effects (Victor, Kenji, et al)
 - Much prettier OCaml extracted code (Victor, #857)
 - Much more reproducible unsat cores (Christoph and Nik)
 - F* version bootstrapped in F# trailing less behind (Christoph, e.g. #871)
