@@ -1,5 +1,5 @@
 - Lean-inspired tactic framework (Nik, Victor, Guido, et al -- WIP) 
-- Much better support for reasoning by monadic reification, including for
+- Better reasoning by monadic reification, including for
   [relational verification](https://arxiv.org/abs/1703.00055) (Kenji et al)
 - Indexed effects (Nik, Kenji -- WIP)
 - Much better pretty printer for inner syntax (Qunyan, Kenji, Nik)
