@@ -12,6 +12,7 @@
 - More reproducible unsat cores (Christoph and Nik)
 - Improved normalizer (Guido, Nik, et al)
 - F* version bootstrapped in F# trailing less behind (Christoph, e.g. #871)
+- Encoding of SMT lemmas involving recursive functions no longer introduce matching loops in SMT (#1028)
 - Support for `structs` in generated low-level C code (Tahina)
 - Brought back support for parallel processing using
   the `--n_cores` flag (Tomer and Christoph, #146 and #846)
