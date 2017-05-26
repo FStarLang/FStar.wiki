@@ -49,4 +49,13 @@ generates [this](https://gist.github.com/krpcannon/e01fe8b5e8126c87f99e82fed081a
 
 ## Sub-effecting
 
-## etc...
+## Stateful
+
+For:
+
+```
+val incr : r:ref int -> St unit
+
+let incr r = r := !r + 1
+```
+We have [VC](https://gist.github.com/krpcannon/b97c2f344ab9fcd1a6c02889a51d78e8)
