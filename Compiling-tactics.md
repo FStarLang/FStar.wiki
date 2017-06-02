@@ -94,6 +94,15 @@ val g: #a -> a -> (a -> bool) -> Tac term
 
 We chatted about having more sophisticated versions of these, but this seems overkill and it looks like we're ok with `g` not having fancy types.
 
+## Calling tactics from tactics
+
+As a consequence of previous sections, most tactics may be compiled natively, but some of them (not expressible in Hindley-Milner) are not expected to be extractable. As such, we need to consider to call seamlessly (interpreted or native) tactics from native tactics. The proposal is to have for every tactics `mytactic` (interpreted or not) :
+- an ocaml symbol `mytactic` containing either the definition of the tactic (if it can be extracted) or a call into the interpreter with the relevant tactic (if it can only be interpreted)
+- an F* symbol `mytactic` corresponding either the reflection of `reified_mytactic` (if it can be extracted) or the original definition (if it can only be interpreted)
+- an F* symbol `reified_mytactic` which is either assumed and correspond to the ocaml code if it can be extracted, or the reification of `mytactic` if it can only be interpreted (not sure that this last case have any use)
+
+[Another solution which has been proposed is to call into the interpreter at every tactic calls in a native tactic. This seems to be slightly wasteful in term of resources and more importantly not that evident to implement (need to hack a special case of elimination of `reify` when doing normalization of reification)] 
+
 ## What to prove about this
 
 - That the parametricity argument is solid.
