@@ -5,7 +5,7 @@
 - Much better pretty printer for inner syntax (Qunyan, Kenji, Nik, Jonathan, Samin)
 - Serios improvements to interactive mode: including showing the
   types of things, jumping to definition, and auto-complete (Clement, Nik, et al)
-- Better implementations of F*'s memory models
+- Constructive implementations of F*'s memory models replacing axiomatic ones (Aseem, et al)
 - Support for extracting user-defined effects (Victor, Kenji, et al)
 - Better support for interfaces in interactive mode
 - Prettier OCaml extracted code (Victor, #857)
