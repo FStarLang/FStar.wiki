@@ -13,6 +13,12 @@ let test = assert ((1 - 1) == 0)
 
 it translates to the VC is [Bloat1](https://gist.github.com/shaolintl/88d47a1a2aa7090303eda027e35d4b82)
 
+For:
+
+`let test = assert (normalize_term (length ([0] @ [0] @ [0; 0])) = 4)`
+
+we have [VC](https://gist.github.com/krpcannon/68b1e4d2680066fa4b7af852bf9344c2)
+
 ## Assert_norm
 
 ## Matching and Conditions
