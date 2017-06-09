@@ -7,7 +7,7 @@
 * [abstract](#abstract)
 * [irreducible](#irreducible)
 * [unfoldable](#unfoldable)
-* [inline](#inline)
+* [unfold](#unfold)
 * [new](#new)
 * [noeq](#noeq--unopteq)
 * [unopteq](#noeq--unopteq)
@@ -153,16 +153,16 @@ Note, in the annotation `x:nat` on the argument of `f`, the definition of `nat` 
 
 
 
-## inline
+## unfold
 
-**The `inline` qualifier** indicates that a type definition must always be reduced by F\*'s normalizer. This is designed for power users that need specific improvements in verification performance.
+**The `unfold` qualifier** indicates that a type definition must always be reduced by F\*'s normalizer. This is designed for power users that need specific improvements in verification performance.
 
-A generally useful pattern is to use the `inline` qualifier when defining a higher-order predicate. This will ensure that F\* normalizes any applications of that predicate before passing it to the SMT solver, making the program 'more first-order' for the SMT solver. 
+A generally useful pattern is to use the `unfold` qualifier when defining a higher-order predicate. This will ensure that F\* normalizes any applications of that predicate before passing it to the SMT solver, making the program 'more first-order' for the SMT solver. 
 
 For example, to augment a post-condition in a stateful specification with an invariant, one can write:
 
 ```
-inline let with_inv (#a:Type) (inv:heap -> Type0) (post: (h0:heap -> a -> h1:heap -> Type0)) = 
+unfold let with_inv (#a:Type) (inv:heap -> Type0) (post: (h0:heap -> a -> h1:heap -> Type0)) = 
   fun h0 res h1 -> inv h0 /\ inv h1 /\ post h0 res h1
 ```
 
