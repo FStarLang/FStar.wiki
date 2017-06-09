@@ -1,4 +1,4 @@
-- Lean-inspired tactic framework (Nik, Victor, Guido, et al -- WIP) 
+- Lean-inspired tactic framework (Nik, Victor, Jonathan, Guido, et al -- WIP) 
 - Better reasoning by monadic reification, including for
   [relational verification](https://arxiv.org/abs/1703.00055) (Kenji et al)
 - Indexed effects (Nik, Kenji -- WIP)
