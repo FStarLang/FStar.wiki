@@ -1,11 +1,12 @@
-- Lean-inspired tactic framework (Nik, Victor, Jonathan, Guido, et al -- WIP) 
+- Lean-inspired tactic framework (Nik, Victor, Jonathan, Guido, Kenji, et al -- WIP) 
 - Better reasoning by monadic reification, including for
   [relational verification](https://arxiv.org/abs/1703.00055) (Kenji et al)
 - Indexed effects (Nik, Kenji -- WIP)
-- Much better pretty printer for inner syntax (Qunyan, Kenji, Nik, Jonathan, Samin)
+- Much better pretty printer for inner syntax,
+  particularly for error messages (Qunyan, Kenji, Nik, Jonathan, Samin)
 - Serios improvements to interactive mode: including showing the
   types of things, jumping to definition, and auto-complete (Clement, Nik, et al)
-- Constructive implementations of F*'s memory models replacing axiomatic ones (Aseem, et al)
+- Constructive implementations of F*'s memory models replacing axiomatic ones (Aseem, Danel, et al)
 - Support for extracting user-defined effects (Victor, Kenji, et al)
 - Better support for interfaces in interactive mode
 - Prettier OCaml extracted code (Victor, #857)
