@@ -7,6 +7,7 @@ Here is the quickest way to push changes, e.g., for fixing typos in the tutorial
 ```
 git checkout -b <your-slack-alias>_<rest-of-branch-name>
 ```
+Adding your slack alias adds notification about CI progress in the *slackbot* channel.
 
 Then use the usual `git add`, `git commit`, `git push`. This will trigger CI to be run. 
 
