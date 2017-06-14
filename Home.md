@@ -66,6 +66,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[F* release process]]; [[Release notes for F* 0.9.5]]
 * [[Moving to menhir]]
 * [[The unification algorithm]]
+* [[Contributing to master]]
 
 ### Proposals
 
