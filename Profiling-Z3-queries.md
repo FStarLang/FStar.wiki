@@ -28,6 +28,13 @@ The `smt2` files produced by a run with `--use_hints` should be smaller, as F* c
   z3 smt.qi.profile=true b.smt2 > b.prof
   qprofdiff -si a.prof b.prof
   ```
+- More thorough profiling can be achieved using the [Z3 Axiom profiler](https://bitbucket.org/viperproject/axiom-profiler). 
+
+  To produce an execution trace, run:
+  ```
+  z3 trace=true foo.smt2
+  ```
+  This will produce a `z3.log` file, which can be fed to the profiler (the `trace_file_name` option can be used to change the trace filename).
 
 - If there are any queries whose hints fail to replay, then it is generally useful to understand exactly why this is the case.
 
