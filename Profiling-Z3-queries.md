@@ -1,5 +1,3 @@
-# Profiling Z3 queries
-
 ### Collecting the Z3 queries produced by F*
 
 Shape of the F* invocation:
