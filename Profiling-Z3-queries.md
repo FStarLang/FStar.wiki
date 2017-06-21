@@ -35,6 +35,9 @@ The `smt2` files produced by a run with `--use_hints` should be smaller, as F* c
   ```
   This will produce a `z3.log` file, which can be fed to the profiler. Use the `trace_file_name` option to set the name of the output file to something else.
 
+  + Using mono, the profiler seems too slow to process any trace of nontrivial size (with a 15 Mo z3.log, it ran for an hour before I kill it);
+  + The `Help` menu of the profiler gives useful information on how to use it.
+
 
 - If there are any queries whose hints fail to replay, then it is generally useful to understand exactly why this is the case.
 
