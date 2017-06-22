@@ -32,3 +32,11 @@ assume val Test.dtuple3 <uu___174, uu___175, uu___176> : (a:Type u#(uu___174) ->
 ```
 
 where you can see that the variables have been correctly bound (with `a` renamed to `uu__174`, `b` to `uu__175` and `c` to `uu__176`).
+
+## Let rec definitions
+All mutually recursively defined definitions must share the same list of explicit universe names. Moreover, since F* do not support polymorphic recursion, it is forbidden to apply explicit universes to a recursively bound term, e.g
+```F#
+let rec length (a:Type u#ua) (l : list a) = match l with
+  | [] -> 0
+  | x :: xs -> 1 + length (* the application u# is forbidden at this point*) a xs
+``` 
