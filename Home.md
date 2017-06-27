@@ -35,6 +35,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[The syntax of arrow types and default effects]]
 * [[Recent backward incompatible changes]]
 * [[Qualifiers-for-definitions-and-declarations]]
+* [[Custom attributes]]
 * [[Migrating-code-to-universes]]
 * [[Parsing and operator precedence]]
 * [[Machine integers]]
