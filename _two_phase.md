@@ -1,6 +1,25 @@
 # Two Phase Type Checker
 
-Below are attempts to understand the guards discharging process as well as its relationship with typechecking.
+It was decided to try and apply the two phases directly in one of the following two ways:
+1. Apply it per toplevel let definition - here we apply it separately on each toplevel let and let rec definition in TcTerm.fs:tc_maybe_toplevel_term.
+2. Apply it per module
+
+Below we experiment with the first option.
+
+## Applying two phases per top level let definition
+
+The idea here is to call once in lax mode. This will infer types but will not discharge constraints. Then we call the type checker again on the resulted definition (with inferred types). Right now we apply it on the cases dealing with top level let and letrec definitions.
+
+### Problems
+
+* The first problem was encountered when trying to deal with universes in top level letrecs. The approach above showed that universe variables are not being opened. Indeed, the current implementation just avoided opening
+top level letrecs and instead trusted constraints about recursive calls. Since universes were added afterwards, they were ignored as well. The fix was to open only the universes in this case.
+
+This is done in Syntax.Subst.fs in the opening and closing of letrecs.
+
+* The above introduced another problem (in fact two but the second - about explicit vs implicit universes -has disappeared when I switched to the guido_tactics branch, as recommended by Nik). In order to prevent polymorphic recursions, in TcTerm.build_letrec_env, we just ignore the universe before pushing the letrec into the env. The problem is that when we try to recursively apply it, the universe is instantiated in the application but there is no universe in the definition obtained from the env. We get therefore that there is a mismatch between the number of universes between the definition and the term we apply. One solution for that is to prevent instantiation on application of letrecs (Syntax.Util.close_univs_and_mk_letbinding). The problem then is that the normalizer needs to be changed to ignore the universes as well. A better solution seems to be to keep the instantiations as well as adding the the universes when building the letrec_env. Then we might allow a polymorphic recursion and we prevent this by checking, on all recursive (mutually recursive all have the same universes so they are included implicitly) calls, that they are applied to exactly the same list of universes names. The list of all letrecs can be obtained from the environment.
+
+# Old thread
 
 ## Summary
 
