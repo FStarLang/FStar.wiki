@@ -14,10 +14,27 @@ The idea here is to call once in lax mode. This will infer types but will not di
 
 * The first problem was encountered when trying to deal with universes in top level letrecs. The approach above showed that universe variables are not being opened. Indeed, the current implementation just avoided opening
 top level letrecs and instead trusted constraints about recursive calls. Since universes were added afterwards, they were ignored as well. The fix was to open only the universes in this case.
-
 This is done in Syntax.Subst.fs in the opening and closing of letrecs.
 
 * The above introduced another problem (in fact two but the second - about explicit vs implicit universes -has disappeared when I switched to the guido_tactics branch, as recommended by Nik). In order to prevent polymorphic recursions, in TcTerm.mk_letrec_env, we just ignore the universe before pushing the letrec into the env. The problem is that when we try to recursively apply it, the universe is instantiated in the application but there is no universe in the definition obtained from the env. We get therefore that there is a mismatch between the number of universes between the definition and the term we apply. One solution for that is to prevent instantiation on application of letrecs (Syntax.Util.close_univs_and_mk_letbinding). The problem then is that the normalizer needs to be changed to ignore the universes as well. A better solution seems to be to keep the instantiations as well as adding the the universes when building the letrec_env. Then we might allow a polymorphic recursion and we prevent this by checking, on all recursive (mutually recursive all have the same universes so they are included implicitly) calls, that they are applied to exactly the same list of universes names. The list of all letrecs can be obtained from the environment.
+Letrecs are being stored in the environment in two phases. First, the rec names are added to the environment, with their universes (TcTerm.build_let_rec_env), then the actual definitions are being added, overriding the previous ones (TcTerm.mk_letrec_env). I changed the later function to obtain the universes stored (*) in the environment and propagate them in the new definition. This led us to the next problem.
+
+* Once we managed to deal with polymorphic letrecs, the two phase approach failed on subtypes. The following example threw `(Error) Subtyping check failed; expected type xs:Test2.nats -> Prims.Tot Prims.int; got type xs:Test2.nats{ xs << xs } -> Prims.Tot Prims.int`
+    ```
+    type myval = nat * int
+    type nats = list myval
+    let a n = 1
+    let f ls =
+      let rec aux (xs: nats) =
+        match xs with
+        | [] -> 0
+        | _::bs -> a (aux bs)
+      in
+    aux ls
+    ```
+
+(*) There is an incorrect implementation of that as for bound variables, I need to use the name for getting
+the universes in the environment and I take only the variable name and not its scope which is clearly wrong. Another problem might be that if the name is not in the environment
 
 ### Notes
 
