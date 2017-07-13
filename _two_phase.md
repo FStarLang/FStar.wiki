@@ -38,7 +38,7 @@ the universes in the environment and I take only the variable name and not its s
 
 ### Notes
 
-* In order to use the ocaml debugger, the dependency on Pervasive must be remove in Parser.Dep. Apparently its Lax checking takes too long, at least on my machine.
+* In order to use the ocaml debugger, the dependency on Pervasive must be removed in Parser.Dep. Apparently its Lax checking takes too long, at least on my machine.
 
 # Old thread
 
