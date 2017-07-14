@@ -36,7 +36,14 @@ QED
 ```
 This hints at one possible strategy that Z3 could use to deduce the validity of the lemma.
 
-Multitple patterns can be used as follows:
+Multiple patterns can be used as follows:
 ```
- forall (a:t) (b:t).{:pattern (a + b); (b + a)} a + b == b + a
+forall (a:t) (b:t).{:pattern (a + b); (b + a)} a + b == b + a
+```
+
+Separating the patterns with a semicolon requires both to match (it's treated as a logical AND). You can instead allow either of the patterns to match (a logical OR) with `\/`. For example, consider this pattern from `FStar.FunctionalExtensionality`:
+
+```
+type gfeq (#a:Type) (#b:Type) (f:gfun a b) (g:gfun a b) =
+    (forall x.{:pattern (f x) \/ (g x)} f x == g x)
 ```
