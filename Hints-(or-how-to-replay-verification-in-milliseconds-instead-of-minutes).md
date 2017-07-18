@@ -6,7 +6,19 @@ The mechanism works as follows:
 
 The two flags can be combined. A third flag, `--hint_info`, will tell you if the hints were successful or not. If the hints file is too stale, then it is time to regenerate it.
 
-Hints only work with the OCaml-built F\*. F\* no longer tries to minimize the unsat-core, meaning that `--record_hints` is stable, i.e. if all the hints are succesful, then `--record_hints` is a no-op. Hints are compatible (to a certain extent) with interactive mode.
+Hints only work with the OCaml-built F\*. F\* no longer tries to minimize the unsat-core, meaning that `--record_hints` is stable, i.e. if all the hints are succesful, then `--record_hints` is a no-op.
+
+### Using hints in interactive mode
+
+I use, in my `~/.emacs`:
+
+```
+(setq fstar-subp-prover-args (lambda () `(
+  "--use_hints" "--record_hints"
+)))
+```
+
+The other technique is to have your Makefile generate the F\* flags for you and use that to fill `fstar-subp-prover-args`, see https://github.com/mitls/mitls-fstar/#configuring-emacs-mode for examples.
 
 ### When working in F* itself
 
