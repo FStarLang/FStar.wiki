@@ -20,6 +20,8 @@ I use, in my `~/.emacs`:
 
 The other technique is to have your Makefile generate the F\* flags for you and use that to fill `fstar-subp-prover-args`, see https://github.com/mitls/mitls-fstar/#configuring-emacs-mode for examples.
 
+However, as of 20170718, it looks like F\* can only *read* hints in interactive mode, not write them. So, remember to refresh hints from the command-line once in a while.
+
 ### When working in F* itself
 
 Usually, `make OTHERFLAGS=--record_hints` is a good way to regenerate hints in the current directory. To regenerate all hints (it's good practice): `cd src && make utest OTHERFLAGS=--record_hints`
