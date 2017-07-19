@@ -57,7 +57,7 @@ https://github.com/FStarLang/FStar/issues/900 may contain some useful discussion
 
 This is an example taken from SHA2_512.fst. The following function verifies, but its hints do not replay. 
 
-```
+```ocaml
 [@"substitute"]
 private val update_core:
   hash_w :uint64_p {length hash_w = v size_hash_w} ->
@@ -157,7 +157,7 @@ jonathan@chartreuse:~/Code/hacl-star/code/hash (migrating_sts_bis) $ make Hacl.H
 The second time, I got:
 
 ```
-(./Hacl.Hash.SHA2_512.fst(696,0-789,114))	Query-stats (Hacl.Hash.SHA2_512.update, 5)	failed (with hint) in 630 milliseconds with fuel 0 and ifuel 1 and rlimit 136164000 
+(./Hacl.Hash.SHA2_512.fst(587,0-650,18))	Query-stats (Hacl.Hash.SHA2_512.update_core, 1)	failed (with hint) in 216 milliseconds with fuel 0 and ifuel 1 and rlimit 217862400 
 Failed hint:
 ...
 ```
@@ -166,7 +166,7 @@ There is a lot of reasoning in this file, to show that the stateful implementati
 
 The next step is figuring out which part of the post-condition is responsible for non-replayability. I manually edited the file as follows, making everything lax-checked except for the body of the function I was interested in.
 
-```
+```ocaml
 #set-options "--lax"
 ... many definitions ...
 val update_core: ...
@@ -185,7 +185,7 @@ I commented out every single assert in the function, to ensure that Z3 is not wo
 
 The various liveness buffers are in `FStar/ulib/FStar.Buffer.fst`. I briefly skimmed the file to refresh my memory, then wrote out intermediary asserts.
 
-```
+```ocaml
   (**) let h0 = ST.get() in
 
   (* Push a new frame *)
