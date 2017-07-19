@@ -4,6 +4,7 @@
 
 - Use `#set-options "--lax" and #reset-options` for the part of the file that verifies already. That is:
 
+- Pass `--admit_except <id>` with a query id (eg, '(FStar.Fin.pigeonhole, 1)') to re-run a single SMT query and admit the rest.
 ```
 module TLS
 
