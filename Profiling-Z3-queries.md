@@ -14,7 +14,7 @@ fstar --z3refresh --log_queries --print_z3_statistics \
 - `--hint_info`: print general info to `stdout` about the queries run, the time taken by z3 to solve them, and whether the hints worked;
 - `--record_hints`: records hints;
 - `--use_hints`: after a previous invocation with `--record_hints`, try to use the recorded hints.
-- `--admit_except <id>`: admit all SMT queries except for the query `<id>`, which has the syntax `(identifier, query_num)`. For example, `--admit_except '(FStar.Fin.pigeonhole, 1)'` (note that quotes are required for the shell). These are the query names you see in the output of `--print_z3_statistics`, for example. This does not currently work with `--record_hints`; only the hint for `<id>` will be recorded.
+- `--admit_except <id>`: admit all SMT queries except for the query `<id>`, which has the syntax `(identifier, query_num)`. For example, `--admit_except '(FStar.Fin.pigeonhole, 1)'` (note that quotes are required for the shell). These are the query names you see in the output of `--print_z3_statistics`, for example. This does not currently work with `--record_hints`; only the hint for `<id>` will be recorded (see [#1139](https://github.com/FStarLang/FStar/issues/1139) for the feature request)
 
 The `smt2` files produced by a run with `--use_hints` should be smaller, as F* can rely on the hints to prune the context.
 
