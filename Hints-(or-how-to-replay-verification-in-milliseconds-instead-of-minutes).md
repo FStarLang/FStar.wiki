@@ -222,7 +222,7 @@ These asserts are easy: I found them by looking at the post-conditions of `copy_
 - Going from `h2` to `h3` modifies `hash_0`; going from `h3` to `h4` modifies `hash_0`. I can use transitivity of the `modifies_1` clause: calling `lemma_modifies_1_trans hash_0 h2 h3 h4` allows `assert (modifies_1 hash_0 h2 h4)` to succeed and now relates `h2` to `h4`.
 - Relating `h2` to `h5` requires a different `modifies` clause, because going from `h2` to `h4` modifies `hash_0` while going from `h4` to `h5` modifies `hash_w`. I can combine two `modifies_1` into a `modifies_2`:
 
-```
+```ocaml
   lemma_modifies_1_1 hash_0 hash_w h2 h4 h5;
   assert (modifies_2 hash_0 hash_w h2 h5);
 ```
@@ -233,7 +233,7 @@ Interestingly, `h1` and `h5` mark the beginning and the end of the function's fr
 
 The lemma that we need, in order to work with the popped frame and conclude `modifies_1 hash_w h0 h6` is:
 
-```
+```ocaml
 let modifies_popped_1 (#t:Type) (a:buffer t) h0 h1 h2 h3 : Lemma
   (requires (live h0 a /\ fresh_frame h0 h1 /\ popped h2 h3 /\ modifies_2_1 a h1 h2))
   (ensures  (modifies_1 a h0 h3))
@@ -243,7 +243,7 @@ This lemma uses a new `modifies` clause: while `modifies_1 b` means that, among 
 
 This `modifies_2_1` clause is just what we need: if the `tip` was modified in an unspecified manner, and if, among all other frames, `b` is the only modified buffer, then once we `pop` the `tip`, `modifies_1 b` holds.
 
-```
+```ocaml
   lemma_modifies_0_2' hash_w hash_0 h1 h2 h5;
   assert (modifies_2_1 hash_w h1 h5);
 ```
@@ -252,13 +252,13 @@ We can kill two birds with one stone and stitch `h1` and `h5` together, obtainin
 
 The final lemma call is:
 
-```
+```ocaml
   modifies_popped_1 hash_w h0 h1 h5 h6
 ```
 
 At this stage, I have a proof of `modifies_1` that goes through, in the interactive mode, in a fraction of a second.
 
-```
+```ocaml
   (**) let h0 = ST.get() in
 
   (* Push a new frame *)
