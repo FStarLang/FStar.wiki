@@ -29,6 +29,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Using SMT fuel and the normalizer]]
 * [[Running F* from a docker image]]
 * [[Profiling z3 queries]]
+* [[Tactics]]
 
 ### Language design
 
