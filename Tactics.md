@@ -1,0 +1,2 @@
+https://github.com/FStarLang/FStar/blob/master/ulib/FStar.Tactics.Sequences.fst with notes at the bottom of the file
+https://github.com/FStarLang/FStar/tree/master/examples/tactics especially Synthesis and Printers
