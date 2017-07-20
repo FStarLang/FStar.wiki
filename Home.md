@@ -85,7 +85,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 #### Tactics proposals
 
 * [[Efficient execution of F* tactics]] (native compilation scheme)
-* [[F* tactics]] (design of tactics in relation to Lean)
+* [[F* tactics proposal]] (original design of tactics in relation to Lean)
 * [[Generalizing tactics to customize the behavior of F*]]
 
 ### List of project topics on F*
