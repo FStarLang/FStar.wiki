@@ -24,6 +24,10 @@
 
 - [Simon's report](https://www.eleves.ens.fr/home/forest/data/rapport-m2.pdf)
 
+## Normalization
+
+- [stlc-norm](https://github.com/yforster/stlc-norm) -- not very successful experiment
+
 ## Directions
 
 System F, LF, CC, CC-omega, CIC, ..., EMF*, ..., F*
