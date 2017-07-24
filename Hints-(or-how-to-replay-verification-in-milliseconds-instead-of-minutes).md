@@ -1,4 +1,6 @@
-In order to speed up verification replay times, F* is capable of recording Z3 *unsat-cores*. Unsat-cores contain a minimal set of facts that allow Z3 to prove unsat. By pruning the context and just keeping the unsat-core, verification can be made much faster, because Z3 just doesn't consider irrelevant facts.
+In order to speed up verification replay times, F* is capable of recording Z3 *unsat-cores*. Unsat-cores contain a minimal set of facts that allow Z3 to prove unsat. By pruning the context and just keeping the unsat-core, verification can be made much faster, because Z3 doesn't see irrelevant facts.
+
+However, although Z3 guarantees that an unsat core that it reports is logically unsatisfiable, it does not guarantee that it will be able to *prove* that an unsat core is indeed unsatisfiable, since such a proof may depend on heuristics triggered by facts that are not strictly part of the unsat core.
 
 The mechanism works as follows:
 - if the file type-checks, then `fstar --record_hints foo.fst` writes into `foo.fst.hints` an unsat-core for every proof obligation that was successfully verified;
@@ -6,7 +8,7 @@ The mechanism works as follows:
 
 The two flags can be combined. A third flag, `--hint_info`, will tell you if the hints were successful or not. If the hints file is too stale, then it is time to regenerate it.
 
-Hints only work with the OCaml-built F\*. F\* no longer tries to minimize the unsat-core, meaning that `--record_hints` is stable, i.e. if all the hints are succesful, then `--record_hints` is a no-op.
+A fourth related flag `--detail_hint_replay` can help you diagnose unsat cores that Z3 fails to prove unsatisfiable.
 
 ### Using hints in interactive mode
 
@@ -34,7 +36,41 @@ Having successful hint replay is a *prerequisite* to ensure that your file will 
 (.\Signature.fst(288,0-299,10)) Query-stats (Signature.gen, 8)  failed (with hint) in 258 milliseconds with fuel 0 and ifuel 1 and rlimit 21786240 statistics={mk-bool-var=9890 assert-lower=26 del-clause=7350 lazy-quant-instantiations=30 eq-adapter=2 assert-upper=23 num-checks=1 conflicts=62 binary-propagations=357 propagations=5871 decisions=4812 datatype-occurs-check=9 rlimit-count=176608 missed-quant-instantiations=7 fixed-eqs=1 quant-instantiations=3993 mk-clause=9764 minimized-lits=17 memory=9.99 max-generation=11 reason-unknown="(incomplete quantifiers)" pivots=40 time=0.10 num-allocs=3523708 datatype-accessor-ax=2 max-memory=10.19 final-checks=3 added-eqs=7517}
 ```
 
-then your proof is not robust and may start failing at any time. Debugging this is a manual process that, currently, involves a lot of trial and error. The steps are, roughly:
+then your proof is not robust and may start failing as F\* and Z3 evolve.
+
+At this point, you are faced with trying to figure out which parts of your proof are brittle and are causing Z3 to fail to discover a proof of unsat in what it guarantees is an unsat core. If you're able to figure this out, you can provide a more detailed proof in F\* for just those brittle parts, helping Z3 to find an unsat core from which it can easily rediscover a proof of unsatisfiability.
+
+There are two ways to proceed.
+
+1. Run F\* again, but this time with the option `--detail_hint_replay`
+
+Here is a sample run of this feature.
+
+```
+$ fstar testhintreplay.fst --use_hints --detail_hint_replay
+Detailed hint replay report follows for .\testhintreplay.fst(2,0-5,41)
+Taking 5 seconds per proof obligation (3 proofs in total)
+3, 2, 1,
+OK: proof obligation at .\testhintreplay.fst(3,9-3,21) was proven
+.\testhintreplay.fst(4,2-4,8): (Warning) Hint failed to replay this sub-proof: assertion failed (see also .\testhintreplay.fst(4,9-4,37))
+.\testhintreplay.fst(5,2-5,8): (Warning) Hint failed to replay this sub-proof: assertion failed (see also .\testhintreplay.fst(5,9-5,41))
+Verified module: TestHintReplay (569 milliseconds)
+All verification conditions discharged successfully
+```
+
+This tells you that there were 3 sub-proofs involved in the top-level term at `.\testhintreplay.fst(2,0-5,41)`.
+
+The first sub-proof was easily rediscovered from the unsat core, but the two others failed.
+
+You can now focus your attention on trying to provide a more detailed proof for those two assertions until their unsat cores are replayable. Or, if you're an expert and comfortable working at the level of the smt2 files emitted by F\* to Z3, you can try to understand what it is about those particular goals that are causing Z3 to find a brittle, unreplayable proof.
+
+2. Proceed manually
+
+The `--detail_hint_replay` feature is relatively new (July 19th, 2017).
+
+Prior to this feature, finding the sub-proof that was failing was very manual. The description of this manual process does have many useful insights, in particular, what one can try to do after having isolated the sub-proof that is brittle.
+
+The steps are, roughly:
 - do a binary search on the post-condition to figure out which sub-term of the post-condition cannot be replayed, e.g. if you find that turning `(ensures (a /\ b))` into `(ensures a)` makes the hint replayable, then you need to provide a better proof for `b`
 - once `b` has been identified, call extra lemmas to provide intermediary proof steps.
 
