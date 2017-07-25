@@ -32,6 +32,24 @@ Taking this one step further, user tactics could be extracted, compiled and link
 ### Implementation status (2/6)
 Not yet started.
 
+JP: some notes on the various approaches for automating tactic compilation and loading.
+
+### Re-entrancy in the F\* compiler, to call extraction while type-checking
+
+Things on the radar:
+- need to have ML types in the environment for all the previous modules and previous definitions... perhaps even have their definitions? are we now going to thread through the extraction environment throughout type-checking?
+- extraction calls the normalizer; are there any adverse interactions with type-checking?
+- how to have dependency between two "F# projects"; a function reference in typechecker/ that is later filled out by extraction/ reveals the main entry point?
+
+### The nitty-gritty of interacting with OCaml
+
+In any case, there will be numerous checks to be performed, such as: checking that the `ocamlopt` we find is of the same version we (the F\* executable) are compiled with; checking that the internal compiler modules that the tactic is compiled against are at the same version that we (the F\* executable) are running with; this can be done à la `ocamlobjinfo`; checking that the `FSTAR_HOME` we have (or find) is the one that we're running out of, etc.
+
+Assuming we know how to call the extraction in a re-entrant manner, I see various approaches.
+
+- **Approach 1**. Write out a `.ml` file to disk, call `ocamlopt`, and `Dynlink` the resulting file. This is the simplest approach, the easiest to debug, and the one that minimizes the risk. Pros: simple, easily debuggable, results can be naturally cached as `cmxs`. Cons: potential cost of forking external processes & disk IO.
+- **Approach 2**. Do the same thing, but instead of calling `ocamlopt`, just link in the `compiler-libs` and do the same thing by poking at the various functions from the OCaml compiler. Potentially faster to drive the OCaml compiler this way, but we still write out `cmxs`'s to disk. Not sure this is worth the trouble. Cons: it may be the case that these functions from `compiler-libs` change over compiler versions.
+- **Approach 3**. Do something à la `ocamltopnat`, i.e. directly write out object code in an executable section of memory, `Obj.magic` the code pointer, and voilà, you have a JIT-like compilation schema. This is probably difficult (need to know compiler internals), risky (segfaults), hard to debug, likely to vary across OCaml versions, does not offer a natural way of caching the results, and may even need some C stubs which will complicate our already-difficult build story.
 
 ---
 
