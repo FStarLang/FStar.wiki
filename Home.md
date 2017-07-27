@@ -70,6 +70,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Moving to menhir]]
 * [[The unification algorithm]]
 * [[Contributing to master]]
+* [[Some day, maybe]]
 
 ### Proposals
 
