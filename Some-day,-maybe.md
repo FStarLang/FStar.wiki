@@ -16,6 +16,10 @@ Change the parser to accept `fs` and
 
 Add a rich type for errors, and propagate that type into the interactive mode.  For example, instead of `Expected "int", got ""A" ^ "B"" of type "string"`, say `UnificationError ("Expected '%s', got '%s' of type '%s'", Code "int", Code "\"A\" ^ \"B\"")`.  This lets the IDE highlight the code snippets, for example.
 
+### Cache unsat SMT queries
+
+In addition to hints, record a hash of `unsat` SMT queries in a cache, and admit queries that can be found in the cache.  Useful for CI and potentially for interactive developments (with such a system, issuing one query per assert *might* be faster than producing one large VC, due to caching). https://github.com/FStarLang/FStar/issues/1140
+
 ## A few days at least
 
 ### Incorrect/partial term parsing
