@@ -6,6 +6,8 @@ A bunch of F* engineering projects:
 
 Annotate each warning with an identifier.  Include the identifier in messages, and make it possible do disable specific warnings from the command line.  Add disabled-by-default warnings under `-Wall`.
 
+Use this to turn off `Adding an implicit 'assume new'` warnings while compiling F*'s compiler.
+
 ### Make sure that the compiler's sources are editable with fstar-mode
 
 Change the parser to accept `fs` and 
