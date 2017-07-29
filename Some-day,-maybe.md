@@ -10,7 +10,11 @@ Use this to turn off `Adding an implicit 'assume new'` warnings while compiling 
 
 ### Make sure that the compiler's sources are editable with fstar-mode
 
-Change the parser to accept `fs` and 
+Change the parser to accept `fs` and `fsi` in --MLish mode.  Don't copy the files to a separate `u_boot_fsts/` folder when building.
+
+### Clean up the state tracking system
+
+We currently have multiple stacks used for backtracking, including one in the SMT solver, one in the typechecker, one in ToSyntax, and one in the interactive mode.  Additionally, we have separate notions of pushing, marking (along with popping, committing marks, and resetting marks).  It would be nice to simplify these, and have a single backtracking stack in F*.
 
 ## A few days at most
 
