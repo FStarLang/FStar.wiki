@@ -8,6 +8,10 @@ Annotate each warning with an identifier.  Include the identifier in messages, a
 
 Use this to turn off `Adding an implicit 'assume new'` warnings while compiling F*'s compiler.
 
+### Disabling OCaml warnings locally
+
+F*'s extraction should produce `[@warning "-8"]`-style annotations to disable spurious warnings (instead of our current _tags file for the compiler)
+
 ### Make sure that the compiler's sources are editable with fstar-mode
 
 Change the parser to accept `fs` and `fsi` in --MLish mode.  Don't copy the files to a separate `u_boot_fsts/` folder when building.
