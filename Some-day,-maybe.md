@@ -16,13 +16,7 @@ F*'s extraction should produce `[@warning "-8"]`-style annotations to disable sp
 
 Change the parser to accept `fs` and `fsi` in --MLish mode.  Don't copy the files to a separate `u_boot_fsts/` folder when building.
 
-- [x] Change the file extension check to allow `fs` and `fsi`
-- [x] Teach fstar-mode how to pass the right `--include`s to F* (`fstar-subp-prover-args-for-compiler-hacking`)
-- [ ] Change the build process:
-  - [ ] Leave the .fs files in place instead of copying them
-  - [ ] Teach F* to use them
-  - [ ] Update the Makefile and fstar-mode to include these .fs folders instead of `u_boot_fsts` and `boot_fstis`
-- [ ] Make sure things work
+https://github.com/FStarLang/FStar/issues/1146
 
 ### Clean up the state tracking system
 
