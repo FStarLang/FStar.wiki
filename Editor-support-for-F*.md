@@ -104,7 +104,8 @@ Each query is identified by a client-selected ID which the server echoes back in
 
 F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more section of the buffer is ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
 
-The first query must be a `push`.
+<del>The first query must be a `push`.</del>
+(v2) There are no restrictions on the first query.  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
 
 ### Message format
 
@@ -197,7 +198,7 @@ Replay the welcome message.
                   "push",
                   "search"
               ],
-              "version": 1
+              "version": 2
           },
           "status": "success",
           "query-id": "0",
