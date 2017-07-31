@@ -22,6 +22,8 @@ https://github.com/FStarLang/FStar/issues/1146
 
 We currently have multiple stacks used for backtracking, including one in the SMT solver, one in the typechecker, one in ToSyntax, and one in the interactive mode.  Additionally, we have separate notions of pushing, marking (along with popping, committing marks, and resetting marks).  It would be nice to simplify these, and have a single backtracking stack in F*.
 
+This would also be a good occasion to start using pure maps (`psmap`, `pimap`) rather than imperative maps with copies.
+
 ## A few days at most
 
 ### Add rich types for errors
