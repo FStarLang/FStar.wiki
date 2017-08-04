@@ -45,7 +45,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Local opens]]
 * [[Explicit universes]]
 * [[Partial evaluation before extraction]]
-* [[Tactic meeting minutes]]
+* [[Tactics meeting minutes]]
 
 ### Tips and tricks when using F★
 
