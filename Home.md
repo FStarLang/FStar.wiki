@@ -27,6 +27,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 ### More advanced topics ###
 
 * [[Using SMT fuel and the normalizer]]
+* [[Robust, replayable proofs using unsat cores, (aka, hints, or how to replay verification in milliseconds instead of minutes)]]
 * [[Running F* from a docker image]]
 * [[Profiling z3 queries]]
 * [[Tactics]]
