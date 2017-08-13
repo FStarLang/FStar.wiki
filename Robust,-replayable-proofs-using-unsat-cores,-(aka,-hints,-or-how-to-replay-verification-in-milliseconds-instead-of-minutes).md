@@ -99,7 +99,7 @@ https://github.com/FStarLang/FStar/issues/900 may contain some useful discussion
 
 An interesting source of brittleness was discovered in an old version of `FStar.HyperStack.ST`.
 
-It causes even simple proofs like this to produce an unreplayable unsat core. This meant that any program making non-trivial use of `FStar.HyperStac.ST`'s  `StackInline` effect would have a brittle proof.
+It causes even simple proofs like this to produce an unreplayable unsat core. This meant that any program making non-trivial use of `FStar.HyperStack.ST`'s  `StackInline` effect would have a brittle proof.
 
 ```module Inline
 open FStar.HyperStack 
@@ -159,7 +159,7 @@ It's easy to prove this logically equivalent to the existing `inline_stack_inv`.
 
 ### Notes from a hacking session on making one proof robust when all else fails
 
-This is an example taken from SHA2_512.fst. The following function verifies, but its hints do not replay. 
+This is an example taken from `SHA2_512.fst`. The following function verifies, but its hints do not replay. 
 
 ```ocaml
 [@"substitute"]
