@@ -9,7 +9,7 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 
         $ make -C src ocaml-fstar-ocaml
 
-1. Make sure you have the Z3 4.5.0 binary in your `$PATH` or
+1. Make sure you have the Z3 binary from https://github.com/FStarLang/binaries/tree/master/z3-tested in your `$PATH` or
    in the `$FSTAR_HOME/bin` directory.
    Please make sure it's precisely this version!
 
