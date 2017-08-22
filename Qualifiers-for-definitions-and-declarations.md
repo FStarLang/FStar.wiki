@@ -182,7 +182,15 @@ x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant
 
 ## new
 
-**The `new` qualifier** should rarely be used in a typical user program. The form `assume new type t` introduces a fresh element `t : Type`, distinct from all other types already in scope. F\*'s standard libraries use the `new` qualifier to configure F\* with new type constants, e.g., the standard prelude of F\*, `prims.fst`, contains `assume new type int` and `assume new type string` to introduce new type constants. If used carelessly in a user program, the `new` qualifier can easily make your context inconsistent.
+**The `new` qualifier** should rarely be used in a typical user program. The form `assume new type t` introduces a fresh element `t : Type`, distinct from all other types already in scope. In particular, the following `assert`  succeeds if both `t1` and `t2` are marked as `new`:
+```
+assume new type t1
+assume new type t2
+
+let foo () : Tot unit = assert (~(t1 == t2))
+```
+
+F\*'s standard libraries use the `new` qualifier to configure F\* with new type constants, e.g., the standard prelude of F\*, `prims.fst`, contains `assume new type int` and `assume new type string` to introduce new type constants. If used carelessly in a user program, the `new` qualifier can easily make your context inconsistent.
 
 
 ## noeq && unopteq
