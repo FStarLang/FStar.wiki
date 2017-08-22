@@ -1,10 +1,9 @@
 - Lean-inspired tactic framework (Nik, Victor, Jonathan, Guido, Kenji, et al -- WIP) 
 - Better reasoning by monadic reification, including for
   [relational verification](https://arxiv.org/abs/1703.00055) (Kenji et al)
-- Indexed effects (Nik, Kenji -- WIP)
 - Much better pretty printer for inner syntax,
   particularly for error messages (Qunyan, Kenji, Nik, Jonathan, Samin)
-- Serios improvements to interactive mode: including showing the
+- Serious improvements to interactive mode: including showing the
   types of things, jumping to definition, and auto-complete (Clement, Nik, et al)
 - Constructive implementations of F*'s memory models replacing axiomatic ones (Aseem, Danel, et al)
 - Support for extracting user-defined effects (Victor, Kenji, et al)
@@ -18,3 +17,9 @@
 - Split prims into prims and pervasives (Aseem)
 - Brought back support for parallel processing using
   the `--n_cores` flag (Tomer and Christoph, #146 and #846)
+- Edition of .fs files as F* files (Clement)
+
+
+Upcomming :
+
+- Indexed effects (Nik, Kenji -- WIP)
