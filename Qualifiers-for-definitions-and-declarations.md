@@ -43,6 +43,14 @@ assume val t : Type
 
 In both cases, the binding shall not be followed by a definition (i.e. no `= …` after `assume type t` or `assume val x`).
 
+Note that a different use of assume is to introduce an axiom for the SMT :
+
+```F#
+assume MyAxiom : forall x y. x == y ==> y == x
+```
+
+In that case the name MyAxiom cannot be used in the rest of the program but the axiom is provided to the SMT solver.
+
 ## private
 
 **The `private` qualifier** states that the name will not be bound outside of the current module. 
