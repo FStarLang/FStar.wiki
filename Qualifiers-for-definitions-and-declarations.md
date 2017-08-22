@@ -187,7 +187,7 @@ x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant
 assume new type t1
 assume new type t2
 
-let foo () : Tot unit = assert (~(t1 == t2))
+let distinct () : Lemma (~(t1 == t2)) = ()
 ```
 
 F\*'s standard libraries use the `new` qualifier to configure F\* with new type constants, e.g., the standard prelude of F\*, `prims.fst`, contains `assume new type int` and `assume new type string` to introduce new type constants. If used carelessly in a user program, the `new` qualifier can easily make your context inconsistent.
