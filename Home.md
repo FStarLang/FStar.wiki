@@ -50,7 +50,6 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 ### Tips and tricks when using F★
 
-* [[Hints (or how to replay verification in milliseconds instead of minutes)]]
 * [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Pragmas (#set-options, #reset-options)]]
