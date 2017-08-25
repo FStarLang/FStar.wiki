@@ -14,6 +14,8 @@
 * [logic](#logic)
 * [reifiable](#reifiable--reflectable)
 * [reflectable](#reifiable--reflectable)
+* [inline_for_extraction](#inline_for_extraction)
+* [noextract](#noextract)
 * opaque (deprecated ?)
 * default (F# extraction only)
 
@@ -204,3 +206,15 @@ F\*'s standard libraries use the `new` qualifier to configure F\* with new type 
 
 ## reifiable && reflectable
 **The `reifiable` and `reflectable` qualifiers** indicates if a `new_effect_for_free` obtained through the Djiksta monads for free elaboration should be able to reify and reflect computations.
+
+## inline_for_extraction
+
+When applied to a total function, instructs KreMLin extraction (and notably not F# or ML extraction) to substitute calls to this function with the body. The substitution can occur within effectful code, but cannot inline effectful functions.
+
+When applied to a function that produces a type, has a similar effect of having KreMLin unfold the type-level function before extraction. This can have the effect of erasing spec-only arguments or revealing a function type, enabling extraction of some types that otherwise appear to be impossible to represent. (See [FStarLang/kremlin#51](https://github.com/FStarLang/kremlin/issues/51) for an example that can be fixed with `inline_for_extraction` with no impact on verification).
+
+This attribute is automatically added to inductive type projectors (eg, `Some?.v`).
+
+## noextract
+
+Prevent KreMLin from extracting the body of a definition. (See https://github.com/FStarLang/FStar/issues/1221 for a tracking issue for expanding this behavior.)
