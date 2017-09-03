@@ -4,15 +4,15 @@ This list is incomplete; you can help by expanding it.
 
 | Symbol      | Explanation  |
 | :---------: | :----------- |
-| `:`         | (1) type annotation for parameter |
-| `::`        | (2) list `cons` constructor |
+| `:`         | type annotation for parameter |
+| `::`        | list `cons` constructor |
 | `<:`        | type ascription |
-| `->`        | (1) function types (can be dependent by naming earlier parameters) |
-|             | (2) pattern matching, separating pattern from corresponding expression |
-|             | (3) lambdas, separating arguments from body |
+| `->`        | 1) function types (can be dependent by naming earlier parameters) |
+|             | 2) pattern matching, separating pattern from corresponding expression |
+|             | 3) lambdas, separating arguments from body |
 | `\|`        | pattern matching case |
-| `;`         | (1) sequencing of stateful code (FIXME: this must desugar, but to what?) |
-|             | (2) part of lightweight `do` notation
+| `;`         | 1) sequencing of stateful code (FIXME: this must desugar, but to what?) |
+|             | 2) part of lightweight `do` notation
 | `<--`       | part of lightweight `do` notation; `x <-- f; y` desugars to `bind f (fun x -> y)` with whatever `bind` is in context |
 | `==`        | standard library propositional equality type |
 | `=`         | decidable equality, for types that satisfy `hasEq` |
