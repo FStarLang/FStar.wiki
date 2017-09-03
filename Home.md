@@ -16,6 +16,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Sliding admit verification style]]
 * [[rlimits: Machine Independent Resource Limits for Deterministic Execution]]
 * [[Quantifiers and patterns]]
+* [[F* symbols reference]]
 
 ### Structuring your project; modularity
 
@@ -56,7 +57,6 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Debugging an FStar program]]
 * [[F* Heap Model]]
 * [[Some-issues-and-workarounds-when-writing-interfaces]]
-* [[F* symbols reference]]
 
 ### Hacking on F★ itself!
 
