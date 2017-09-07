@@ -48,6 +48,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Explicit universes]]
 * [[Partial evaluation before extraction]]
 * [[Tactic meeting minutes]]
+* [[Unicode Support in F★]]
 
 ### Tips and tricks when using F★
 
