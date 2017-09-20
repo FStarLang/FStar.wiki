@@ -202,7 +202,7 @@ F\*'s standard libraries use the `new` qualifier to configure F\* with new type 
 
 ## logic
 
-**The `logic` qualifier** serves as a way to trigger an optimization in the SMT encoding by translating a term shallowly to SMT, rather than the default deep embedding. F* usually infers when to add this qualifier. (according to #638)
+**The `logic` qualifier** serves as a way to trigger an optimization in the SMT encoding by translating a term shallowly to SMT, rather than the default deep embedding. F* usually infers when to add this qualifier. (according to [#638](https://github.com/FStarLang/FStar/issues/638))
 
 ## reifiable && reflectable
 **The `reifiable` and `reflectable` qualifiers** indicates if a `new_effect_for_free` obtained through the Djiksta monads for free elaboration should be able to reify and reflect computations.
