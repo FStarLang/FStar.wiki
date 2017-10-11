@@ -27,3 +27,15 @@ Aside from this linear hierarchy you can have some more debugging information fo
 - SMTEncoding
 - SMTQuery
 - SMTEncodingReify -- prints the result of reification
+
+# Debugging interactive-mode-specific issues
+
+* Start Emacs, open your F* file (e.g. `test.fst`)
+* Press `M-x fstar-toggle-debug`; notice the new, empty `*fstar-debug*` window
+* Reproduce the error/crash/issue; queries and responses are logged to the `*fstar-debug*` window.
+* Exit F* with C-c C-x, move to the `*fstar-debug*` window, and press `M-x fstar-write-transcript` and chose a name for the transcript (e.g. `test`); notice two new files, `test.in` and `test.out`. 
+* Ensure that the bug is reproducible on the command line by running `fstar --ide test.fst < test.in`.  The output should match that found in `test.out`
+
+You can now use extra debugging options and flags to figure out what the issue is, without replaying the bug steps by hand every time.
+
+Tip: Flycheck and Eldoc tend to generate a lot of queries, which clutter the logs. If your bug isn't related to one of these two, turning them off helps. To do that, press `M-x flycheck-mode` and `M-x eldoc-mode`.
