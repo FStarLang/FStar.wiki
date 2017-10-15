@@ -44,7 +44,7 @@ $ fstar.exe test.fst --ide ### Start F★
 <<< { "features": [ "autocomplete", "compute", "describe-protocol", "describe-repl",
                     "exit", "lookup", "lookup/documentation", "lookup/definition",
                     "pop", "peek", "push", "search" ],
-      "version": 1,
+      "version": 2,
       "kind": "protocol-info" }
 
 ### Let's send some code for processing:
@@ -98,14 +98,14 @@ $ fstar.exe test.fst --ide ### Start F★
 
 ### High level description
 
-F★'s IDE mode (introduced in version 0.9.4.3) is a simple JSON-based client-server protocol over pipes.  Clients send newline-terminated queries, and the F★ server responds with a mix of newline-terminated responses (one per query) and additional newline-terminated messages providing status or progress information.  The current server is ordered and synchronous (at most one query can run at any time and responses are sent in order), but clients should not depend on this.
+F★'s IDE mode (introduced in version 0.9.4.3) is a simple JSON-based client-server protocol over text pipes.  Clients send newline-terminated queries, and the F★ server responds with a mix of newline-terminated responses (one per query) and additional newline-terminated messages providing status or progress information.  The current server is ordered and synchronous (at most one query can run at any time and responses are sent in order), but clients should not depend on this.
 
-Each query is identified by a client-selected ID which the server echoes back in exactly one response and zero or more messages pertaining to that query.  Certain server responses are not directly to a query and do not include a query ID.
+Each query is identified by a client-selected ID which the server echoes back in exactly one response and zero or more messages pertaining to that query.  Certain server messages are not directly related to a query and do not include a query ID (in fact, the current implementation of the server never includes query IDs in messages).
 
-F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more section of the buffer is ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
+F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions, and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more section of the buffer is ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
 
 <del>The first query must be a `push`.</del>
-(v2) There are no restrictions on the first query.  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
+(version 2 of the protocol) There are no restrictions on the first query (nonetheless, since F* reads the whole file to load dependencies upon the first push, it is recommended to precede it with a `vfs-add`).  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
 
 ### Message format
 
@@ -132,14 +132,14 @@ Server messages can take multiple formats.  In all cases, future versions of the
     + `features` is a list of strings indicating which features this build of F★ supports.  Clients should use this list instead of F★'s version number to determine whether a feature is available.
     + `version` is the protocol's version number.  The current version number is 1.  This number is incremented every time the API is changed in backwards-incompatible ways.
 
-*   Status messages can be sent at any time; they provide clients with feedback while F★ is busy preparing a full-fledged `response`.  These messages should be displayed to the user, but even an `error`-level message doesn't indicate that e.g. a `push` failed.
+*   Status messages can be sent at any time; they provide clients with feedback while F★ is busy preparing a full-fledged `response`.  Most messages should be displayed to the user, and even an `error`-level message doesn't indicate that e.g. a `push` failed.
 
     ```json
     { "kind": "message", "level": "…", "contents": "…" }
     ```
 
-    + `level` is one of `"error"`, `"warning"`, or `"info"`.
-    + `contents` is a string to be displayed to the user.
+    + `level` is one of `"error"`, `"warning"`, `"info"`, and `"proof-state"` (other values of `level` may be added in the future — clients should ignore unknown values)
+    + `contents` is message-specific: see [[List of status messages]] below
 
 *   Response messages are sent in response to client queries (exactly one response per query).  They indicate whether a query completed successfully, and which results it produced if any.  Each response contains the ID of the corresponding query.
 
@@ -162,7 +162,7 @@ These are part of the list returned in "protocol-info" messages:
 
 #### `exit`
 
-Exit the current F★ subprocess.  This yields a clean exit, though usually just killing the F★ subprocess is fine too.
+Exit the current F★ subprocess.  This is equivalent to sending a `C-d` (`U+004 END OF TRANSMISSION`) character. It yields a clean exit, though usually just killing the F★ subprocess is fine too (except for saving hints).
 
 * Query `args`: `{}`
 * `status`: always `"success"`
@@ -316,7 +316,7 @@ Find identifiers matching a search term (commonly a prefix).
 
 * Query `args` :
     + `partial-symbol` (string): Part of an identifier name
-* `status`: Always `success`
+* `status`: always `success`
 * `response` (list): A list of 3-element lists `[match-length, namespace, candidate]`
     + `match-length` (int): how far the match extends in `candidate`
     + `namespace` (string): where the match lives
@@ -403,6 +403,36 @@ Search the current environment for functions or theorems.
           "query-id": "0",
           "kind": "response" }
     ```
+
+#### `vfs-add`
+
+Map a file into F*'s virtual file system.  A `vfs-add` query for file `a.fst` with contents `xyz` tells F* to assume that `a.fst` contains `xyz` ignoring the (possibly non-existent) `a.fst` on disk.
+
+This query is useful to notify F* about yet-unsaved edits, as F* reads the whole current file (to load its dependencies) before processing the first push and before every `push` following a complete sequence of `pop`s.
+
+* Query `args`:
+    + `filename` (optional string, defaults to the current file): The path of the file to map.
+    + `contents` (string): The contents of the file.
+* `status`: always `"success"`
+* `response`: `null`
+* Example:
+    ```json
+    >>> { "query-id": "1", "query": "vfs-add", "args": { "filename": null, "contents": "module Test\n" } }
+    <<< { "response": null,
+          "status": "success",
+          "query-id": "1",
+          "kind": "response" }
+    ```
+
+### List of status messages
+
+#### `error`, `warning`, `info` messages
+
+* `contents`: A string to display to the user.
+
+#### `proof-state`
+
+TODO: document me
 
 ### Migration notes
 
