@@ -63,7 +63,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 * [[Some general guidelines about src syntax, the core AST]]
 * [[Bootstrap-process-of-F★-(the-gory-details)]]
-* [[Editing F* compiler sources in Visual Studio]]
+* [[Editing F* compiler sources]]
 * [Structure of src dir](https://github.com/FStarLang/FStar/blob/master/src/README)
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
