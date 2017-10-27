@@ -312,10 +312,19 @@ Same as `push` immediately followed by `pop`.  This is useful to implement on-th
 
 #### `auto-complete`
 
-Find identifiers matching a search term (commonly a prefix).
+Find completions matching a search term (commonly a prefix).  Results can be improved by specifying a context — the following contexts are recognized:
+
+- `open`, e.g. `open FSt|`
+- `include`, e.g. `include FS.Li|`
+- `let-open`. e.g. `let app = let open FStar.Lis| in append`
+- `module-alias`, e.g. `module A = FStar.Se|`
+- `set-options`, e.g. `#set-options "--a|bc"`
+- `reset-options`, e.g. `#reset-options "--a|bc"`
+- `code` for all other code
 
 * Query `args` :
-    + `partial-symbol` (string): Part of an identifier name
+    + `partial-symbol` (string): Part of a term to be completed.  The term is either a partial identifier (in `code` context), a partial module or namespace name (in `open`, `include`, `let-open`, and `module-alias` contexts) or an option name with leading dashes (in `set-options` and `reset-options` contexts).
+    + `context` (optional, string, default `"code"`): A completion context (see above)
 * `status`: always `success`
 * `response` (list): A list of 3-element lists `[match-length, namespace, candidate]`
     + `match-length` (int): how far the match extends in `candidate`
@@ -341,7 +350,8 @@ Find identifiers matching a search term (commonly a prefix).
 Find information about an identifier.
 
 * Query `args`:
-    + `symbol` (string): A symbol to get information on
+    + `symbol` (string): A term to get information on (see the `symbol` argument of the `autocomplete` query)
+    + `context` (optional, string, default `"code"`): A completion context (see above)
     + `requested-info` (list of string): Which fields to return (among `"name"`, `"defined-at"`, `"documentation"`, `"type"`, and `"definition"`).  Other fields are returned as `null`.
 * `status`: `"success"` if the symbol was found; `"failure"` otherwise
 * `response` (dictionary):
