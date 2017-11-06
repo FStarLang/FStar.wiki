@@ -8,7 +8,7 @@ Note: this behavior can always be disabled using `--explicit_deps`.
 - Having both `Foo.fsti` and `Foo.fsi` on the search path is forbidden (the dependency analysis can't figure out which of the two it should use, so this is a hard error); having both `Foo.fst` and `Foo.fs` is also an error. (JP: this is not an error and it should be.)
 - Having both `Foo.fst` and `foo.fst` on the search path is an error.
 - Precedence is determined as follows: FStar's standard library directory has precedence zero. The first --include argument has precedence one. The last --include argument has precedence `n`. The current directory has precedence `n+1`. If at least an interface exists, we generate a dependency on the interface with the highest precedence. If no interface exists, we generate a dependency on the implementation with the highest precedence.
-- Caveat: if you use the projector syntax (`Some.v`) and you also happen to have `Some.fst` on the search path, then a spurious dependency on `Some.fst` will be generated. (Since pull request [#772](../pull/772), where `Some.v` has now been superseded with `Some?.v`, this should no longer happen.)
+- Caveat: if you use the projector syntax (`Some.v`) and you also happen to have `Some.fst` on the search path, then a spurious dependency on `Some.fst` will be generated. (Since pull request [#772](../pull/772), where `Some.v` has now been superseded with `Some?.v`, this should no longer happen.) (MK: if someone agrees with me that this bullet should be removed, please remove it +1)
 
 ### When invoking F★ in interactive mode
 
