@@ -18,4 +18,4 @@ Disequalities
 
 Corresponding to the equalities, there are also the corresponding disequalities :
 - `x <> y` is equivalent to `not (x = y)` (the decidable boolean valued disequality)
-- `x =!= y` is equivalent yo `~(x == y)` (the logical, homogeneous disequality)
+- `x =!= y` is equivalent to `~(x == y)` (the logical, homogeneous disequality)
