@@ -3,7 +3,7 @@ of type-checking
 
 --------------------------------------------------------------------------------
 
-1. An efficient, optimisitic type-checker
+1. An efficient, optimistic type-checker
 
 When computing a solution to a meta-variable `(G |- ?m : t) := e`,
 Lean 3 uses a fast check to ensure that `e` has type `t` in context
