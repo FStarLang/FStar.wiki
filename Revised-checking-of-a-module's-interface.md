@@ -46,10 +46,13 @@ A module implementation is a list of top-level "sigelts". For each sigelt, we de
 
 6. `irreducible let f : t = e` is retained in the interface as `irreducible val f : t`. (Note, retaining the irreducible qualifier is important, since it controls the equations about `f` that may appear in a computed VC)
 
-7. For any other qualifier, `q`, `q let f [: t] = e` if
-   a. the annotation `t` is not present (although we should continue to advocate annotating top-level types), then it is retained in the interface as is.
-   b. if `t` is nullary function with a type that is not a sub-singleton (e.g., unit, squash etc.); or is a function whose effect is `PURE, GHOST` with a non sub-singleton result type; or has some reifiable effect, then it is retained in the interface as is.
-   c. Otherwise, only `q val f : t` is retained in the interface.
+7. For any other qualifier, `q`, `q let f [: t] = e`, if:
+
+    a. the annotation `t` is not present (although we should continue to advocate annotating top-level types), then it is retained in the interface as is.
+
+    b. if `t` is nullary function with a type that is not a sub-singleton (e.g., unit, squash etc.); or is a function whose effect is `PURE, GHOST` with a non sub-singleton result type; or has some reifiable effect, then it is retained in the interface as is.
+
+    c. Otherwise, only `q val f : t` is retained in the interface.
  
 8. Any top-level level assumption `q assume Foo: t` is retained in the interface, unless `q` is `abstract`.
 
