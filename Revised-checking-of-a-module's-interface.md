@@ -28,7 +28,7 @@ Given `A.fst` used by `B.fst`, we expect verification to proceed as follows, whi
 3. `fstar B.fst`: producing `B.fst.checked` while reading `A.fsti.checked`.
 4. `fstar --check_interface B.fst`: producing `B.fsti.checked`.
 
-Note, in the future, once we get `fstar --indent` to work reliably, we could expect  `fstar --check_interface A.fst` to also `A.fsti.checked` and `A.fsti.auto-generated`, the latter being a source representation of the computed interface. 
+Note, in the future, once we get `fstar --indent` to work reliably, we could expect  `fstar --check_interface A.fst` to also emit `A.fsti.auto-generated`, a source representation of the computed interface. 
 
 ### Automatically extracting an interface from a module
 
