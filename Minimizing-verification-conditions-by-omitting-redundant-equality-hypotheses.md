@@ -37,5 +37,8 @@ But, this is very inefficient, from multiple perspectives:
 
 ### Towards a better design for when returns are inserted
 
+In what follows, I'll mainly refer to Pure terms, treating Tot terms as a sub-class of Pure terms. What I say applies equally to Ghost and GTot terms.
 
+**The main observation**: Pure terms are self-specifying---F* and SMT can reason directly about their definitions. Naming sub-terms of a pure term in a VC is usually not necessary. As such, inserting a return on every Tot term is unnecessary. Instead, let's aim to delay the insertion of a return until the point where a pure sub-term `p` of a larger impure term is lifted to the impure effect of its context. Inserting a return on `p` at that point allows reasoning about the impure term in a VC while making use of the definition of its pure sub-term `p`.
 
+With this in mind
