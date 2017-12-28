@@ -41,4 +41,36 @@ In what follows, I'll mainly refer to Pure terms, treating Tot terms as a sub-cl
 
 **The main observation**: Pure terms are self-specifying---F* and SMT can reason directly about their definitions. Naming sub-terms of a pure term in a VC is usually not necessary. As such, inserting a return on every Tot term is unnecessary. Instead, let's aim to delay the insertion of a return until the point where a pure sub-term `p` of a larger impure term is lifted to the impure effect of its context. Inserting a return on `p` at that point allows reasoning about the impure term in a VC while making use of the definition of its pure sub-term `p`.
 
-With this in mind
+With this in mind here's how returns are now inserted in F*. 
+
+First, rather than the simple return rule above, `FStar.TypeChecker.Util.maybe_assume_result_eq_pure_term` implements something that's closer to this:
+
+```
+G |- e : Pure t wp    [when should_return e t]
+---------------------------------------------------------------------------- [return']
+G |- e : Pure t (bind wp (fun x -> forall y. y==x /\ y == e ==> post y))
+```
+
+1. Consider sequentially composing `e1: M1 t1 wp1` and ` x:t1 |- e2 : M2 t2 wp2`, using `bind`. Let `M` be the least upper bound of `M1` and `M2`.
+
+a. In case `M2` is Pure and `M` is not, we insert a `return'` on `e2 : M2 t2 wp2`. This roughly corresponds to interpreting `let x = e1 in e2` as `M.bind e1 (fun x -> lift_Pure_M (Pure.return e2))`
+
+See
+
+b. In case 
+a. In case `M1` is `Pure` the resulting WP is
+
+   `M.bind (lift_M1_M wp1) (fun (x:t1) -> lift_M2_M (M2.weaken_wp (x=e1) (wp2[e1/x])))`
+
+   In other words, 
+   
+   - we strengthen the post-condition `e1: M1 t1 wp1` to record that `e1` actually computes `e1` itself (the `x=e1` part). This is tantamount to inserting a return.
+
+   - Further, we substitute `x` for `e1` in the `wp2` allowing proofs involving `x` within `e2` to proceed by computation of `e1` (the `wp2[e1/x]` part)
+  
+   This may seem redundant, and it often is (see more below). But, the equality hypothesis provides connects `e1` to the result of the first computation, giving the SMT solver both the typing hypothesis `e1 : t1` as well as showing that it satisfies the post-conditions of `wp1`.
+   
+
+
+
+
