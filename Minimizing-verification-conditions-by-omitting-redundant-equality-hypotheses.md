@@ -61,10 +61,13 @@ G |- e : Pure t (bind wp (fun x -> forall y. y==x /\ y == e ==> post y))
 
 4. Consider the term `e` = `let rec f x = e_f in (e' : Pure t wp)`. The `let rec` always binds a lambda term, so it is always `Tot` (even though, of course, `e_f` may itself be effectful). Now, although `e` itself is a `Pure`, due to a limitation of the SMT encoding, local let rec terms cannot appear in a VC. (See issue #1362). This means that until the SMT encoding is capable of encoding inner let recs, `e` cannot be returned in its entirety. So, we insert a return around its pure sub-term `e'`. See [here (check_inner_let_rec)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L2027)
 
-**Inserting returns where comparing the type of a computation with its expected type**
+**Inserting returns when comparing the type of a computation with its expected type**
 
+1. When proving that a value `(v : t)` has its expected type `t'`, we DO NOT insert a return on the value. Instead, we compute a predicate `guard : t -> Type` which is sufficient to establish `t <: t' and simply apply `guard v`. See [here (value_check_expected_typ](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L116) and [here (check_and_ascribe)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L1592).
 
+2. When checking that a computation `(e : M t wp)` has an expected effect `M' t' wp'`, we try to insert a return on `e` first (i.e., in case `M` is `Pure` and `should_return` is true etc.) See [here (check_expected_effect)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L172)
 
+3. When subsuming the result type of a computation `(e : M t wp)` to some other type `t'`, where `guard: t -> Type` is sufficient to establish `t <: t'`, we build the VC `  M.bind wp (fun x -> lift_Pure_M (Pure.assert (guard x) (Pure.return x)))`. See [here (comp_check_expected_typ)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L138) and [here (weaken_result_typ)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L1165).
 
  and sequentially composing `e1: M1 t1 wp1` and ` x:t1 |- e2 : M2 t2 wp2`, using `bind`. Let `M` be the least upper bound of `M1` and `M2`. In 
 
