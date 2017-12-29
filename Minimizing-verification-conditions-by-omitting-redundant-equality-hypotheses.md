@@ -81,32 +81,82 @@ All returns (except the return mentioned in D.3 above) are guarded by a `should_
 
 Additionally, in `maybe_assume_result_eq_pure_term`, we include a check to ensure that in addition to `should_return (e : M t wp)` inserts a return only if `wp` doesn't already contain a return.
 
-
-
 ## Implicit returns in `bind`
 
+Aside from the strategy described above, the implementation of `bind` contains many special cases, some of which cause also cause a return to be inserted.
 
+The following is an adaptation of this [code comment](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L860).
 
- and sequentially composing `e1: M1 t1 wp1` and ` x:t1 |- e2 : M2 t2 wp2`, using `bind`. Let `M` be the least upper bound of `M1` and `M2`. In 
+Consider sequentially composing `let x = (e1 : Pure t1 wp1) in (e2 : M2 t2 wp2)`.
 
-a. In case `M2` is Pure and `M` is not, we insert a `return'` on `e2 : M2 t2 wp2`. This roughly corresponds to interpreting `let x = e1 in e2` as `M.bind e1 (fun x -> lift_Pure_M (Pure.return e2))`
+In case `should_return (e1 : Pure t1 wp1)` is false, then we'll just build `M.bind (lift_Pure_M wp1) (fun x -> lift_M2_M wp2)`.
 
-See
+Otherwise, we aim to build the following VC: `M.bind (lift_Pure_M wp1) (x == e1 ==> lift_M2_M (wp2[e1/x]))`. The reason for substituting `e1` for `x` in `wp2` is to allow proofs there to proceed by just *computing* with `e1`.
 
-b. In case 
-a. In case `M1` is `Pure` the resulting WP is
+The additional equality hypothesis `x = e1` may seem redundant, but it's not. The post-condition in `wp1` or its result type `t1` type may carry some meaningful information about `e1`. Then, it's important to weaken `wp2` with the equality, so that whatever property is proven about the result of `wp1` (i.e., `x`) is still available in the proof of `wp2`.
 
-   `M.bind (lift_M1_M wp1) (fun (x:t1) -> lift_M2_M (M2.weaken_wp (x=e1) (wp2[e1/x])))`
+However, we apply a few optimizations:
 
-   In other words, 
-   
-   - we strengthen the post-condition `e1: M1 t1 wp1` to record that `e1` actually computes `e1` itself (the `x=e1` part). This is tantamount to inserting a return.
+a. if `wp1` is already a return or a partial return, then it already provides this equality, so there's no need to add it again and we instead generate `M.bind (lift_Pure_M wp1) (lift_M2_M (wp2[e1/x])`.
 
-   - Further, we substitute `x` for `e1` in the `wp2` allowing proofs involving `x` within `e2` to proceed by computation of `e1` (the `wp2[e1/x]` part)
-  
-   This may seem redundant, and it often is (see more below). But, the equality hypothesis provides connects `e1` to the result of the first computation, giving the SMT solver both the typing hypothesis `e1 : t1` as well as showing that it satisfies the post-conditions of `wp1`.
-   
+b. if `wp1` has a trivial post-condition (e.g., it is a strengthening of a `Tot` computation), then the post-condition does not carry any useful information. We have two sub-cases:
 
+i. In case the user option `vcgen.optimize_bind_as_seq = without_type` we instead generate `M.assert_wp (wp1 (\x. True)) (lift_M2_M  (wp2[e1/x]))`
 
+ii. Although the post-condition of `wp1` does not carry useful information, its result type might. When applying the optimization above, the SMT solver is faced with reconstructing the type of `e1`. Usually, it can do this, but in some cases (e.g., if the result type has a complex refinement), then this optimization can actually cause a VC to fail. So, we add an option to recover from this, at the cost of some VC bloat. In case the user option `vcgen.optimize_bind_as_seq = with_type`, `M.assert_wp (wp1 (\x. True)) (lift_M2_M (wp2[Prims.with_type e1 t1/x]))` where `with_type e1 t1`, decorates `e1` with its type before substituting. This allows the SMT solver to recover the type of `e1` (using a primitive axiom about `with_type`), without polluting the VC with an additional equality. Note, specific occurrences of `with_type e t` can be normalized away to `e` if requested explicitly by a user tactic.
 
+Here is the effect of these optimizations.
 
+```
+module Vcgen
+
+assume val f1 : x:nat -> y:int{y >= x}
+assume val f2 : x:nat -> y:int{y >= x}
+assume val f3 : x:nat -> y:int{y >= x}
+
+#set-options "--max_fuel 0 --max_ifuel 0 --debug Vcgen --debug_level SMTQuery --print_full_names"
+let test123 (x1:int{x1 > 1}) =
+  let x2 = f1 x1 in
+  let x3 = f2 x2 in
+  let x4 = f3 x3 in
+  assert (x4 >= x1)
+
+(* With --vcgen.optimize_bind_as_seq without_type
+
+Encoding query formula: forall (x1293:(x1294:Prims.int{ x1294 > 1 })).
+  (*could not prove post-condition*)
+  (*Subtyping check failed; expected type Prims.nat; got type (x1240:Prims.int{ x1240 > 1 })*)
+  x1293 > 1 ==> x1293 >= 0 /\
+  (*Subtyping check failed; expected type Prims.nat; got type (y244:Prims.int{ y244 >= x1158 })*)
+  Vcgen.f1 x1293 >= x1293 ==> Vcgen.f1 x1293 >= 0 /\
+  ((*Subtyping check failed; expected type Prims.nat; got type (y248:Prims.int{ y248 >= x2182 })*)
+  Vcgen.f2 (Vcgen.f1 x1293) >= Vcgen.f1 x1293 ==> Vcgen.f2 (Vcgen.f1 x1293) >= 0 /\
+  (Vcgen.f3 (Vcgen.f2 (Vcgen.f1 x1293)) >= x1293))
+
+--------------------------------------------------------------------------------
+Default:
+
+Encoding query formula: forall (x1413:(x1414:Prims.int{ x1414 > 1 })).
+  (*could not prove post-condition*)
+  (*Subtyping check failed; expected type Prims.nat; got type (x1240:Prims.int{ x1240 > 1 })*)
+  x1413 > 1 ==> x1413 >= 0 /\
+  (forall (any_result415:(x1416:Prims.int{ x1416 > 1 })).
+      x1413 == any_result415 ==>
+      (forall (any_result417:(y418:Prims.int{ y418 >= x1413 })).
+          Vcgen.f1 x1413 == any_result417 ==>
+          (*Subtyping check failed; expected type Prims.nat; got type (y244:Prims.int{ y244 >= x1158 })*)
+          Vcgen.f1 x1413 >= x1413 ==> Vcgen.f1 x1413 >= 0 /\
+          (forall (any_result419:(y420:Prims.int{ y420 >= x1413 })).
+              Vcgen.f1 x1413 == any_result419 ==>
+              (forall (any_result421:(y422:Prims.int{ y422 >= Vcgen.f1 x1413 })).
+                  Vcgen.f2 (Vcgen.f1 x1413) == any_result421 ==>
+                  (*Subtyping check failed; expected type Prims.nat; got type (y248:Prims.int{ y248 >= x2182 })*)
+                  Vcgen.f2 (Vcgen.f1 x1413) >= Vcgen.f1 x1413 ==> Vcgen.f2 (Vcgen.f1 x1413) >= 0 /\
+                  (forall (any_result423:(y424:Prims.int{ y424 >= Vcgen.f1 x1413 })).
+                      Vcgen.f2 (Vcgen.f1 x1413) == any_result423 ==>
+                      (forall (any_result425:(y426:Prims.int{ y426 >= Vcgen.f2 (Vcgen.f1 x1413) })).
+                          Vcgen.f3 (Vcgen.f2 (Vcgen.f1 x1413)) == any_result425 ==>
+                          Vcgen.f3 (Vcgen.f2 (Vcgen.f1 x1413)) >= x1413))))))
+
+*)
+```
