@@ -41,37 +41,19 @@ First, rather than the simple return rule above, `FStar.TypeChecker.Util.maybe_a
 
 ```
 G |- e : Pure t wp    [when should_return e t]
----------------------------------------------------------------------------- [return']
+----------------------------------------------------------------------------
 G |- e : Pure t (bind wp (fun x -> forall y. y==x /\ y == e ==> post y))
 ```
 
 **Inserting returns on pure sub-terms of impure computations**
 
-1. Consider term `e` = `let x = (e1 <: M1 t1 wp1) in (e2 : Pure t2 wp2)`. If `M1` is not `Pure`, then the resulting term is not `Pure` either and `e` cannot be returned in its entirety. So, we insert a return on its pure sub-term `e2`.
+1. Consider term `e` = `let x = (e1 <: M1 t1 wp1) in (e2 : Pure t2 wp2)`. If `M1` is not `Pure`, then the resulting term is not `Pure` either and `e` cannot be returned in its entirety. So, we insert a return on its pure sub-term `e2`. See [here (check_inner_let)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1930) and [here (sequencing with `;`)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L330)
 
-See:
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1930]]
-and
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L330]]
+2. Consider the application `(e_f <: Pure (x:t1 -> Pure t2 wp2)) (e_x <: M t1 wp1)`, where `M` is not `Pure`. This is interpreted as the monadic application `let f = e_f in let x = e_x in f x`. As in the previous case, although the pure sub-term `f x` is part of a larger impure term (because of `e_x` in effect `M`). So, we insert a return on `f x`. See [here (monadic_application)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1306)
 
-2. Consider the application `(e_f <: Pure (x:t1 -> Pure t2 wp2)) (e_x <: M t1 wp1)`, where `M` is not `Pure`. This is interpreted as the monadic application `let f = e_f in let x = e_x in f x`. As in the previous case, although the pure sub-term `f x` is part of a larger impure term (because of `e_x` in effect `M`). So, we insert a return on `f x`. 
+3. Consider `match x with P1 -> (e1 : Pure t1 wp1) | P2 -> (e2 : M t1 wp2)`. Again, the entire match cannot be returned, since it has an impure sub-term. So, we insert a return on the pure branch `e1`. See [here (tc_eqn)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1742) and its [call-site (bind_cases)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L1066).
 
-See:
-
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1306]] 
-
-3. Consider `match x with P1 -> (e1 : Pure t1 wp1) | P2 -> (e2 : M t1 wp2)`. Again, the entire match cannot be returned, since it has an impure sub-term. So, we insert a return on the pure branch `e1`.
-
-See:
-
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1742]]
-and its call-site
-
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L1066]]
-
-4. Consider the term `e` = `let rec f x = e_f in (e' : Pure t wp)`. The `let rec` always binds a lambda term, so it is always `Tot` (even though, of course, `e_f` may itself be effectful). Now, although `e` itself is a `Pure`, due to a limitation of the SMT encoding, local let rec terms cannot appear in a VC. (See issue #1362). This means that until the SMT encoding is capable of encoding inner let recs, `e` cannot be returned in its entirety. So, we insert a return around its pure sub-term `e'`. See
-
-[[https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L2027]]
+4. Consider the term `e` = `let rec f x = e_f in (e' : Pure t wp)`. The `let rec` always binds a lambda term, so it is always `Tot` (even though, of course, `e_f` may itself be effectful). Now, although `e` itself is a `Pure`, due to a limitation of the SMT encoding, local let rec terms cannot appear in a VC. (See issue #1362). This means that until the SMT encoding is capable of encoding inner let recs, `e` cannot be returned in its entirety. So, we insert a return around its pure sub-term `e'`. See [here (check_inner_let_rec)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L2027)
 
 
 
