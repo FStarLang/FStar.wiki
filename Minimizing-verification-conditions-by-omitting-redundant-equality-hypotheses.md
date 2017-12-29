@@ -10,19 +10,11 @@ which is clearly not syntax directed.
 
 F*'s default implementation of this rule is in fact (roughly) to insert a return on every Tot value, see:
 
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L122]]
-
-Followed by many other ad hoc insertions of returns, carefully crafted after much experience, but without any overarching principle. e.g.,
-
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L534]]
-
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1304]]
-
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1207]]
-
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.Util.fs#L997]]
-
-[[https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.Util.fs#L683]]
+* [here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L122), followed by many other ad hoc insertions of returns, carefully crafted after much experience, but without any overarching principle. e.g., [here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L534),
+[here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1304),
+[here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1207),
+[here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.Util.fs#L997),
+[here](https://github.com/FStarLang/FStar/blob/d71d462b5fbe506158823fcd46609ca013688cf0/src/typechecker/FStar.TypeChecker.Util.fs#L683)
 etc.
  
 But, this is very inefficient, from multiple perspectives:
@@ -43,6 +35,8 @@ In what follows, I'll mainly refer to Pure terms, treating Tot terms as a sub-cl
 
 With this in mind here's how returns are now inserted in F*. 
 
+**The form of return**:
+
 First, rather than the simple return rule above, `FStar.TypeChecker.Util.maybe_assume_result_eq_pure_term` implements something that's closer to this:
 
 ```
@@ -50,6 +44,8 @@ G |- e : Pure t wp    [when should_return e t]
 ---------------------------------------------------------------------------- [return']
 G |- e : Pure t (bind wp (fun x -> forall y. y==x /\ y == e ==> post y))
 ```
+
+**Inserting returns on pure sub-terms of impure computations**
 
 1. Consider term `e` = `let x = (e1 <: M1 t1 wp1) in (e2 : Pure t2 wp2)`. If `M1` is not `Pure`, then the resulting term is not `Pure` either and `e` cannot be returned in its entirety. So, we insert a return on its pure sub-term `e2`.
 
