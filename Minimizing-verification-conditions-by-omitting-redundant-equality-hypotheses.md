@@ -31,7 +31,13 @@ But, this is very inefficient, from multiple perspectives:
 
 In what follows, I'll mainly refer to Pure terms, treating Tot terms as a sub-class of Pure terms. What I say applies equally to Ghost and GTot terms.
 
-**The main observation**: Pure terms are self-specifying---F* and SMT can reason directly about their definitions. Naming sub-terms of a pure term in a VC is usually not necessary. As such, inserting a return on every Tot term is unnecessary. Instead, let's aim to delay the insertion of a return until the point where a pure sub-term `p` of a larger impure term is lifted to the impure effect of its context. Inserting a return on `p` at that point allows reasoning about the impure term in a VC while making use of the definition of its pure sub-term `p`.
+**The main observation**
+
+Pure terms are self-specifying---F* and SMT can reason directly about their definitions. Naming sub-terms of a pure term in a VC is usually not necessary. As such, inserting a return on every Tot term is unnecessary. Instead, *let's aim to delay the insertion of a return* until 
+
+a. the point where a pure sub-term `p` of a larger impure term is lifted to the impure effect of its context, since the larger impure term cannot be returned itself. Inserting a return on `p` at that point allows reasoning about the impure term in a VC while making use of the definition of its pure sub-term `p`.
+
+b. the point where a pure term's computed type and effect are compared against its expected type and effect. A return at that point allows proving that the term has its expected type and effect relying on both on "intrinsic reasoning", using its computed type and effect, as well as "extrinsic reasoning", using its definition.
 
 With this in mind here's how returns are now inserted in F*. 
 
@@ -54,6 +60,8 @@ G |- e : Pure t (bind wp (fun x -> forall y. y==x /\ y == e ==> post y))
 3. Consider `match x with P1 -> (e1 : Pure t1 wp1) | P2 -> (e2 : M t1 wp2)`. Again, the entire match cannot be returned, since it has an impure sub-term. So, we insert a return on the pure branch `e1`. See [here (tc_eqn)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L1742) and its [call-site (bind_cases)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.Util.fs#L1066).
 
 4. Consider the term `e` = `let rec f x = e_f in (e' : Pure t wp)`. The `let rec` always binds a lambda term, so it is always `Tot` (even though, of course, `e_f` may itself be effectful). Now, although `e` itself is a `Pure`, due to a limitation of the SMT encoding, local let rec terms cannot appear in a VC. (See issue #1362). This means that until the SMT encoding is capable of encoding inner let recs, `e` cannot be returned in its entirety. So, we insert a return around its pure sub-term `e'`. See [here (check_inner_let_rec)](https://github.com/FStarLang/FStar/blob/ae972ca43973582c56e4bb5a976c58cd5640755d/src/typechecker/FStar.TypeChecker.TcTerm.fs#L2027)
+
+**Inserting returns where comparing the type of a computation with its expected type**
 
 
 
