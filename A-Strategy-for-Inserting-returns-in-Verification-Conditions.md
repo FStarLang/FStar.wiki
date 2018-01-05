@@ -19,7 +19,7 @@ etc.
  
 But, this is very inefficient, from multiple perspectives:
 
-1. Each return introduces an indirection in a VC, as defined by Prims.pure_return, which introduces a quantifier an an equality hypothesis.
+1. Each return introduces an indirection in a VC, as defined by Prims.pure_return, which introduces a quantifier as an equality hypothesis.
 
 2. Each return turns a Tot term into a Pure term (GTot into Ghost), disabling various optimizations that apply when sequentially composing Tot/GTot terms, leading to further bloat.
 
