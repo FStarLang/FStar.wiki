@@ -34,6 +34,8 @@ Note, in the future, once we get `fstar --indent` to work reliably, we could exp
 
 A module implementation is a list of top-level "sigelts". For each sigelt, we decide whether to include it in the interface or not, based on its qualifiers and its annotated type, if any.
 
+0. If both `val` and `let` are present for a `let` binding, then only `val` declaration is retained in the interface.
+
 1. `abstract val f : t` is retained in the interface as `val f : t`.
 
 2. `abstract let [rec] f1 : t1 = e ... and ... fn:tn = en` is included in the interface as `val f1 : t1` ... `val fn : tn`.
