@@ -34,19 +34,19 @@ Note, in the future, once we get `fstar --indent` to work reliably, we could exp
 
 A module implementation is a list of top-level "sigelts". For each sigelt, we decide whether to include it in the interface or not, based on its qualifiers and its annotated type, if any.
 
-1. `abstract val f : t` is retained in the interface as `val f : t`. If both `val` and `let` are present for a `let` binding, then only `val` declaration is retained in the interface.
+-- `abstract val f : t` is retained in the interface as `val f : t`. If both `val` and `let` are present for a `let` binding, then only `val` declaration is retained in the interface.
 
-2. `abstract let [rec] f1 : t1 = e ... and ... fn:tn = en` is included in the interface as `val f1 : t1` ... `val fn : tn`.
+-- `abstract let [rec] f1 : t1 = e ... and ... fn:tn = en` is included in the interface as `val f1 : t1` ... `val fn : tn`.
 
-3. `abstract type t1:k1 = ... and tn:kn = ... ` is retained in the interface as `val t1 : k1` ... `val tn : kn`.
+-- `abstract type t1:k1 = ... and tn:kn = ... ` is retained in the interface as `val t1 : k1` ... `val tn : kn`.
 
-4. For any other qualifier, an inductive type definition is retained in the interface as is.
+-- For any other qualifier, an inductive type definition is retained in the interface as is.
 
-5. For any other visibility qualifier `q` (i.e., `private`, `irreducible`, or nothing),  `q val f : t` is retained in the interface as is.
+-- For any other visibility qualifier `q` (i.e., `private`, `irreducible`, or nothing),  `q val f : t` is retained in the interface as is.
 
-6. `irreducible let f : t = e` is retained in the interface as `irreducible val f : t`. (Note, retaining the irreducible qualifier is important, since it controls the equations about `f` that may appear in a computed VC)
+-- `irreducible let f : t = e` is retained in the interface as `irreducible val f : t`. (Note, retaining the irreducible qualifier is important, since it controls the equations about `f` that may appear in a computed VC)
 
-7. For any other qualifier, `q`, `q let f [: t] = e`, if:
+-- For any other qualifier, `q`, `q let f [: t] = e`, if:
 
     a. the annotation `t` is not present (although we should continue to advocate annotating top-level types), then it is retained in the interface as is.
 
@@ -54,10 +54,10 @@ A module implementation is a list of top-level "sigelts". For each sigelt, we de
 
     c. Otherwise, only `q val f : t` is retained in the interface.
  
-8. Any top-level level assumption `q assume Foo: t` is retained in the interface, unless `q` is `abstract`.
+-- Any top-level level assumption `q assume Foo: t` is retained in the interface, unless `q` is `abstract`.
 
-9. Any effect definition or abbreviation is retained in the interface (they can't be marked abstract anyway)
+-- Any effect definition or abbreviation is retained in the interface (they can't be marked abstract anyway)
 
-10. An pragma, like #set-options or #reset-options, is retained in the interface.
+-- An pragma, like #set-options or #reset-options, is retained in the interface.
 
 Other qualifiers like `unfold` and `inline_for_extraction` are retained for a symbol in the interface only if that symbol's definition is also retained (since without a definition, these qualifiers do not make sense).
