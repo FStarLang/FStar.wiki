@@ -42,6 +42,8 @@ A module implementation is a list of top-level "sigelts". For each sigelt, we de
 
 -- For any other qualifier, an inductive type definition is retained in the interface as is.
 
+-- let f : (x:t) -> Lemma args = e is retained as val f: (x:t) -> Lemma args
+
 -- For any other visibility qualifier `q` (i.e., `private`, `irreducible`, or nothing),  `q val f : t` is retained in the interface as is.
 
 -- `irreducible let f : t = e` is retained in the interface as `irreducible val f : t`. (Note, retaining the irreducible qualifier is important, since it controls the equations about `f` that may appear in a computed VC)
