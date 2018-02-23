@@ -65,7 +65,7 @@ https://www.cs.cornell.edu/courses/cs312/2007fa/lectures/lec21-schorr-waite.pdf
 ## QuickStar ##
 - QuickStar = [QuickChick] for F*
 - would be interesting only to the extent we can get better automation using the SMT solver
-- Zoe and Nik had some progress on this in a private repo, but that was still when defining new effects in F* was a big pain. Should try again once we have DM4F working.
+- Zoe and Nick had some progress on this in a private repo, but that was still when defining new effects in F* was a big pain. Should try again once we have DM4F working.
 
 [QuickChick]: https://github.com/QuickChick/QuickChick
 
