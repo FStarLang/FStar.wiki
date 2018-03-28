@@ -27,8 +27,8 @@ The `smt2` files produced by a run with `--use_hints` should be smaller, as F* c
   We can profile two runs of Z3, using the pruned and non-pruned smt2 files produced by two runs of F*, without hints and with hints. Then diff the two profiles to see what part of the context is causing on of the proofs to go slowly, using [qprofdiff](https://github.com/Z3Prover/z3/tree/master/contrib/qprofdiff).
 
   ```
-  z3 smt.qi.profile=true a.smt2 > a.prof
-  z3 smt.qi.profile=true b.smt2 > b.prof
+  z3 smt.qi.profile=true a.smt2 > a.prof 2>&1
+  z3 smt.qi.profile=true b.smt2 > b.prof 2>&1
   qprofdiff -si a.prof b.prof
   ```
 - More thorough profiling can be achieved using the [Z3 Axiom profiler](https://bitbucket.org/viperproject/axiom-profiler). 
