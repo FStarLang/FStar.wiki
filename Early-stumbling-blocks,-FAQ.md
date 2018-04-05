@@ -8,6 +8,7 @@
   * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
   * [My pattern-match on a pair won't type-check!](#error-pairs)
   * [Inconsistent implicit argument annotation on argument x](#inconsistent-implicit)
+  * [What do these symbols mean?](#symbol-meaning)
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 
@@ -140,3 +141,8 @@ whereas it type checks swapping the order of arguments
 val f: x:'a -> #u:unit -> Tot unit
 let f x #u = ()
 ```
+
+<a name="symbol-meaning"></a>
+### What do these symbols mean?
+
+While the [F* symbols reference](https://github.com/FStarLang/FStar/wiki/F%2A-symbols-reference) is incomplete, for most commonly used symbols, a short description exists there.
