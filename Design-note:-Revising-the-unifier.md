@@ -34,10 +34,27 @@ One intuition to keep in mind is that `?u_G;t` is really just an optimized repre
 
 Note, with this representation, we immediately give up on the invariant that the solution to a meta-variable will always be a closed term. This means that some optimizations that rely on this invariant, notably in term substitutions, will have to be removed or revised.
 
+Remark 1: Given a `Tm_uvar bs u t`, the binders `bs` and `t` are not really part of the term. For instance, when applying a substitution `s` to this node, we don't need to substitute in either `t` or in `bs`, since these are part of the term's context, not the term itself.
 
-### Closing substitutions
+### Closing substitutions and lazily introducing dependencies
 
- 
+Consider typing the following term in the context `G` : `(fun (x:int) -> Nil) 17`. 
+
+1. We open the abstraction and introduce a meta-variable for the type argument of `Nil`, call it `?u_(G,x:int;Type)`.
+
+2. When closing the abstraction and producing its function type, we have to be careful.
+
+> If we naively represent the term as `fun (x:int) -> Nil #(?u_(G,x:int; Type))` and its type as `x:int -> list (?u_(G,x:int; Type))` then things will go wrong in several ways:
+
+> a. The context subscript `G,x:int` is no longer well-formed: contexts contain names, but the name `x` is not in scope in the body of the function, since our representation is locally nameless.
+
+> b. When we later type the application with argument `17`, we will miss the dependence and compute the result type `list list (?u_(G,x:int; Type))[17/x]`, but this substitution is the identity, given Remark 1, above.
+
+Instead, as we close binders, we need to explicitly introduce dependencies in any meta-variables that remain in the body of the term.
+
+Specifically, a closing substitution for `x` must turn `?u_(G,x:t; s)` into `(?u_(G; x:t -> s)) x`.
+
+
 
 
 
