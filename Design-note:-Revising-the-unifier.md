@@ -1,0 +1,46 @@
+F*'s unifier, FStar.TypeChecker.Rel, is inefficient, incomplete and more complicated than it ought to be.
+
+* Incompleteness: This mainly arises from unimplemented functionality, e.g., it unifies match terms only if they are syntactically identical.
+
+* Complex: Besides unification, Rel also attempts to solve subtyping problems while computing logical guards for each subtyping relation. Computing logical guards during subtyping is needed because F* tries to compute a VC for a term in a single pass, inferring types and building a WP at once. With 2-phase type-checking, this is no longer necessary, since type-inference can be separated from the WP computation. 
+
+But, this note is not about the above two points, which will be addressed separately.
+
+# Inefficiencies in the Unification Algorithm
+
+## A poor choice of representation
+
+The representation chosen for meta-variables (aka unification variables) by F* is extremely conservative and leads to poor performance. Here's a brief description of how it currently works:
+
+1. F* introduces a meta-variable in a context `G |- _ : t` where a missing term is to be inferred.
+
+2. The strategy is to introduce a new meta-varibable `?u` at the function type `G -> t`, abstracting over the entire context at that program point. This is represented as a `Tm_uvar (?u, G -> t)`
+
+3. The missing term is inferred to be `?u G`, i.e., the newly introduced meta-variable applied to all the variables in the current context. 
+
+This representation has some benefits: e.g., the solutions chosen for `?u` will always be a closed term `fun G -> e`. This simplifies some bookkeeping, e.g., we don't have to worry about a meta-variable escaping its scope; substitutions encountering a Tm_uvar node can just stop, etc.
+
+But, this benefits are overwhelmed by the significant performance impact, especially when the context `G` is large, of always building huge abstraction and application nodes, even when the ultimate solutions to the meta-variable could be something very simple, like `unit`.
+
+Worse, although building the term in this form is fast and memory efficient (there's a lot of sharing), preserving sharing is difficult and when it is inevitably broken, the size of the term explodes, with the large context `G` being replicated many times over. Note, the context `G` itself can have within it other meta-variables, e.g., `G = G', x:(Tm_uvar(?ux, G' -> tx)` etc.
+
+In summary, the current representation is very pessimistic: it picks the most general form for a missing term immediately, presuming that its solution may depend on anything in the context so far. A smarter representation would be more optimistic, presuming that the solution is simple and local and unlikely to depend on much of the context, only introducing generality when it becomes necessary.
+
+## A revised representation of meta-variables
+
+Instead of introducing uvar at a function type abstracting over the entire context, let's introduce a uvar **in a context**. i.e., the representation of meta-variable is `G |- ?u : t`, or `Tm_uvar : binders -> uvar -> typ -> term `. In what follows, I'll write this as `?u_G;t`, omitting either `G` or `t` when it is only distracting.
+
+One intuition to keep in mind is that `?u_G;t` is really just an optimized representation for the old `?u_(G -> t) G`.
+
+Note, with this representation, we immediately give up on the invariant that the solution to a meta-variable will always be a closed term. This means that some optimizations that rely on this invariant, notably in term substitutions, will have to be removed or revised.
+
+
+### Closing substitutions
+
+ 
+
+
+
+ 
+
+
