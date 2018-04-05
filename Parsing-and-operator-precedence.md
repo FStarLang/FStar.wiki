@@ -89,3 +89,7 @@ Assignment operators sit at the precedence level of statements, which bind loose
 - `op_Array_` variants (with parentheses) are used for Buffers (and possibly other Array variants) -- these are stateful updates
 - `op_Curly_` variants (to be added) are used for Sequences -- these are functional updates
 - `op_Angle_` variants (to be added)
+
+# Commonly used operators/symbols
+
+Some "standard" operators, and other commonly useful F* symbols can be found in the [F* symbols reference](https://github.com/FStarLang/FStar/wiki/F%2A-symbols-reference) page of the wiki.
