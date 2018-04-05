@@ -52,10 +52,25 @@ Consider typing the following term in the context `G` : `(fun (x:int) -> Nil) 17
 
 Instead, as we close binders, we need to explicitly introduce dependencies in any meta-variables that remain in the body of the term.
 
-Specifically, a closing substitution for `x` must turn `?u_(G,x:t; s)` into `(?u_(G; x:t -> s)) x`.
+Specifically, a closing substitution for `x` must turn `?u_(G,x:t; s)` into `(?u_(G; x:t -> s)) x`. In the example above, this means:
 
+* Producing the term: `fun (x:int) -> Nil #(?u_(G; x:int -> Type) x)`
+* The type `x:int -> list (?u_(G; x:int -> Type) x)`
 
+Which will allow us to type the application node (correctly tracking the dependence) as:
 
+* `list (?u_(G; x:int -> Type) 17)`
+
+This closing substitution for meta-variables can be bundled with our existing delayed substitution machinery, avoiding repeated term traversals.
+
+### Basic moves in the unification algorithm
+
+Some terminology:
+
+- A term with a meta-variable at its head `?u e1 ... en` is a 'flex' term
+- Other terms are 'rigid terms
+- A 'pattern' is a flex term of the form `?u_(G;t) x1...xn` where all the names in `(G, x1, ... xn)` are pairwise distinct 
+- Note, a meta-variable `?u_(G;t)` is always a pattern.
 
 
  
