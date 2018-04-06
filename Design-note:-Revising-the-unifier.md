@@ -73,6 +73,38 @@ Some terminology:
 - Note, a meta-variable `?u_(G;t)` is always a pattern.
 
 
- 
+#### Rigid-Rigid
+
+Unification problems of the form `t =?= t'` where both sides are rigid are easy to process immediately and are unchanged. We match the head symbols (after unfolding etc.) and generate sub-problems for the arguments.
+
+#### Flex-Rigid Patterns (Rigid-Flex is symmetric)
+
+Given `?u_G x1..xn = t`:
+
+If the LHS is a pattern and `fvs t \subseteq G, x1...xn` and `?u` does not occur in `t`, 
+we can solve this immediately by assigning: `?u_G <- fun x1...xn -> t`
+
+Otherwise, defer this constraint if permissible, or else fail.
+
+#### Flex-Rigid Non-Pattern
+
+Given `?u_G e1...en = t`,  where the LHS is not a pattern,
+
+Defer if permissible, otherwise attempt to solve as follows:
+
+let `xs` be just those elements of `e1 .. en` that are variables, such that G, xs are pairwise distinct.
+
+Case Quasi-Pattern:
+   If `G, xs` includes the `fvs(t)` and if `?u` does not occur in `t`, then solve by setting
+   `?u <- (fun x1...xn -> t)`
+
+Case First-orderize:
+   If `t = t' e` and `n > 0` then generate sub-problems `?u_G e1...e_{n-1} = t'` and `en = e`.
+
+Otherwise fail.
+
+#### Flex-Flex
+
+
 
 
