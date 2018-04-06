@@ -137,6 +137,23 @@ and set `?u <- (fun x1...xn -> ?w)`
 Aside from the cases above, the current unifier includes two additional moves: imitation and projection. These are very general but can lead to large, unexpected solutions. Let's try excluding and evaluate the impact.
 
 
+Imitation:
+
+Given
+`?u e1..en =?= t e1'..em'`
+
+Solve: `?u <- fun x-> t 1...xn (?u1 x1..xn) ... (?um x1..xn))`
+
+New problems: `?u1 e1..en =?= e1'; .... ;?um e1..en = em'`
+
+Projection:
+
+Given
+`?u e1..en =?= t e1'..em'`
+
+Solve: `?u <- fun x1...xn -> x_i (?u1 x1..xn) ... (?um x1..xn))`
+
+New problems: `ei (?u1 e1..en) ... (?um e1..en) = t e1'..em'`
 
 
 
