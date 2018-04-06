@@ -32,7 +32,7 @@ Instead of introducing uvar at a function type abstracting over the entire conte
 
 One intuition to keep in mind is that `?u_G;t` is really just an optimized representation for the old `?u_(G -> t) G`.
 
-([AR]: Already confused. I thought the optimization was to build the `G` required for `?u` incrementally. And so, my understanding is that for some `G`, `?u_G;t` and `?u_(G -> t) G` are more or less same cost, just that in the optimized scheme we will build `G` incrementally as we need it.)
+([AR]: I thought the optimization was to build the `G` required for `?u` incrementally. And so, my understanding is that for some `G`, `?u_G;t` and `?u_(G -> t) G` are more or less same cost, just that in the optimized scheme we will build `G` incrementally as we need it.)
 
 Note, with this representation, we immediately give up on the invariant that the solution to a meta-variable will always be a closed term. This means that some optimizations that rely on this invariant, notably in term substitutions, will have to be removed or revised.
 
