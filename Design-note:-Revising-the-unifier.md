@@ -32,6 +32,8 @@ Instead of introducing uvar at a function type abstracting over the entire conte
 
 One intuition to keep in mind is that `?u_G;t` is really just an optimized representation for the old `?u_(G -> t) G`.
 
+([AR]: Already confused. I thought the optimization was to build the `G` required for `?u` incrementally. And so, my understanding is that for some `G`, `?u_G;t` and `?u_(G -> t) G` are more or less same cost, just that in the optimized scheme we will build `G` incrementally as we need it.)
+
 Note, with this representation, we immediately give up on the invariant that the solution to a meta-variable will always be a closed term. This means that some optimizations that rely on this invariant, notably in term substitutions, will have to be removed or revised.
 
 Remark 1: Given a `Tm_uvar bs u t`, the binders `bs` and `t` are not really part of the term. For instance, when applying a substitution `s` to this node, we don't need to substitute in either `t` or in `bs`, since these are part of the term's context, not the term itself.
@@ -41,6 +43,13 @@ Remark 1: Given a `Tm_uvar bs u t`, the binders `bs` and `t` are not really part
 Consider typing the following term in the context `G` : `(fun (x:int) -> Nil) 17`. 
 
 1. We open the abstraction and introduce a meta-variable for the type argument of `Nil`, call it `?u_(G,x:int;Type)`.
+
+([AR]: Two things that are not clear. Sorry if it is getting into the weeds.
+
+1. I thought we would introduce the unification variable when typechecking the function body `Nil`. So, the sequence would be: (a) we open the abstraction, at that point the body remains as `Nil`, (b) we then typecheck the body, notice that it is missing an implicit, introduce a unification variable `?u_();Type`, notice the empty list of binders, (c) type `Nil` at `list ?u_();Type`, (d) we now close the abstraction to get the type of the abstraction as `x:int -> list ?u_(x:int);(x:int -> Type)`, note the changes to the binder and type of the unification variable as you have outlined below, (e) the type of the application now is: `list ((?u_(x:int);(x:int -> Type)) 17), i.e. the unification variable applied to `17`.
+
+2. But how does it proceed after this? Specifically, how can this unify with `int`? This should be an unconstrained variable just from this code ...?
+)
 
 2. When closing the abstraction and producing its function type, we have to be careful.
 
