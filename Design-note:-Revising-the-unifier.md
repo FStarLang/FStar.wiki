@@ -105,6 +105,32 @@ Otherwise fail.
 
 #### Flex-Flex
 
+Defer if possible. Otherwise:
+
+Case patterns:  Given patterns on both sides:  
+   `?u_(G, x1..xn -> t) x1..xn = ?u'_(G', y1..ym -> t) y1..ym`
+Let `G0` be the greatest common prefix of `G, x1..xm` and `G', y1...ym`.
+Solve by generating a fresh `?w_(G0, t)`
+And set `?u <- (fun x1..xn -> ?w)` and `?u' <- (fun y1..ym -> ?w)
+
+Case not patterns:
+
+Either side is not a pattern, coerce it to a pattern first. I.e., given 
+
+`?u_(G; t) e1 ... em` 
+
+let `xs` be just those elements of `e1 .. en` that are variables, such that G, xs are pairwise distinct.
+Pick fresh `?w_(G,xs; t)`
+and set `?u <- (fun x1...xn -> ?w)`
+
+### Specifically excluded
+
+Aside from the cases above, the current unifier includes two additional moves: imitation and projection. These are very general but can lead to large, unexpected solutions. Let's try excluding and evaluate the impact.
+
+
+
+
+
 
 
 
