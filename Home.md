@@ -55,7 +55,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Working with files with huge verification times]]
 * [[Error-locations-in-generated-OCaml-code]]
 * [[Pragmas (#set-options, #reset-options)]]
-* [[Debugging an FStar program]]
+* [[Debugging FStar]]
 * [[F* Heap Model]]
 * [[Some-issues-and-workarounds-when-writing-interfaces]]
 
