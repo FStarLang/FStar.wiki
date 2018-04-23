@@ -483,18 +483,18 @@ Split an F★ program into individual definitions.
     + `location`: Optional field, containing location information if available (file name `fname`, beginning line and column list `beg`, ending line and column list `end`)
 
 * Example:
-```json
-{"label": "After applying f",
- "depth": 1,
- "goals": [
-     {"hyps": [
-         {"name": "h", "type": "Cases.p \/ Cases.q"},
-         {"name": "p", "type": "Prims.pure_post Prims.unit"},
-         {"name": "uu___", "type": "Prims.squash (forall (pure_result: Prims.unit). Cases.r ==> p pure_result)"}],
-     "goal": {"witness": "(*?u61*) _ h p uu___933", "type": "Prims.squash (Cases.q ==> Cases.r)"}}],
- "smt-goals": [],
- "location": {"fname": "examples/tactics/Cases.fst","beg": [20,35],"end": [20,46]}}
-```
+    ```json
+    {"label": "After applying f",
+     "depth": 1,
+     "goals": [
+         {"hyps": [
+             {"name": "h", "type": "Cases.p \/ Cases.q"},
+             {"name": "p", "type": "Prims.pure_post Prims.unit"},
+             {"name": "uu___", "type": "Prims.squash (forall (pure_result: Prims.unit). Cases.r ==> p pure_result)"}],
+         "goal": {"witness": "(*?u61*) _ h p uu___933", "type": "Prims.squash (Cases.q ==> Cases.r)"}}],
+     "smt-goals": [],
+     "location": {"fname": "examples/tactics/Cases.fst", "beg": [20,35], "end": [20,46]}}
+    ```
 
 
 ### Migration notes
