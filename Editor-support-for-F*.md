@@ -102,7 +102,7 @@ F★'s IDE mode (introduced in version 0.9.4.3) is a simple JSON-based client-se
 
 Each query is identified by a client-selected ID which the server echoes back in exactly one response and zero or more messages pertaining to that query.  Certain server messages are not directly related to a query and do not include a query ID (in fact, the current implementation of the server never includes query IDs in messages).
 
-F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions, and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more section of the buffer is ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
+F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions, and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more sections of the buffer are ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding segment was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
 
 <del>The first query must be a `push`.</del>
 (version 2 of the protocol) There are no restrictions on the first query (nonetheless, since F★ reads the whole file to load dependencies upon the first push, it is recommended to precede it with a `vfs-add`).  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
@@ -121,9 +121,9 @@ Client messages are all in the one form.
 
     + `query-id` is a client chosen, session-unique string (a perpetually increasing counter is a good choice).
     + `query` is a string identifying the query.
-    + `args` is query-specific.  Send `{}` to indicate an empty collection of `args`, not `null`.
+    + `args` is query-specific.  Send `{}`, not `null`, to indicate an empty collection of `args`.
 
-Server messages can take multiple formats.  In all cases, future versions of the protocol may have include more data; this is not considered a breaking change.  All server messages contain a `""kind"` field.
+Server messages can take multiple formats.  In all cases, future versions of the protocol may include more data; this is not considered a breaking change.  All server messages contain a `""kind"` field.
 
 *   Protocol information messages can be sent at any time; one is sent right before F★ starts to listen for client queries:
 
@@ -474,7 +474,28 @@ Split an F★ program into individual definitions.
 
 #### `proof-state`
 
-TODO: document me
+* `contents`: A dictionary containing the proof state at the point of a `dump`, in the following format:
+    + `label`: The string passed to `dump`
+    + `depth`: Depth for tracing and debugging
+    + `goals` and `smt-goals`: Lists of dictionaries containing the active goals and the goals that have been passed to the SMT solver, in the following format:
+        - `hyps`: List of hypotheses, containing `name` and `type`
+        - `goal`: The goal, containing `witness` and `type`
+    + `location`: Optional field, containing location information if available (file name `fname`, beginning line and column list `beg`, ending line and column list `end`)
+
+* Example:
+```json
+{"label": "After applying f",
+ "depth": 1,
+ "goals": [
+     {"hyps": [
+         {"name": "h", "type": "Cases.p \/ Cases.q"},
+         {"name": "p", "type": "Prims.pure_post Prims.unit"},
+         {"name": "uu___", "type": "Prims.squash (forall (pure_result: Prims.unit). Cases.r ==> p pure_result)"}],
+     "goal": {"witness": "(*?u61*) _ h p uu___933", "type": "Prims.squash (Cases.q ==> Cases.r)"}}],
+ "smt-goals": [],
+ "location": {"fname": "examples/tactics/Cases.fst","beg": [20,35],"end": [20,46]}}
+```
+
 
 ### Migration notes
 
