@@ -27,7 +27,7 @@ syntax highlighting via [atom-fstar] and interactive development via [fstar-inte
 [atom-fstar]: https://github.com/FStarLang/atom-fstar
 [fstar-interactive]: https://github.com/FStarLang/fstar-interactive
 
-Status: On Jan 11, 2017 it was possible to verify an F* file through atom-script (this is not as sophisticated as the emacs mode which can verify files piece-by-piece). There was also a fork of [atom-fstar](https://github.com/A-Manning/atom-fstar) here. None of these currently supports the new JSON protocol below.
+Status: On Jan 11, 2017 it was possible to verify an F★ file through atom-script (this is not as sophisticated as the emacs mode which can verify files piece-by-piece). There was also a fork of [atom-fstar](https://github.com/A-Manning/atom-fstar) here. None of these currently supports the new JSON protocol below.
 
 ## Adding support for new IDEs
 
@@ -105,7 +105,9 @@ Each query is identified by a client-selected ID which the server echoes back in
 F★ documents are sequences of individual phrases.  Clients are expected to use simple heuristics or user interaction to segment the document into individual definitions, and send these sentences one by one to the F★ server using sequences of `push` and `pop` queries.  A `push` indicates to F★ that one more section of the buffer is ready be parsed and typechecked, and a `pop` undoes the effect of the last `push`.  F★ responds to each push with a success code indicating whether the corresponding was correctly parsed and typechecked.  If so, the client may send the next segment (clients should wait for each segment to be fully processed before sending the next one); if not, the client should indicate errors to the user and re-send an updated segment when appropriate.
 
 <del>The first query must be a `push`.</del>
-(version 2 of the protocol) There are no restrictions on the first query (nonetheless, since F* reads the whole file to load dependencies upon the first push, it is recommended to precede it with a `vfs-add`).  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
+(version 2 of the protocol) There are no restrictions on the first query (nonetheless, since F★ reads the whole file to load dependencies upon the first push, it is recommended to precede it with a `vfs-add`).  Some queries (but not `push`) may fail with `Current module unset` until a `module` declaration is pushed.
+
+On recent OCaml builds, clients can send F★ an interrupt signal (SIGINT) to interrupt long-running queries (currently `compute` and `push`).  F★ may ignore the interrupt, or cause the currently-running query to fail early.
 
 ### Message format
 
@@ -138,8 +140,9 @@ Server messages can take multiple formats.  In all cases, future versions of the
     { "kind": "message", "level": "…", "contents": "…" }
     ```
 
-    + `level` is one of `"error"`, `"warning"`, `"info"`, and `"proof-state"` (other values of `level` may be added in the future — clients should ignore unknown values)
-    + `contents` is message-specific: see [[List of status messages]] below
+    + `level` is one of `"error"`, `"warning"`, `"info"` and `"proof-state"` (other values of `level` may be added in the future — clients should ignore unknown values).
+    + `contents` is message-specific: see [[List of status messages]] below.
+    + `query-id` is optional and indicates the query (if any) whose execution caused this message to be sent.
 
 *   Response messages are sent in response to client queries (exactly one response per query).  They indicate whether a query completed successfully, and which results it produced if any.  Each response contains the ID of the corresponding query.
 
@@ -155,8 +158,11 @@ Server messages can take multiple formats.  In all cases, future versions of the
 
 These are part of the list returned in "protocol-info" messages:
 
-* Queries (these just indicate that a query is available): `"autocomplete"`; `"compute"`; `"describe-protocol"`; `"describe-repl"`; `"exit"`; `"lookup"`; `"pop"`; `"peek"`; `"push"`; `"search"`
-* `"lookup/documentation"`; `"lookup/definition"`: indicate that `lookup` understand requests for documentation and definitions.
+* Queries (these just indicate that a query is available): `autocomplete`; `compute`; `describe-protocol`; `describe-repl`; `exit`; `lookup`; `pop`; `peek`; `push`; `search`; `segment`; `vfs-add`
+* `lookup/documentation`; `lookup/definition`: indicate that `lookup` understand requests for documentation and definitions.
+* `lookup/context`; `autocomplete/context`: indicate that `lookup` and `autocomplete` understand the `context` argument.
+* `tactic-ranges`: indicate that proof states may contain ranges
+* `interrupt`: indicate that F★ will gracefully handle sigint (C-c C-c) signals
 
 ### List of queries and responses
 
@@ -213,7 +219,7 @@ Give information on the current state of the subprocess.  Currently only loaded 
 * `status`: always `"success"`
 * `response` (dictionary): Information about the current subprocess state:
     + `loaded-dependencies` (list of strings): Currently loaded dependencies.
-    + `options` (list of dictionaries): All F* options
+    + `options` (list of dictionaries): All F★ options
         - `name` (string): Name of the option
         - `value` (null, bool, string, or list of the same): Value of the option; `null` if unset
         - `default` (null, bool, string, or list of the same): Default value of the option
@@ -277,6 +283,7 @@ Send a buffer segment to F★.
         - `fname` (string): Name of file in which the issue occurred, possibly "<input>"
         - `beg` (list of int): Line and column where the issue starts
         - `end` (list of int): Line and column where the issue ends
+* Interrupts: This query can be interrupted, except when loading dependencies. Interrupts will cause the query to fail early, returning a possibly-empty list of error messages.
 * Example:
     ```json
     >>> { "query-id": "0", "query": "push", "args": { "kind": "full", "code": "module Test\nval a : int\nlet a : nat = 1", "line": 1, "column": 0 } }
@@ -352,11 +359,15 @@ Find information about an identifier.
 * Query `args`:
     + `symbol` (string): A term to get information on (see the `symbol` argument of the `autocomplete` query)
     + `context` (optional, string, default `"code"`): A completion context (see above)
+    + `location` (optional, `{ column, line, filename }`): where the symbol is in the file (lines are 1-indexed; columns are 0-indexed).
     + `requested-info` (list of string): Which fields to return (among `"name"`, `"defined-at"`, `"documentation"`, `"type"`, and `"definition"`).  Other fields are returned as `null`.
 * `status`: `"success"` if the symbol was found; `"failure"` otherwise
 * `response` (dictionary):
     + `"name"` (string): Full name of the symbol
-    + `"defined-at"` (string): Location of the symbol's definition (see `put`)
+    + `"defined-at"` (dictionary): Location of the symbol's definition
+        - `"beg"`: line, column where the definition begins
+        - `"end"`: line, column where the definition ends
+        - `"fname"`: file in which the symbol was defined
     + `"documentation"` (string): FsDoc for this symbol
     + `"type"` (string): Pretty-printed type
     + `"definition"` (string): Pretty-printed definition
@@ -381,13 +392,14 @@ Find information about an identifier.
 
 #### `compute`
 
-Reduce a term using F★'s normalizer
+Reduce a term using F★'s normalizer.
 
 * Query `args`:
     + `term` (string): A term to reduce
     + `rules` (optional, list of string, default to all rules): which reduction rules to use (one or more of `"beta"`, `"delta"`, `"iota"`, `"zeta"`)
 * `status`: `"success"` if the termed reduced successfully; `"failure"` otherwise
 * `response`: A string containing the reduced term, or an error message in case of failure
+* Interrupts: This query can be interrupted. Interrupts will cause an early `"failure"` to be returned.
 * Example:
     ```json
     >>> { "query-id": "0", "query": "compute", "args": { "term": "let x = (fun x -> x + 1) 1 in x + x" } }
@@ -416,9 +428,9 @@ Search the current environment for functions or theorems.
 
 #### `vfs-add`
 
-Map a file into F*'s virtual file system.  A `vfs-add` query for file `a.fst` with contents `xyz` tells F* to assume that `a.fst` contains `xyz` ignoring the (possibly non-existent) `a.fst` on disk.
+Map a file into F★'s virtual file system.  A `vfs-add` query for file `a.fst` with contents `xyz` tells F★ to assume that `a.fst` contains `xyz` ignoring the (possibly non-existent) `a.fst` on disk.
 
-This query is useful to notify F* about yet-unsaved edits, as F* reads the whole current file (to load its dependencies) before processing the first push and before every `push` following a complete sequence of `pop`s.
+This query is useful to notify F★ about yet-unsaved edits, as F★ reads the whole current file (to load its dependencies) before processing the first push and before every `push` following a complete sequence of `pop`s.
 
 * Query `args`:
     + `filename` (optional string, defaults to the current file): The path of the file to map.
@@ -432,6 +444,26 @@ This query is useful to notify F* about yet-unsaved edits, as F* reads the whole
           "status": "success",
           "query-id": "1",
           "kind": "response" }
+    ```
+
+#### `segment`
+
+Split an F★ program into individual definitions.
+
+* Query `args`:
+    + `code` (string): A valid F★ program.
+* `status`: `"success"` if the program could be parsed into a list of declarations; `"failure"` otherwise
+* `response` (dictionary):
+    + `"decls"` (list of dictionaries): A list of contiguous definition ranges
+        - `"def_range"`: Range covering a declaration (`"beg"`, `"end"`, and `"fname"`)
+* Example:
+    ```json
+    >>> { "query-id": "0", "query": "segment", "args": { "code": "let a = 1\nlet b = 2" } }
+    <<< { "response": { "decls": [{ "def_range": { "beg": [1, 0], "end": [1, 9], "fname": "<input>" } },
+                                  { "def_range": { "beg": [2, 0], "end": [2, 9], "fname": "<input>" } }] },
+           "status": "success",
+           "query-id": "0",
+           "kind": "response" }
     ```
 
 ### List of status messages
