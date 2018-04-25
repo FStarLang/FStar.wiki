@@ -2,13 +2,6 @@ A bunch of F* engineering projects:
 
 ## ≤ 1 day of work
 
-### Identifying and filtering warnings
-
-Annotate each warning with an identifier.  Include the identifier in messages, and make it possible do disable specific warnings from the command line.  Add disabled-by-default warnings under `-Wall`.
-
-Use this to turn off `Adding an implicit 'assume new'` warnings while compiling F*'s compiler.
-See also "add rich types for errors", which would subsume this.
-
 ### Disabling OCaml warnings locally
 
 F*'s extraction should produce `[@warning "-8"]`-style annotations to disable spurious warnings (instead of our current _tags file for the compiler)
@@ -65,8 +58,13 @@ We currently have multiple stacks used for backtracking, including one in the SM
 
 This would also be a good occasion to start using pure maps (`psmap`, `pimap`) rather than imperative maps with copies.
 
-
 ### Cache unsat SMT queries (Done by @wintersteiger, 2017-10)
 
 In addition to hints, record a hash of `unsat` SMT queries in a cache, and admit queries that can be found in the cache.  Useful for CI and potentially for interactive developments (with such a system, issuing one query per assert *might* be faster than producing one large VC, due to caching). https://github.com/FStarLang/FStar/issues/1140
 
+### Identifying and filtering warnings
+
+Annotate each warning with an identifier.  Include the identifier in messages, and make it possible do disable specific warnings from the command line.  Add disabled-by-default warnings under `-Wall`.
+
+Use this to turn off `Adding an implicit 'assume new'` warnings while compiling F*'s compiler.
+See also "add rich types for errors", which would subsume this.
