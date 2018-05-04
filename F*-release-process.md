@@ -16,7 +16,7 @@ See also [[Creating binary packages for your platform]]
 * Bump the version in `version.txt`
 
 * Create a new branch called `v0.9.x.y`
-  (or a tag, but branch works better)
+  (or a tag, but branch works better?)
 
 * [Draft a new release] on GitHub using the new branch,
   the version maybe followed by some mnemonic as the
