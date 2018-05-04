@@ -4,7 +4,7 @@ ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTe
 The simplest way to do this is to run `make package` at the root of the repository. In more detail, it does the following. 
 **Note**: no cross-platform compilation supported at the moment (We do have experiments now with [generating Windows binaries on Linux](https://github.com/project-everest/everest/wiki/Cross-compiling-OCaml-Code-to-Windows), so maybe one day it will be possible)
 
-0. git clean -ffdx . (CH: WARNING: This loses all local changes and don't think is really necessary)
+0. ~git clean -ffdx .~ (CH: WARNING: This loses all local changes and don't think it is really necessary)
 
 
 1. Make sure you have installed all the dependencies to build
