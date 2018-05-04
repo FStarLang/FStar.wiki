@@ -1,7 +1,8 @@
 See also [[Creating binary packages for your platform]]
 
-* Find volunteers for creating and testing packages
-  on Windows, Mac, and Linux
+* Find volunteers for creating Mac packages. For Windows and Linux use the [weekly-build infrastructure](https://github.com/FStarLang/binaries/tree/master/weekly). You can trigger such builds any time via VSTS. Use the [FStar-BinaryBuild-Linux](https://msresearch-ext.visualstudio.com/Everest/_build/index?context=allDefinitions&path=%5CFStar&definitionId=82&_a=completed) and [FStar-BinaryBuild-Windows](https://msresearch-ext.visualstudio.com/Everest/_build/index?context=allDefinitions&path=%5CFStar&definitionId=79&_a=completed) definitions.
+
+* Find volunteers for testing packages on Windows, Mac, and Linux
 
 * Make sure that F* builds, passes all the tests, and
   that creating binary packages works well
@@ -15,6 +16,7 @@ See also [[Creating binary packages for your platform]]
 * Bump the version in `version.txt`
 
 * Create a new branch called `v0.9.x.y`
+  (or a tag, but branch works better)
 
 * [Draft a new release] on GitHub using the new branch,
   the version maybe followed by some mnemonic as the
