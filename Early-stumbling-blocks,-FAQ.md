@@ -7,6 +7,7 @@
   * [Error message: complaining about `projectee`'s.](#projectee-error)
   * [Error message: inconsistent OCaml object files?](#inconsistent-ocaml-files)
   * [My pattern-match on a pair won't type-check!](#error-pairs)
+  * [Subtyping check failed](#subtyping-check-failed)
   * [Inconsistent implicit argument annotation on argument x](#inconsistent-implicit)
   * [What do these symbols mean?](#symbol-meaning)
 
@@ -121,6 +122,31 @@ let rec map2 n f l1 l2 =
       | Nil ->
           Nil
       end
+```
+
+<a name="subtyping-check-failed"></a>
+### Subtyping check failed
+
+As an example, let us say you wrote this code:
+
+```F#
+let foo (x : (nat * int)) : (int * int) = x
+```
+
+As of now, this will not type check, but instead fail with:
+```
+Subtyping check failed; expected type int * int; got type nat * int
+```
+
+Shouldn't `(nat * int)` be a subtype of `(int * int)`?!
+
+This is related to a long standing open issue (see https://github.com/FStarLang/FStar/issues/65).
+In short, subtyping for product types (i.e., tuples) and other inductive types, is a slippery slope for type theories in general.
+
+However, there usually exist simple and easy workarounds for this. For example, an easy workaround for our specific example here is:
+
+```F#
+let foo (x : (nat * int)) : (int * int) = (fst x, snd x)
 ```
 
 <a name="inconsistent-implicit"></a>
