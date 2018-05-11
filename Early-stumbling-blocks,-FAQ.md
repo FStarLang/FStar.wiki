@@ -141,7 +141,7 @@ Subtyping check failed; expected type int * int; got type nat * int
 Shouldn't `(nat * int)` be a subtype of `(int * int)`?!
 
 This is related to a long standing open issue (see https://github.com/FStarLang/FStar/issues/65).
-In short, subtyping for product types (i.e., tuples) and other inductive types, is a slippery slope for type theories in general.
+In short, subtyping for product types (i.e., tuples) and other inductive types, is a slippery slope for dependent type theories in general.
 
 However, there usually exist simple and easy workarounds for this. For example, an easy workaround for our specific example here is:
 
