@@ -28,6 +28,8 @@ In summary, the current representation is very pessimistic: it picks the most ge
 
 ## A revised representation of meta-variables
 
+Thanks to Leonardo de Moura for many discussions that lead to this redesign. 
+
 Instead of introducing uvar at a function type abstracting over the entire context, let's introduce a uvar **in a context**. i.e., the representation of meta-variable is `G |- ?u : t`, or `Tm_uvar : binders -> uvar -> typ -> term `. In what follows, I'll write this as `?u_G;t`, omitting either `G` or `t` when it is only distracting.
 
 One intuition to keep in mind is that `?u_G;t` is really just an optimized representation for the old `?u_(G -> t) G`.
