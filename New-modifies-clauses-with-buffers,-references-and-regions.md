@@ -242,7 +242,7 @@ modifies clauses for references.
 module Set = FStar.Set
 module HS = FStar.HyperStack
 module HST = FStar.HyperStack.ST
-module M = LowStar.Modifies
+module M = LowStar.ModifiesPat
 
 assume
 val f (x: HS.reference int) : HST.ST unit
@@ -300,7 +300,6 @@ modifies clauses for new buffers.
 
 ```
 module B = LowStar.Buffer
-module M = LowStar.ModifiesPat
 
 assume
 val f (x: B.buffer int) : HST.ST unit
