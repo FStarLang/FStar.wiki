@@ -49,6 +49,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Partial evaluation before extraction]]
 * [[Tactic meeting minutes]]
 * [[Unicode Support in F★]]
+* [[New modifies clauses with buffers, references and regions]]
 
 ### Tips and tricks when using F★
 
