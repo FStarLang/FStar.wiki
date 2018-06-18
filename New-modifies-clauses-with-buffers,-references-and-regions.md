@@ -161,15 +161,16 @@ all objects are preserved.
 
 # The new modifies clauses: `FStar.Modifies` (or `LowStar.Modifies` for the new buffers)
 
-We developed a new modifies clause addressing the following
-shortcomings of the current modifies clauses, as exposed above:
+As exposed above, the current modifies clauses suffer the following shortcomings:
 
  * no support for more than 3 memory locations
  * no support for references from unknown regions
  * no support for mixtures of memory locations of different kinds
  * no support for deallocation
 
-Those new modifies clauses are available already for F* references
+We developed a new modifies clause addressing all of those at once.
+
+These new modifies clauses are available already for F* references
 (`FStar.HyperStack`) and Low* old buffers (`FStar.Buffer`). They are
 specified in `FStar.Modifies`. Corresponding modifies clauses are also
 available for F* references and Low* new buffers (`LowStar.Buffer`),
@@ -185,7 +186,7 @@ A memory location `l`, of type `loc`, can correspond to:
 * a buffer `b`: `loc_buffer b`
 * a reference `r`: `loc_mreference r` and `loc_freed_mreference r` (difference explained below)
 * a set `a` of addresses in one given region `r`: `loc_addresses false r a` and `loc_addresses true r a` (difference explained below)
-* a set `r` of regions: `loc_regions r`
+* a set `r` of regions: `loc_regions false r` and `loc_regions true r` (difference explained below)
 * the empty set: `loc_none`
 * a union of two memory locations `l1`, `l2`: `loc_union l1 l2`
 
@@ -200,7 +201,9 @@ associated by a deallocation will use `loc_addresses false` or
 `loc_addresses true` or `loc_mreference`.
 
 Interestingly, there is no such distinction for buffers: `loc_buffer
-b` will always assume that the liveness of `b` is preserved.
+b` will always assume that the liveness of `b` is preserved. Thus, deallocating a buffer `b` will actually modify its address, `loc_addresses false (frameOf b) (Set.singleton (as_addr b))`.
+
+Similarly, given a set `r` of region identifiers, modifying `loc_regions true r` preserves their region-liveness (live_region h r)`, contrary to `loc_regions false r`. However, neither preserve the liveness of any object contained in these regions. One way to express this property for one region could be `loc_addresses true r (Set.complement Set.empty)`: modify an undetermined set of addresses in a region while preserving all livenesses.
 
 `(loc, loc_union, loc_none)` is an associative and commutative
 monoid. Moreover, it is equipped with a preorder, `loc_includes`,
@@ -217,6 +220,7 @@ which satisfies the following properties:
   its address: `loc_mreference x` (resp. `loc_freed_mreference x`) is
   included in `loc_addresses true r a` (resp. `loc_addresses false r
   a`) if `r` is the region of `x` and `a` contains its address
+* similarly for regions
 * `loc_none` is minimal (everything includes `loc_none`)
 * `loc_union` is monotonic and isotonic (just like in set theory.)
 
