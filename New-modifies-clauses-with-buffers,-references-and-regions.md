@@ -106,6 +106,8 @@ The following code illustrates the effects of using the current
 modifies clauses for buffers.
 
 ```
+module B = FStar.Buffer
+
 assume
 val f (x: B.buffer int) : HST.ST unit
   (requires (fun h -> h `B.live` x))
@@ -174,7 +176,7 @@ These new modifies clauses are available already for F* references
 (`FStar.HyperStack`) and Low* old buffers (`FStar.Buffer`). They are
 specified in `FStar.Modifies`. Corresponding modifies clauses are also
 available for F* references and Low* new buffers (`LowStar.Buffer`),
-specified in `LowStar.Modifies`.
+specified in `LowStar.Modifies`. In the latter case, we isolated the patterns away in `LowStar.ModifiesPat`, which should now be used instead of `LowStar.Modifies` unless you want manual reasoning.
 
 There is now a single modifies clause: `modifies l h h'`, where `l` is
 a "set" of _memory locations_. Here we write "set" although we are not
@@ -228,6 +230,132 @@ which satisfies the following properties:
 
 The main purpose of inclusion is to weaken a modifies clause with any
 "larger set" of memory locations.
+
+## Examples
+
+### References
+
+The following code illustrates the effects of using the new
+modifies clauses for references.
+
+```
+module Set = FStar.Set
+module HS = FStar.HyperStack
+module HST = FStar.HyperStack.ST
+module M = LowStar.Modifies
+
+assume
+val f (x: HS.reference int) : HST.ST unit
+  (requires (fun h -> h `HS.contains` x))
+  (ensures (fun h _ h' ->
+    h' `HS.contains` x /\
+    M.modifies (M.loc_mreference x) h h'
+  ))
+
+let g (x y: HS.reference int) : HST.ST unit
+  (requires (fun h ->
+    h `HS.contains` y /\ h `HS.contains` x /\
+    (HS.frameOf x == HS.frameOf y ==> HS.as_addr x <> HS.as_addr y)
+  ))
+  (ensures (fun h _ h' ->
+    h' `HS.contains` y /\
+    HS.sel h' y == HS.sel h y
+  ))
+= f x
+```
+
+
+Independently of the actual implementation of `f`, F* derives the
+preservation of the liveness and contents of `y` in `g` from the
+modifies clauses in the specification of `f`, and the disjointness of
+`x` and `y` as specified in the precondition of `g`.
+
+With the new modifies clauses, it is possible, and very easy, to
+write a modifies clause for a function (e.g. swap) taking two disjoint
+references from arbitrary regions (maybe the same.) Here is the solution:
+
+```
+let swap (x y: HST.reference int) : HST.ST unit
+  (requires (fun h ->
+    h `HS.contains` y /\ h `HS.contains` x /\
+    (HS.frameOf x == HS.frameOf y ==> HS.as_addr x <> HS.as_addr y)
+  ))
+  (ensures (fun h _ h' ->
+    h' `HS.contains` y /\
+    h' `HS.contains` x /\
+    HS.sel h' y == HS.sel h x /\
+    HS.sel h' x == HS.sel h y /\
+    M.modifies (M.loc_union (M.loc_mreference x) (M.loc_mreference y)) h h'
+  ))
+= let vx = HST.op_Bang x in
+  let vy = HST.op_Bang y in
+  x `HST.op_Colon_Equals` vy;
+  y `HST.op_Colon_Equals` vx
+```
+
+### Buffers
+
+The following code illustrates the effects of using the new
+modifies clauses for new buffers.
+
+```
+module B = LowStar.Buffer
+module M = LowStar.ModifiesPat
+
+assume
+val f (x: B.buffer int) : HST.ST unit
+  (requires (fun h -> h `B.live` x))
+  (ensures (fun h _ h' ->
+    h' `B.live` x /\
+    M.modifies (M.loc_buffer x) h h'
+  ))
+
+let g (x y: B.buffer int) : HST.ST unit
+  (requires (fun h -> h `B.live` y /\ h `B.live` x /\ x `B.disjoint` y))
+  (ensures (fun h _ h' ->
+    h' `B.live` y /\
+    B.as_seq h' y == B.as_seq h y
+  ))
+= f x
+```
+
+Independently of the actual implementation of `f`, F* derives the
+preservation of the liveness and contents of `y` in `g` from the
+modifies clauses in the specification of `f`, and the disjointness of
+`x` and `y` as specified in the precondition of `g`.
+
+independently of their regions. The modifies clause can
+be used to rewrite `swap` for two disjoint buffers of size 1 located
+in arbitrary regions:
+
+```
+let swap (x y: B.buffer int) : HST.ST unit
+  (requires (fun h -> h `B.live` y /\ h `B.live` x /\ B.length x == 1 /\ B.length y == 1 /\ x `B.disjoint` y))
+  (ensures (fun h _ h' ->
+    h' `B.live` y /\
+    h' `B.live` x /\
+    B.as_seq h' y `Seq.equal` B.as_seq h x /\
+    B.as_seq h' x `Seq.equal` B.as_seq h y /\
+    M.modifies (M.loc_union (M.loc_buffer x) (M.loc_buffer y)) h h'
+  ))
+= let vx = B.index x 0ul in
+  let vy = B.index y 0ul in
+  B.upd x 0ul vy;
+  B.upd y 0ul vx
+```
+
+Support for 3 buffers and more naturally follows the same pattern.
+
+There is also support for mixed buffers and references, using something like `loc_union (loc_mreference r) (loc_buffer b)`
+
+Furthermore, those modifies clauses for buffers also work for deallocations, if written carefully. In particular, deallocating a buffer `b` will not modify just `loc_buffer b`, but its whole address:
+
+```
+let free (#t: Type) (b: B.buffer t) : HST.Stack unit
+  (requires (fun h -> B.live h b /\ B.freeable b))
+  (ensures (fun h _ h' ->  M.modifies (M.loc_addresses false (B.frameOf b) (Set.singleton (B.as_addr b))) h h'
+= B.free b
+```
 
 # Transitioning from old to new modifies clauses
 
