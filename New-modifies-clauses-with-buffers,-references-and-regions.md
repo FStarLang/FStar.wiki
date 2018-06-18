@@ -203,7 +203,7 @@ associated by a deallocation will use `loc_addresses false` or
 Interestingly, there is no such distinction for buffers: `loc_buffer
 b` will always assume that the liveness of `b` is preserved. Thus, deallocating a buffer `b` will actually modify its address, `loc_addresses false (frameOf b) (Set.singleton (as_addr b))`.
 
-Similarly, given a set `r` of region identifiers, modifying `loc_regions true r` preserves their region-liveness (live_region h r)`, contrary to `loc_regions false r`. However, neither preserve the liveness of any object contained in these regions. One way to express this property for one region could be `loc_addresses true r (Set.complement Set.empty)`: modify an undetermined set of addresses in a region while preserving all livenesses.
+Similarly, given a set `r` of region identifiers, modifying `loc_regions true r` preserves their region-liveness `(live_region h r)`, contrary to `loc_regions false r`. However, neither preserve the liveness of any object contained in these regions. One way to express this property for one region could be `loc_addresses true r (Set.complement Set.empty)`: modify an undetermined set of addresses in a region while preserving all livenesses.
 
 `(loc, loc_union, loc_none)` is an associative and commutative
 monoid. Moreover, it is equipped with a preorder, `loc_includes`,
