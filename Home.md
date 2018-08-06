@@ -59,6 +59,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Debugging FStar]]
 * [[F* Heap Model]]
 * [[Some-issues-and-workarounds-when-writing-interfaces]]
+* [[Running F* Programs Interactively with the OCaml Interactive Toplevel]]
 
 ### Hacking on F★ itself!
 
