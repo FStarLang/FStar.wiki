@@ -49,6 +49,6 @@ val test : squash (FriendProvider.x == 0)
 
 The `friend M` construct can 
 
-1. only appear in the implementation of a module `N` (i.e., `N.fst`) when an interface for `N` also exists (i.e., `N.fsti` also exists)
+1. only appear in the implementation of a module `N` (i.e., `N.fst`) when an interface for `N` also exists (i.e., `N.fsti` also exists). This is to prevent a client module `L` of `N` silently becoming a friend of `M` (in case `friend M` appears in `N.fsti`).
 
 2. is valid only if both `M.fst` and `M.fsti` exist (if `M.fsti` didn't exist, a `friend` wouldn't be necessary in the first place)
