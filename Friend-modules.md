@@ -25,7 +25,7 @@ val x : int
 
 A client module that wants to prove, say, that `FriendProvider.x` is out of luck: that detail is explicitly hidden by the FriendProvider interface.
 
-But, if you know what you're doing and you really need access to that bit of `FriendProvider`'s implementation, you can write:
+But, if you know what you're doing and you really need to access that part of `FriendProvider`'s implementation, you can write:
 
 
 In `FriendConsumer.fst`
