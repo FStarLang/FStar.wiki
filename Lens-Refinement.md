@@ -12,3 +12,4 @@ The effectful low-level programs operate on the F★'s model of C memory. The hi
 
 # Known issues
 * Investigate how we can support a richer type system for the source language, which currently excludes fancier types (e.g. refinements) 
+* Right now we only support a fixed very specific representation of state. Investigate how we can generalize our state representation.
