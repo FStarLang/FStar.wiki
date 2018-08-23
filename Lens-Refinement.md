@@ -17,5 +17,5 @@ The effectful low-level programs operate on the F★'s model of C memory. The hi
 # Related Work 
 possibly related work includes:
 * qhasm
-* [jasmin](https://acmccs.github.io/papers/p1807-almeidaA.pdf)]
+* [jasmin](https://acmccs.github.io/papers/p1807-almeidaA.pdf)
 * cryptol
