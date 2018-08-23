@@ -11,3 +11,4 @@ The effectful low-level programs operate on the F★'s model of C memory. The hi
 # Roadmap 
 
 # Known issues
+* Investigate how we can support a richer type system for the source language, which currently excludes fancier types (e.g. refinements) 
