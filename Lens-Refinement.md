@@ -1,7 +1,8 @@
 # Overview
 The goal of this effort is to derive certified low-level F★ code, in particular code written in the Low★ subset of F★, from high-level purely functional code.
 
-The effectful low-level programs operate on the F★'s model of C memory. The high-level program operates on an ``abstract", purely-functional view of the low-level memory. We can transfer between the two representations of the memory different views of the state using a lens.
+The effectful low-level programs operate on the F★'s model of C memory. The high-level program operates on an "
+"abstract", purely-functional view of the low-level memory. We can transfer between the two representations of the memory different views of the state using a lens.
 
 # High Level
 
