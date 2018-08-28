@@ -3,7 +3,7 @@ Sometimes, especially when writing regression tests, one wishes to check that ce
 The simplest one is `expect_failure`, which "flips" the status of a definition. If the definition succeeds to typecheck, then F* will fail; if it fails, F* will succeed.
 ```ocaml
 [@expect_failure] let test1 = assert False // this is accepted!
-[@expect_failure] let test2 = 1 + 'a'
+[@expect_failure] let test2 = 1 + 'a' // this too!
 ```
 In either case the names bound by the definition in question (`test1`, `test2`) are **not** in scope for the rest of the program.
 
