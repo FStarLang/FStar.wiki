@@ -4,7 +4,7 @@
 
 ## Proving
 ### Fine-grained: `assert phi by tau` (and `with_tactic`)
-### For a whole VC: `let x : C by tau = e`
+### For a whole VC: `let x : C by tau = e` and `e <: t by tau`
 
 ## Generating terms
 ### Fine grained: `synth tau` and `_ by tau`
