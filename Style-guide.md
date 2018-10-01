@@ -2,6 +2,7 @@
 
 * Files should begin with copyright notice
 * Source files should not contain tabs
+* The unit of indentation is 2 spaces
 * Lines should not exceed 100 characters
 
 # Modular structure
@@ -77,10 +78,13 @@
 
     ```
     val idempotence_on_domain (#a:Type) (#b:a -> Type) (f:arrow a b)
-      : Lemma (on_domain a (on_domain a f) == on_domain a f)
+        : Lemma (on_domain a (on_domain a f) == on_domain a f)
     ```
 
-    Too many arguments, layout on multiple lines, one type per line:
+    Too many arguments, layout on multiple lines, one type per line.
+    The arguments are triple indented (6 chars in)
+    The colon is double indented (i.e., 4 chars in).
+
 ```
 val modifies_preserves_liveness
       (#aloc: aloc_t)
@@ -102,6 +106,7 @@ val modifies_preserves_liveness
         + Fit it on a single line
         + Otherwise effect label and result type (if any) on a single line and other arguments on one line each
         + In pre- and post-conditions, formulae have one conjunct per line (think of `/\` as a line delimiter)
+        + Alignment is to the start column of the effect label
         + See above for an example
        
 --------------------------
