@@ -1,3 +1,11 @@
+------
+
+![](https://placehold.it/15/ff0000/000000?text=+) ***WORK IN PROGRESS! This is just a draft; anything and everything is subject to change!*** ![](https://placehold.it/15/ff0000/000000?text=+)
+
+------
+
+
+
 # Basic syntactic structure
 
 * Files should begin with copyright notice
