@@ -167,3 +167,13 @@ match x with
 | Bar ->
     bar
 ```
+
+- Long let definitions -- where does the `=` go?
+```
+let f (x:int)
+    : Lemma
+      (requires …)
+      (ensures …) // does = go here?
+  = // or here? with what indentation?
+  5 // same line as =, or different line?
+```
