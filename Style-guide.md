@@ -168,7 +168,7 @@ match x with
     bar
 ```
 
-- Long let definitions -- where does the `=` go?
+- long let definitions -- where does the `=` go?
 ```
 let f (x:int)
     : Lemma
@@ -177,3 +177,18 @@ let f (x:int)
   = // or here? with what indentation?
   5 // same line as =, or different line?
 ```
+
+- single-line comments
+```
+// Like this?
+let x = 5 // like this?
+let x = 5  // like this?
+```
+or
+```
+(* Like this? *)
+let x = 5 (* like this? *)
+let x = 5  (* like this? *)
+```
+
+- multi-line comments
