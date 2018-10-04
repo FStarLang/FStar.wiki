@@ -1,7 +1,6 @@
 # Debug levels
 
-The `--debug_level` option allows to specify how verbose and which informations should be output when running the FStar compiler.
-The basic levels are *Low*, *Medium*, *High* and *Extreme*.
+The `--debug_level` option allows to specify how verbose and which informations should be output when running the FStar compiler. The basic levels are *Low*, *Medium*, *High* and *Extreme*. This flag only works in conjunction with the `debug module_name` flag.
 
 Aside from this linear hierarchy you can have some more debugging information for some specific part of the compiler using arcane keycode which are found by reading directly in the compiler sources (`sed -e '/Binary/d' -e 's/.*Options.Other "\(\S*\)".*/\1/' <(git grep "Options.Othe") | sort | uniq` kind of does the trick) 
 
