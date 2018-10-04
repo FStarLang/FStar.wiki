@@ -131,3 +131,39 @@ else
 ```
 - how to indent List.map
 - use (abuse?) of `<|` and `|>`
+
+- spaces around operators?
+  - colon:
+    - in parameters: `(x y:list t)` or `(x y: list t)` or `(x y :list t)` or `(x y : list t)`
+    - in return types: `let f (x:int):int` or `let f (x:int) : int` or …
+    - in variable types: `let x:int = …` or `let x : int = …` or …
+    - in record types and datatype declarations
+  - double colon: `x::nil` or `x :: nil`
+
+- type declarations?
+```
+type foo =
+| Foo
+```
+or
+```
+type foo =
+  | Foo
+```
+
+- pattern matching?
+```
+match x with
+| Foo ->
+  foo
+| Bar ->
+  bar
+```
+or
+```
+match x with
+| Foo ->
+    foo
+| Bar ->
+    bar
+```
