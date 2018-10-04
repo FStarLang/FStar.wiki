@@ -151,6 +151,8 @@ type foo =
   | Foo
 ```
 
+- records -- where do the curly braces go?
+
 - pattern matching?
 ```
 match x with
