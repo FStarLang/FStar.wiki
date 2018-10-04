@@ -2,7 +2,7 @@ This wiki page explains how to debug problems in F* itself.
 
 # F# debugger
 
-F* is written in a subset of F#, so you can use a normal F# debugger (e.g. in [VS](https://docs.microsoft.com/en-us/visualstudio/debugger/debugging-f-hash?view=vs-2017), [mono](https://www.mono-project.com/docs/debug+profile/debug/debugger/), [VSCode](https://github.com/ionide/DebugSample), ...).
+F* is written in a subset of F#, so you can use a normal F# debugger (e.g. in [VS](https://docs.microsoft.com/en-us/visualstudio/debugger/debugging-f-hash?view=vs-2017), [mono](https://www.mono-project.com/docs/debug+profile/debug/debugger/), [VSCode](https://github.com/ionide/DebugSample), ...) to debug problems in F* itself.
 
 # Debug output
 
