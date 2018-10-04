@@ -1,6 +1,14 @@
-# Debug levels
+This wiki page explains how to debug problems in F* itself.
 
-The `--debug_level` option allows to specify how verbose and which informations should be output when running the FStar compiler. The basic levels are *Low*, *Medium*, *High* and *Extreme*. This flag only works in conjunction with the `--debug module_name` flag.
+# F# debugger
+
+F* is written in a subset of F#, so you can use a normal F# debugger (e.g. in [VS](https://docs.microsoft.com/en-us/visualstudio/debugger/debugging-f-hash?view=vs-2017), [mono](https://www.mono-project.com/docs/debug+profile/debug/debugger/), [VSCode](https://github.com/ionide/DebugSample), ...).
+
+# Debug output
+
+To turn on F* debug output pass the `--debug module_name` flag.
+
+Additionally, the `--debug_level` option allows to specify how verbose and which informations should be output by F*. The basic levels are *Low*, *Medium*, *High* and *Extreme*.
 
 Aside from this linear hierarchy you can have some more debugging information for some specific part of the compiler using arcane keycode which are found by reading directly in the compiler sources (`sed -e '/Binary/d' -e 's/.*Options.Other "\(\S*\)".*/\1/' <(git grep "Options.Othe") | sort | uniq` kind of does the trick) 
 
