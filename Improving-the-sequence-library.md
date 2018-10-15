@@ -6,3 +6,10 @@ Aymeric:
 - Had to re-do because stuff wasn't in ulib (move FStar.Kremlin.Endianness?)
 - Vale uses nat64 (incompatible with UInt64.t)
 - Manual calls: index/append, index/slice... doesn't seem to trigger well
+
+Chris:
+>  The axiom profiler points to our old friend, `FStar.Seq.Properties.slice_slice`.  @nik and I have looked at `slice_slice` before and it looks completely innocent, but somehow it keeps showing up with enormous terms in a wide variety of situations.  We believe it's not actually an infinite matching loop, but more of a large, yet, bounded matching explosion.  Maybe it's time to figure out once and for all what's going on.
+
+Tahina:
+- Knew about the index_slice pattern with an unguarded forall in the post-condition.
+- Claims that this: https://github.com/FStarLang/FStar/commit/a5df41ce315f0e38569c555c06327f3af577fd9f makes things behave better (but caused regressions, so not merged).
