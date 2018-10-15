@@ -88,6 +88,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Large-scale separate verification & compilation]]
 * [[Roadmap for usable interfaces]]
 * [[Getting better mileage out of Z3]]
+* [[Improving the sequence library]]
 
 #### Tactics proposals
 
