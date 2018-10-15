@@ -17,3 +17,7 @@ Tahina:
 Jonathan:
 - For the SHA algorithms, needed to add (with help from Tahina) these lemmas https://github.com/project-everest/hacl-star/blob/fstar-master/code/hash-new/Hacl.Hash.Lemmas.fst which make a lot of proofs go through more efficiently
 - Note this bit: https://github.com/project-everest/hacl-star/blob/fstar-master/code/hash-new/Hacl.Hash.Core.SHA2.fst#L191 -- I had to call these lemmas myself and don't understand why index_slice didn't trigger properly
+
+Bryan:
+- Better organization and documentation of the sequence libraries (as well as guidance as to what goes in Base vs. Properties).
+- Easier ways to opt into/out of SMT pats?
