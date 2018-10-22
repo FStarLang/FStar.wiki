@@ -138,6 +138,19 @@ else
     - in return types: `let f (x:int):int` or `let f (x:int) : int` or …
     - in variable types: `let x:int = …` or `let x : int = …` or …
     - in record types and datatype declarations
+    - VD: this snippet captures most of the patterns around colon spacing, as currently implemented in the prettyprinter
+```fstar
+let fun_set_equal_elim
+  (#t: Type) (#t': Type) (#p: (t -> GSet.set t' -> Type))
+  (f1: i_restricted_g_t t (fun x -> g: GSet.set t' {p x g}))
+  (f2: i_restricted_g_t t (fun x -> g: GSet.set t' {p x g}))
+  : Lemma (requires (fun_set_equal f1 f2)) (ensures (f1 == f2)) =
+  assert (FunctionalExtensionality.feq_g f1 f2)
+```
+In most cases, the `(x y: list t)` style is used, except for computation types (e.g., `let regions_of_loc (#al: aloc_t) (#c: cls al) (s: loc c) : GTot (Set.set HS.rid)`). 
+
+Refinements are either separated by one space from the type, as shown above, if the type contains spaces, or is attached to the type if it doesn't (e.g., `(r': HS.rid{Set.mem r' r})`). (_My motivation for this is that it seems to strike a good balance between making larger types more readable while not needlessly expanding smaller types._)
+
   - double colon: `x::nil` or `x :: nil`
 
 - type declarations?
@@ -150,6 +163,16 @@ or
 type foo =
   | Foo
 ```
+VD: Inductives are currently formatted like this:
+```fstar
+type pattern =
+  | PAny : pattern
+  | PVar : name: varname -> pattern
+  | PQn : qn: qn -> pattern
+  | PType : pattern
+  | PApp : hd: pattern -> arg: pattern -> pattern
+```
+
 
 - records -- where do the curly braces go?
 
@@ -169,6 +192,7 @@ match x with
 | Bar ->
     bar
 ```
+VD: where the pattern, arrow and branch don't all fit on one line, I'm currently using the first variant, which I think looks neater
 
 - long let definitions -- where does the `=` go?
 ```
