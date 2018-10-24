@@ -73,7 +73,7 @@ let incr = incr_defn
 
 The key idea is that the main spec function `incr` is opaque to Z3, however it is defined in terms of an auxiliary `incr_defn` which is encoded as usual to Z3. Z3 does not have any opportunity, by default, to fire the `incr_defn`, since none of the functions in the implementation or rest of the spec refer to it directly -- they only refer to `incr`, and `incr` is hidden from Z3.
 
-And then when we reveal the `incr` function in the client as usual:
+And then when we reveal the `incr` function in the client as before:
 
 ```
 let test () =
