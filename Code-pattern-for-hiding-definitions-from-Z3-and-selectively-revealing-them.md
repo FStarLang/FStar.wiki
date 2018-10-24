@@ -87,7 +87,7 @@ This pattern gets around the drawbacks of the previous approach at the cost of a
 
 ### Using meta-programming to `reveal`
 
-If you are troubled by some duplication in
+If you are troubled by the verbosity or duplication in
 
 ```
 reveal [delta_only [`%A.incr]] A.incr
