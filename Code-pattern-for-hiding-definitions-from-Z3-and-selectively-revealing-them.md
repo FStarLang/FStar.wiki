@@ -81,7 +81,7 @@ let test () =
   assert (incr 1 == 2)
 ```
 
-But now, Z3 gets to know `incr == incr_defn`, and it can then use the definition of `incr_defn` *but only locally* in the `test` function.
+Z3 gets to know `incr == incr_defn`, and it can then use the definition of `incr_defn` *but only locally* in the `test` function.
 
 This pattern gets around the drawbacks of the previous approach at the cost of an indirection.
 
