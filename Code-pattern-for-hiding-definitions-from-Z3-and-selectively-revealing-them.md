@@ -2,7 +2,7 @@
 
 HACL* and Vale specs are written as `Tot` functions that operate on pure data structures e.g. `FStar.Seq`. The implementation of these specs are stateful functions that operate on `LowStar.Buffer` and provide a postcondition that the buffer contents are consistent with the corresponding `Tot` spec functions.
 
-Currently the implementation file simply `open`s the spec file and then all the spec definitions are then in the Z3 context for the complete implementation module (sometimes the spec files are `friend`ed, but that's irrelevant here).
+Currently the implementation file simply `open`s the spec file and then all the spec definitions are in the Z3 context for the complete implementation module (sometimes the spec files are `friend`ed, but that's irrelevant here).
 
 This situation is much less than ideal:
 
