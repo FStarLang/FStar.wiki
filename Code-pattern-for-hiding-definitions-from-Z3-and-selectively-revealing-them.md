@@ -34,7 +34,7 @@ To hide this definition from Z3, we can slap the `[@"opaque_to_smt"]` attribute 
 let incr (x:nat) :nat = x + 1
 ```
 
-Now suppose a module `B` wants to prove some fact about `A.incr`, by default, the following fails:
+Now suppose a module `B` wants to prove some fact about `A.incr`; by default, the following fails:
 
 ```
 open A
@@ -42,7 +42,7 @@ open A
 let test () = assert (incr 1 == 2)
 ```
 
-Since Z3 does not know the definition of `A.incr`.
+since Z3 does not know the definition of `A.incr`.
 
 To reveal the definition, we can use a library function `reveal` as follows, and then the `assert` in `B` succeeds:
 
@@ -56,11 +56,11 @@ The `reveal` function essentially normalizes the definition of `A.incr` (by unfo
 
 There are a few drawbacks of this pattern to hide the definitions:
 
-* This pattern could be brittle if the implementation needs to reveal a single spec multiple times and prove all those instaces to be equal. Essentially, this pattern reveals the `incr` function as a lambda abstraction to Z3 and so, when revealed multiple times, F* will encode the (same) lambda abstraction multiple times. If lucky, the hash consing in F* will figure that these lambdas are the same, and encode them once. Otherwise it will encode different lambda abstraction every time and then we will be out of luck trying to prove them equal.
+* This pattern could be brittle if the implementation needs to reveal a single spec multiple times and prove all those instances to be equal. Essentially, this pattern reveals the `incr` function as a lambda abstraction to Z3 and so, when revealed multiple times, F* will encode the (same) lambda abstraction multiple times. If lucky, the hash consing in F* will figure that these lambdas are the same, and encode them once. Otherwise it will encode different lambda abstraction every time and then we will be out of luck trying to prove them equal.
 
-* If the spec function is a `let rec` then also this pattern may not work well (since F*'s encoding of inner `let rec` is not precise).
+* If the spec function is a `let rec` then also this pattern may not work well (since F*'s smt encoding of inner `let rec` is not precise).
 
-### Hiding via indirection
+### Hiding via an indirection
 
 To get around the drawbacks of the previous approach, we can introduce an indirection for each spec function:
 
@@ -73,7 +73,7 @@ let incr = incr_defn
 
 The key idea is that the main spec function `incr` is opaque to Z3, however it is defined in terms of an auxiliary `incr_defn` which is encoded as usual to Z3. Z3 does not have any opportunity, by default, to fire the `incr_defn`, since none of the functions in the implementation or rest of the spec refer to it directly -- they only refer to `incr`, and `incr` is hidden from Z3.
 
-And then when we reveal the function in the client:
+And then when we reveal the `incr` function in the client as usual:
 
 ```
 let test () =
@@ -81,7 +81,7 @@ let test () =
   assert (incr 1 == 2)
 ```
 
-Z3 gets to know `incr == incr_defn`, and now it can use the definition of `incr_defn` *but only locally* in the `test` function.
+But now, Z3 gets to know `incr == incr_defn`, and it can then use the definition of `incr_defn` *but only locally* in the `test` function.
 
 This pattern gets around the drawbacks of the previous approach at the cost of an indirection.
 
