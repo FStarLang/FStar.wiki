@@ -100,3 +100,32 @@ For example, we can provide a `reveal` tactic which can be used as:
 ```
 assert (incr == incr_defn) by (reveal incr)
 ```
+
+### Using meta-programming even for specs
+
+Santiago suggests that we can use meta-programming even for specs. For example, we can write a tactic `hide_defn` that elaborates the following spec code:
+
+```
+let incr_defn (x:nat) : nat = x + 1
+%splice[] (hide_defn "incr_defn")
+```
+
+to
+
+```
+[@"opaque_to_smt"]
+let incr = incr_defn
+
+let reveal_incr: unit -> Lemma (incr == incr_defn) = 
+  reveal [delta_only [`%A.incr]] A.incr
+```
+
+So that the clients can now simply call `reveal_incr ()`:
+
+```
+let test () =
+  reveal_incr ();
+  assert (incr 1 == 2)
+```
+
+It makes it easier for the clients (less verbose) at the cost of even the specs depending on the tactics.
