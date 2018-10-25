@@ -25,7 +25,7 @@ val test: x:t -> y:t -> z:t -> Lemma
 let test x y z = cut (trigger z y /\ trigger x (z + y))
 ```
 
-The `SMTPat` annotation in `plus_associative` results in the lemma being instantiated for `x`,`y`, and `z` whenever Z3 creates a term that matches the pattern `(x + y) + z` during proof search.
+The `SMTPat` annotation in `plus_associative` results in the lemma being instantiated for `x`,`y`, and `z` whenever Z3 creates a term that matches the pattern `(x + y) + z` during proof search. Please note that associativity (and commutativity) are known to cause trouble to SMT solvers mixed with non-linear arithmetic; in such cases we advise using our [canonicalization tactics](https://arxiv.org/pdf/1803.06547.pdf).
 
 The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`. Note that [irreducible](https://github.com/FStarLang/FStar/wiki/Qualifiers-for-definitions-and-declarations#irreducible) increases verification performance.
 
