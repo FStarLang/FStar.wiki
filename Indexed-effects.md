@@ -1,3 +1,5 @@
+This proposal was put on hold after trying to implement is a couple of times. A lighter-weight proposal by Danel Ahman is currently under discussion.
+
 # The problem
 
 Computation types in F\* currently must have the from `M t wp`, i.e., an effect label applied to a result type and a wp. 
