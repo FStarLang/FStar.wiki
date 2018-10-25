@@ -152,6 +152,7 @@ In most cases, the `(x y: list t)` style is used, except for computation types (
 Refinements are either separated by one space from the type, as shown above, if the type contains spaces, or is attached to the type if it doesn't (e.g., `(r': HS.rid{Set.mem r' r})`). (_My motivation for this is that it seems to strike a good balance between making larger types more readable while not needlessly expanding smaller types._)
 
   - double colon: `x::nil` or `x :: nil`
+    - _Proposal: Use `x::nil` whenever `x` and `nil` do not contain spaces. And use `SomeConstructor x y :: z` when one of the sides contains spaces._
 
 - type declarations?
 ```
