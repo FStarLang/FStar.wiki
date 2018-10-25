@@ -21,3 +21,10 @@ Jonathan:
 Bryan:
 - Better organization and documentation of the sequence libraries (as well as guidance as to what goes in Base vs. Properties).
 - Easier ways to opt into/out of SMT pats?
+
+Jay:
++ Patterns seem to break badly when combined with arithmetic (for example, see comment on line 48: https://github.com/jaybosamiya/poly1305-equivalence/blob/master/UsefulLemmas.fst#L48)
++ Depending on whether you use `.[]` or `index` (or similarly for update), the patterns sometimes just break, with no clear indication of when/how (I don't have exact examples for this unfortunately).
++ Some lemmas that (imho) should have "obvious" patterns don't (eg: on `append_cons`). Possibly this is to curb explosion, but important to look into to increase productivity.
++ Agree 100% with the ability to opt-in/opt-out for patterns.
++ Having a uniform style for the library (eg: all lemmas start with `lemma_{mostimportantfunc}_`) would be extremely useful for productivity. At the moment, the library is about 1500 LOC, and due to not having some kind of uniform style/documentation, it requires either mentally keeping track of all that exists (with its specific names "was it `append_cons` or was it `lemma_append_cons` or was it `cons_append` or `lemma_cons_append`"), or re-reading the file multiple times. This is more of a styling issue, but it's good to keep in mind when we're working on improving it.
