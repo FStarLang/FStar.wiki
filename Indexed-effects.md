@@ -1,4 +1,4 @@
-This proposal was put on hold after trying to implement is a couple of times. A lighter-weight proposal by Danel Ahman is currently under discussion.
+This proposal was put on hold after trying to implement is a couple of times. A lighter-weight proposal by Danel Ahman is currently under discussion: https://github.com/FStarLang/FStar/issues/1573
 
 # The problem
 
