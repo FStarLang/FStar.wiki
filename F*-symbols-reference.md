@@ -30,7 +30,7 @@ This list is incomplete; you can help by expanding it.
 | `{}`        | refinement annotation on a type |
 |  `,`        | product (tuple) constructor. | 
 |  `*`        | product (tuple) type. ` a * b` is the type of tuples `tuple2 a b`. |
-| ` & `       | dependent tuple type `dtuple2`. [Similar to `sigT` in Coq](https://coq.inria.fr/library/Coq.Init.Specif.html). `x:a & p x` is the type of tuples `dtuple2 a p` |
+| ` & `       | overloaded to construct both dependent and non-dependent tuple types. `t1 & t2` is equivalent to `tuple2 t1 t2` whereas `x:t1 & t2` is `dtuple2 t1 (fun x -> t2)`. See examples/micro-benchmarks/TupleSyntax.fst.               The dependent tuple type is [similar to `sigT` in Coq](https://coq.inria.fr/library/Coq.Init.Specif.html)|
 | `(\|,\|)`   | dependent tuple constructor. |
 
 This list would be best organized by having terse explanations that link to a more complete reference. Currently everything is inline for convenience. When the list is more complete we can reorganize.
