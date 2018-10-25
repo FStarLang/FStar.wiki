@@ -2,7 +2,7 @@ F* completely turns off the SMT solver's fancy quantifier instantiation techniqu
 
 While Z3 can sometimes also heuristically infer patterns, a good rule of thumb is that one shouldn't rely on that and instead provide good patterns for all quantifiers one introduces (or alternatively not use quantifiers and instantiate lemmas manually). You can use `pattern` to provide a pattern to an universal quantifier, and `SMTPat` to turn a top-level `Lemma` into a universally quantified formula that gets added to the proof context with the provided pattern (without `SMTPat` lemmas do not get added to the proof context and have to be called manually).
 
-The following example demonstrates the use of patterns in lemmas and universal quantifiers.
+The following examples demonstrate the use of patterns in lemmas and universal quantifiers.
 
 The proof of the `test` lemma below uses an assumed associativity lemma for the operation
 `(+): t -> t -> t` and the `forall` quantified formula in the pre-condition, stating commutativity of `(+)`.
@@ -39,13 +39,13 @@ QED
 This hints at one possible strategy that Z3 could use to deduce the validity of the lemma.
 
 Multiple patterns can be used as follows:
-```
+```FStar
 forall (a:t) (b:t).{:pattern (a + b); (b + a)} a + b == b + a
 ```
 
 Separating the patterns with a semicolon requires both to match (it's treated as a logical AND). You can instead allow either of the patterns to match (a logical OR) with `\/`. For example, consider this pattern from `FStar.FunctionalExtensionality`:
 
-```
+```FStar
 type gfeq (#a:Type) (#b:Type) (f:gfun a b) (g:gfun a b) =
     (forall x.{:pattern (f x) \/ (g x)} f x == g x)
 ```
