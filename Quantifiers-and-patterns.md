@@ -1,11 +1,13 @@
-Use `SMTPat` and `pattern` for fine control over SMT proof.
+F* completely turns off the SMT solver's fancy quantifier instantiation techniques (like mbqe) because they are not scalable and too unpredictable. Instead, F* relies entirely on [e-matching and quantifier patterns](https://pdfs.semanticscholar.org/4eb2/c5e05ab5c53f20c6050f8252a30cc23561be.pdf). Basically a forall quantifier is instantiated only when its pattern is triggered, which produces a unifier for all its quantified variables.
+
+While Z3 can sometimes also heuristically infer patterns, a good rule of thumb is that one shouldn't rely on that and instead provide good patterns for all quantifiers one introduces (or alternatively not use quantifiers and instantiate lemmas manually). You can use `pattern` to provide a pattern to an universal quantifier, and `SMTPat` to turn a top-level `Lemma` into a universally quantified formula that gets added to the proof context with the provided pattern (without `SMTPat` lemmas do not get added to the proof context and have to be called manually).
 
 The following example demonstrates the use of patterns in lemmas and universal quantifiers.
 
 The proof of the `test` lemma below uses an assumed associativity lemma for the operation
 `(+): t -> t -> t` and the `forall` quantified formula in the pre-condition, stating commutativity of `(+)`.
 
-```F#
+```FStar
 assume type t
 
 assume val (+): t -> t -> t
