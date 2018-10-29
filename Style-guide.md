@@ -119,7 +119,7 @@ val modifies_preserves_liveness
        
 --------------------------
 
-Other things:
+## Other things:
 
 - recommended style for if-then-else:
 
@@ -195,6 +195,8 @@ match x with
     bar
 ```
 VD: where the pattern, arrow and branch don't all fit on one line, I'm currently using the first variant, which I think looks neater
+
+- nested pattern matching: use `begin`/`end` or parens?
 
 - long let definitions -- where does the `=` go?
 ```
