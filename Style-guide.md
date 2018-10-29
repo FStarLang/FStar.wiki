@@ -118,7 +118,7 @@ val modifies_preserves_liveness
         + Alignment is to the start column of the effect label
         + See above for an example
 
-JP: we're generally trying to avoid very long lines (as you correctly pointed out in the guide), but the example consumes a lot of horizontal space: the body of the requires clause is already 18 characters in. Should we consider encouraging people to use a more regular indentation style, i.e. make the body of the requires clause just two more spaces in, i.e. make the loc_disjoint start at 8 characters in? 
+JP: we're generally trying to avoid very long lines (as correctly pointed out in the guide), but the example consumes a lot of horizontal space: the body of the requires clause is already 18 characters in. Should we consider encouraging people to use a more regular indentation style, i.e. make the body of the requires clause just two more spaces in, i.e. make the loc_disjoint start at 8 characters in? 
 
 JP: Note that we could make this example use even less horizontal space by removing the triple-indentation (in favor of single-indentation) but I don't know what is the popular style these days.
 
