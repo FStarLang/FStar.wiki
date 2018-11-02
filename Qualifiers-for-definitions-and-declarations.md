@@ -19,13 +19,15 @@
 * opaque (deprecated ?)
 * default (F# extraction only)
 
+See also [[Custom-attributes]] for a list of custom attributes (e.g. `[@ "c_inline"]`, `[@ "inline_let"]`).
+
 ## assume
 
 **The `assume` qualifier** declares the existence of an element of a particular type. This can be useful for modeling or when declaring the existence of fragments of an incomplete program. 
 
 The general form is 
 
-```
+```FStar
 assume val x: t
 ```
 
@@ -33,13 +35,13 @@ which assumes the existence of an element `x` of the type `t`. Aside from assumi
 
 As a shorthand, one can also write
 
-```
+```FStar
 assume type t
 ```
 
 instead of
 
-```
+```FStar
 assume val t : Type
 ```
 
@@ -47,7 +49,7 @@ In both cases, the binding shall not be followed by a definition (i.e. no `= …
 
 Note that a different use of assume is to introduce an axiom for the SMT :
 
-```F#
+```FStar
 assume MyAxiom : forall x y. x == y ==> y == x
 ```
 
@@ -57,13 +59,13 @@ In that case the name MyAxiom cannot be used in the rest of the program but the 
 
 **The `private` qualifier** states that the name will not be bound outside of the current module. 
 
-```
+```FStar
 module Foo
 private type t = int
 assume val f: t → Tot int
 ```
 
-```
+```FStar
 module Bar
 open Foo
 let g = f 0
@@ -73,17 +75,17 @@ The user, outside of module `Foo`, cannot refer to the type `t`; the type-checke
 
 Note, a common misunderstanding is to use the `private` qualifier to enforce abstraction---use the `abstract` qualifier for that, described next. The `private` qualifier is solely a mechanism to control namespaces. For example, consider:
 
-```
+```FStar
 module A
 let t = 0
 ```
 
-```
+```FStar
 module B
 private let t = true
 ```
 
-```
+```FStar
 module C
 open A
 open B
@@ -95,7 +97,7 @@ let f (x:int) = x + t //the t is resolved to A.t, despite B being opened
 **The `abstract` qualifier**: The qualified name is bound outside the scope of the module, but its definition is hidden. 
 
 As such, given:
-```
+```FStar
 module Foo
 abstract type t = int
 assume val f: t → Tot int
@@ -103,7 +105,7 @@ assume val f: t → Tot int
 
 Another module `Bar` can refer to `Foo.t` but cannot rely on its definition as an `int`.
 
-```
+```FStar
 module Bar
 open Foo
 let g = f 0 //fails to type-check
@@ -112,7 +114,7 @@ let h (x:t) = f x //Bar can refer to Foo.t
 
 In the case of inductively defined types (datatypes), 
 
-```
+```FStar
 module Foo
 abstract type t =
   | A of int
@@ -120,7 +122,7 @@ abstract type t =
 
 When outside of module `Foo`, the definition above is equivalent to:
 
-```
+```FStar
 module Foo
 
 assume type t
@@ -151,7 +153,7 @@ While it is hard to specify precisely when a definition may be unfolded, a usefu
 
 A `unfoldable` definition will be unfolded only if needed for checking that two terms unify or if one is a subtype of another. For example, consider
 
-```
+```FStar
 type nat = x:int{x >= 0}
 let f (x:nat) : int = x
 ```
@@ -171,21 +173,21 @@ A generally useful pattern is to use the `unfold` qualifier when defining a high
 
 For example, to augment a post-condition in a stateful specification with an invariant, one can write:
 
-```
+```FStar
 unfold let with_inv (#a:Type) (inv:heap -> Type0) (post: (h0:heap -> a -> h1:heap -> Type0)) = 
   fun h0 res h1 -> inv h0 /\ inv h1 /\ post h0 res h1
 ```
 
 And then use
 
-```
+```FStar
 x:ref int -> ST unit (requires some_invariant) (ensures (with_inv some_invariant (fun h0 () h1 -> h0[x] = h1[x]))
 ```
 
 ## new
 
 **The `new` qualifier** should rarely be used in a typical user program. The form `assume new type t` introduces a fresh element `t : Type`, distinct from all other types already in scope. In particular, the following `assert`  succeeds if both `t1` and `t2` are marked as `new`:
-```
+```FStar
 assume new type t1
 assume new type t2
 
