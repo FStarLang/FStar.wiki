@@ -209,12 +209,14 @@ F\*'s standard libraries use the `new` qualifier to configure F\* with new type 
 
 ## inline_for_extraction
 
-When applied to a total function, instructs KreMLin extraction (and notably not F# or ML extraction) to substitute calls to this function with the body. The substitution can occur within effectful code, but cannot inline effectful functions.
+Affects both OCaml and KreMLin extraction.
+Its effect is to substitute occurrences of a definition by its body. When applied to stateful functions, F* will take care of introducing intermediate variables to hoist effectful expressions appropriately, and KreMLin will do its best to eliminate unnecessary intermediate variables in the generated C code.
 
 When applied to a function that produces a type, has a similar effect of having KreMLin unfold the type-level function before extraction. This can have the effect of erasing spec-only arguments or revealing a function type, enabling extraction of some types that otherwise appear to be impossible to represent. (See [FStarLang/kremlin#51](https://github.com/FStarLang/kremlin/issues/51) for an example that can be fixed with `inline_for_extraction` with no impact on verification).
 
 This attribute is automatically added to inductive type projectors (eg, `Some?.v`).
 
-## noextract
+## noextract 
 
-Prevent KreMLin from extracting the body of a definition. (See https://github.com/FStarLang/FStar/issues/1221 for a tracking issue for expanding this behavior.)
+Affects only KreMLin extraction, preventing it from extracting the body of a definition. (See https://github.com/FStarLang/FStar/issues/1221 for a tracking issue for expanding this behavior.)
+Beware that misusing `noextract` can break extraction. If you mark a definition as `noextract` and occurrences remain after partial evaluation, the extracted code will have a reference to an undeclared function.
