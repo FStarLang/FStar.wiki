@@ -72,6 +72,20 @@ lfor' : (inv : state -> int -> Type0) (fh : (i:int) -> comp_p unit  (fun h0 -> i
                     (for_elab' inv fh lo hi)) (decreases (hi - lo))
 ```
 
+# From High to Low
+Eventually, given a high-level computation, we want to obtain an _efficient_ low-level computation that refines it. Every high-level computation gives rise to a trivial, low-level computation, by transforming the initial low state to its high-level view, running the high computation, and applying the resulting view to the initial low-level state. This low-level computation has the expected observable behavior, but it's not expressed with the low level DSL, does not uses efficient `Stack` updates and accesses, and does not enjoy a translation to C.
+ 
+```
+let morph (#a:Type) (wp:hwp_mon a) (c:comp_wp a wp) : lcomp_wp a wp c =
+    fun (b1, b2) ->
+      let s1 = b1.(0ul) in
+      let s2 = b2.(0ul) in
+      let (x, (s1', s2')) = run_high c (s1, s2) in
+      b1.(0ul) <- s1';
+      b2.(0ul) <- s2';
+      x
+```
+
 # Typing Inversion Axioms
 
 # Meetings 
