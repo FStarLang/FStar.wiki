@@ -86,6 +86,15 @@ let morph (#a:Type) (wp:hwp_mon a) (c:comp_wp a wp) : lcomp_wp a wp c =
       x
 ```
 
+# Equality on Low computations 
+We say that two low programs are when their wp's are precise, meaning that the fully characterize the result of the computation, and equi-satisfiable:
+
+```
+let lwp_eq #a (wp1:lwp a) (wp2:lwp a) =
+  precise wp1 /\
+  precise wp2 /\
+  (forall ls h0 post. wp1 ls h0 post <==> wp2 ls h0 post)
+```
 
 # Typing Inversion Axioms
 
