@@ -11,6 +11,10 @@ High-level computations are programs written in the state monad, indexed by a  `
 
 ```type comp_wp 'a (wp : hwp_mon 'a) = s0:state -> PURE ('a * state) (wp s0)```
 
+As with the high-level state. we provide a set of low-level combinators. 
+```
+```
+
 We provide a set of high-level combinators and we also define the `High` effect to facilitate coding in the high-level DSL. 
 
 ```
@@ -50,6 +54,23 @@ let lcomp_wp (a:Type) (wp : hwp_mon a) (c : comp_wp a wp) =
                    h' == state_as_lstate h ls s1 /\ x == r )))
 ```
 That is, running the low-level computation on the low state is the same as running the high computation in the high-level view of the low state and then applying the resulting view to the low-level state. 
+
+Again, we provide a set of combinators. 
+```
+lreturn (#a:Type) (x:a) : lcomp_wp a (return_wp x) (return_elab x)
+lbind (#a:Type) (#b:Type)(#wp1: hwp_mon a) (#fwp2 : (a -> hwp_mon b))
+  (#c1:comp_wp a wp1) (#c2:(x:a -> comp_wp b (fwp2 x)))
+  (m: lcomp_wp a wp1 c1) (f: (x:a) -> lcomp_wp b (fwp2 x) (c2 x)) :
+  lcomp_wp b (bind_wp wp1 fwp2) (bind_elab c1 c2)
+lwrite : i:nat{ i < 2 } -> v:mint -> lcomp_wp unit (write_wp i v) (hwrite_elab i v)
+lread : i:nat{ i < 2 } -> lcomp_wp mint (read_wp i) (hread_elab i)
+lfor' : (inv : state -> int -> Type0) (fh : (i:int) -> comp_p unit  (fun h0 -> inv h0 i) (fun h0 _ h1 -> inv h1 (i + 1)))
+              (f : (i:int) -> lcomp unit (fun h0 -> inv h0 i) (fun h0 _ h1 -> inv h1 (i + 1)) (fh i)) 
+              (lo : int) (hi : int{lo <= hi}) :
+         lcomp unit (requires (fun h0 -> inv h0 lo))
+                    (ensures (fun h0 _ h1 -> inv h1 hi))
+                    (for_elab' inv fh lo hi)) (decreases (hi - lo))
+```
 
 # Typing Inversion Axioms
 
