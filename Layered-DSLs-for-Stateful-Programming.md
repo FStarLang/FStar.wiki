@@ -27,6 +27,29 @@ for_elab' (inv : state -> int -> Type) (f : (i:int) -> comp_p unit (requires (fu
 
 
 # Low Level
+At the low-level end we have computations written in the `Stack` effect. The low-level state is the part of memory that corresponds to the high-level view (`type lstate = pointer mint * pointer mint`). Low-level computations are indexed by a high-level computation (and its WP) and their type ensures that they refine the high-level program.  
+
+More specifically, the high-level and low-level state define a _lens_ with the following transformation functions (for which we prove the lens laws): 
+```
+val lstate_as_state : HS.mem -> lstate -> GTot state
+
+val state_as_lstate : h:HS.mem -> ls:lstate{well_formed h ls} -> state -> GTot (h':HS.mem{well_formed h' ls})
+```
+
+The type of low-level computations can then be defined as follows:
+
+```
+let lcomp_wp (a:Type) (wp : hwp_mon a) (c : comp_wp a wp) =
+  ls:lstate ->
+  Stack a
+     (requires (fun h -> well_formed h ls /\ (let s0 = lstate_as_state h ls in wp s0 (fun _ -> True))))
+     (ensures  (fun h r h' ->
+                  well_formed h' ls /\
+                  (let s0 = lstate_as_state h ls in
+                   let (x, s1) = c s0 in
+                   h' == state_as_lstate h ls s1 /\ x == r )))
+```
+That is, running the low-level computation on the low state is the same as running the high computation in the high-level view of the low state and then applying the resulting view to the low-level state. 
 
 # Typing Inversion Axioms
 
