@@ -11,10 +11,6 @@ High-level computations are programs written in the state monad, indexed by a  `
 
 ```type comp_wp 'a (wp : hwp_mon 'a) = s0:state -> PURE ('a * state) (wp s0)```
 
-As with the high-level state. we provide a set of low-level combinators. 
-```
-```
-
 We provide a set of high-level combinators and we also define the `High` effect to facilitate coding in the high-level DSL. 
 
 ```
