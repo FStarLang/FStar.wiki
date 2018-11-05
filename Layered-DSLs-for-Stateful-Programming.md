@@ -94,7 +94,13 @@ let lwp_eq #a (wp1:lwp a) (wp2:lwp a) =
   precise wp1 /\
   precise wp2 /\
   (forall ls h0 post. wp1 ls h0 post <==> wp2 ls h0 post)
+
+let l_eq #a (#wp1:hwp_mon a) (#c1:comp_wp a wp1) (lc1: lcomp_wp a wp1 c1)
+         (#wp2:hwp_mon a) (#c2:comp_wp a wp2) (lc2 : lcomp_wp a wp2 c2) =
+    lwp_eq (as_lwp c1) (as_lwp c2)
 ```
+
+Where `as_lwp` is a coercion from high wp's to low wp's. 
 
 # Typing Inversion Axioms
 
