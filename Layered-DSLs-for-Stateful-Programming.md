@@ -102,14 +102,61 @@ let l_eq #a (#wp1:hwp_mon a) (#c1:comp_wp a wp1) (lc1: lcomp_wp a wp1 c1)
 
 Where `as_lwp` is a coercion from high wp's to low wp's. 
 
+We add the following axiom (TODO revise to ensure consistency). 
+
+```
+assume val l_eq_axiom : (#a:Type) -> (#wp1:hwp_mon a) -> (#c1:comp_wp a wp1) -> (lc1: lcomp_wp a wp1 c1) ->
+                        (#wp2:hwp_mon a) -> (#c2:comp_wp a wp2) -> (lc2 : lcomp_wp a wp2 c2) ->
+                        Lemma (requires (l_eq lc1 lc2)) (ensures (lc1 === lc2))
+```
+
+# Rewrite lemmas 
+Our intention is to provide rewrite lemmas of the following form for each pair of corresponding high/low combinators. 
+
+```morph (return_wp x) (return_elab x) == lreturn x```
+
+We could use such lemmas to rewrite the low-level program `morph c` to the desired efficient low-level program. However, it turns out that this form of equalities does not quite work as the require the inferred wp for the high-level computation to exactly match the first argument of `morph`, which may not always be the case. 
+
+To circumvent that, we state the rewrite lemmas as follows. 
+
+```
+let morph_return #a (wp : hwp_mon a) (c : comp_wp a wp) (x : a) :
+  Lemma
+    (requires (c === return_elab x))
+    (ensures (return_inv c x;
+              morph wp c == lreturn x)) 
+
+let morph_bind #a #b (wp1 : hwp_mon a) (c1 : comp_wp a wp1)
+    (wp2 : a -> hwp_mon b) (c2 : (x:a) -> comp_wp b (wp2 x))
+    (wp : hwp_mon b) (c : comp_wp b wp) :
+  Lemma (requires (c === bind_elab c1 c2))
+        (ensures (morph wp c == lbind (morph wp1 c1) (fun x -> (morph (wp2 x) (c2 x))))) =
+```
+
 # Typing Inversion Axioms
+For the above rules to typecheck we need to know that the type of `morph wp c` is the same with the one of `lbind (morph wp1 c1) (fun x -> (morph (wp2 x) (c2 x)))`. This need not be true in general, however we know that `c === bind_elab c1 c2)` and hence `c` is syntactically the same as `bind_elab c1 c2`. Therefore, its inferred wp has to be stronger than the weakest wp. We internalize this metatheoretical result by adding the following assumptions. 
+
+```
+assume val return_inv (#a:Type) (#wp : hwp_mon a) (c : comp_wp a wp) (x:a): 
+  Lemma (requires (c === return_elab x)) (ensures (subsumes (return_wp x) wp))
+
+assume val write_inv (#wp : hwp_mon unit) (c : comp_wp unit wp) (i:nat) (v:mint) : 
+  Lemma (requires (c === hwrite_elab i v)) (ensures (subsumes (write_wp i v) wp))
+
+assume val bind_inv (#a:Type) (#b:Type) (#f_w : hwp_mon a) (f:comp_wp a f_w) 
+                    (#g_w: a -> hwp_mon b) (g:(x:a) -> comp_wp b (g_w x)) (#wp : hwp_mon b) (c:comp_wp b wp) :
+  Lemma (requires (c === bind_elab f g))
+        (ensures (subsumes (bind_wp f_w g_w) wp))
+```
+etc. 
 
 # Meetings 
 
 # TODOs
 * Generalize the state
 * Tactic rewriting
-
+* `l_eq_axiom` inconsistent? 
+ 
 # Related Work 
 possibly related work includes:
 * qhasm
