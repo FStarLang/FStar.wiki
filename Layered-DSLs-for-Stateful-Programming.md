@@ -147,6 +147,18 @@ assume val bind_inv (#a:Type) (#b:Type) (#f_w : hwp_mon a) (f:comp_wp a f_w)
 etc. 
 
 # Meetings 
+* [10/16] First meeting
+
+* [10/23] 
+  ** high-level overview of where we're going with this project (as requested by Danel, among others)
+
+  ** Rewriting terms with incomplete type information
+
+  ** Review progress since last meeting: equivalence relation of l_eq
+
+* [11/06]
+
+*
 
 # TODOs
 * Generalize the state
