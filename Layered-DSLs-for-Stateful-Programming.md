@@ -5,12 +5,20 @@ The effectful low-level programs operate on the F★'s model of C memory. The hi
 "abstract", purely-functional view of the low-level memory, which is more amenable to formal verification. We can transfer between the two representations of the state using a lens following ideas from biderectional programming.
 
 # High Level
+At the high-level end we have functional programs written in a monadic style, that operate on a specific state representation. Right now the high level state is a pair of machine integers 
+
+
+but we intent to generalize it. 
+
+`type state = mint * mint`
 
 # Low Level
 
 # Meetings 
 
 # TODOs
+* Generalize the state
+* Tactic rewriting
 
 # Related Work 
 possibly related work includes:
