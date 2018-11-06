@@ -159,7 +159,8 @@ etc.
   3. Review progress since last meeting: equivalence relation of l_eq
 
 * [11/06]
-
+  1. Lens typeclass. Q: What do we need to define a generic morph?
+  2. `l_eq_axiom` inconsistent 
 *
 
 # TODOs
