@@ -160,7 +160,7 @@ etc.
 
 * [11/06]
   1. Lens typeclass. Q: What do we need to define a generic morph?
-  2. `l_eq_axiom` inconsistent 
+  2. `l_eq_axiom` inconsistent. Alternative: use equality on reified low computation (functional extensionality)
 *
 
 # TODOs
