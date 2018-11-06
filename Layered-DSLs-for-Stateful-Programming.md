@@ -166,6 +166,7 @@ etc.
 * Generalize the state
 * Tactic rewriting
 * `l_eq_axiom` inconsistent? 
+* Fix `lfor` to use Low★'s `for` combinator
  
 # Related Work 
 possibly related work includes:
