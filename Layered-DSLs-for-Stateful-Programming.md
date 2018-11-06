@@ -107,6 +107,8 @@ assume val l_eq_axiom : (#a:Type) -> (#wp1:hwp_mon a) -> (#c1:comp_wp a wp1) -> 
 ```
 
 # Rewrite lemmas 
+(from Nik's [post](https://everestexpedition.slack.com/archives/CBXNQEDR7/p1539747767000100?thread_ts=1539729855.000100&cid=CBXNQEDR7) on Oct 16th.)
+
 Our intention is to provide rewrite lemmas of the following form for each pair of corresponding high/low combinators. 
 
 ```morph (return_wp x) (return_elab x) == lreturn x```
