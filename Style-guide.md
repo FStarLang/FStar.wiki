@@ -201,6 +201,7 @@ match x with
     bar
 ```
 VD: where the pattern, arrow and branch don't all fit on one line, I'm currently using the first variant, which I think looks neater
+JP: indenting branch bodies at four characters allows putting long "when" clauses at two characters
 
 - nested pattern matching: use `begin`/`end` or parens?
 
