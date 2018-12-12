@@ -8,12 +8,12 @@ We need to be careful about maintaining well-scoped terms in the cache. But we a
 
 Even after that, we can have a sanity check, where if a term `t` finds the cache hit, the free variables of `t` are in the environment.
 
-###Preserving sharing
+### Preserving sharing
 
 The cache hit rate is going to be heavily dependent on the typechecker consciously maintaining sharing of terms. One place where we break it is substitution. For `t[v/x]`, even if `x` is not free in `t`, we currently traverse and output a fresh `t` during the substitution and this breaks sharing.
 
 For this, we can rely on the free variables information at every AST node, that the typechecker already maintains, and not traverse the term if the variable that we are substituting does not appear free in it. We need to benchmark if this is going to be a performance hit.
 
-###Rolling back the cache
+### Rolling back the cache
 
 We need to be careful about caching the results of typechecking paths that are rolled back or discarded during unification. We can maintain the cache along with the Union-Find graph that the unifier maintains and roll it back whenever the UF graph is.
