@@ -2,7 +2,7 @@ Consider a term of the form `f ?u1 ?u2`, and consider the scenario where the uni
 
 This note is about making the typechecker aware of such sharing and memoizing the typechecking results. The basic idea is to maintain a cache in the typechecker that maps physical addresses of the terms to their computed types, and consult it before typechecking the term.
 
-###Scoping issues
+### Scoping issues
 
 We need to be careful about maintaining well-scoped terms in the cache. But we also don't want to cache the whole type environment with each term. So we rely on the locally nameless representation of terms, that the typechecker already maintains, and keep types with the names in the term. That way, the terms can be typechecked independent of the type environment. In the typechecker AST terminology, we already maintain a `sort` field with every `bv` -- we just need to make sure that this is used and populated consistently.
 
