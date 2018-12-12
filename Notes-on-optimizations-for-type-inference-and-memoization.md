@@ -104,6 +104,8 @@ free variables of `e` (which are memoized in the representation of
 `e`, as in F*) are checked to make sure they are included in `G` and
 then `e` is type-checked independently of `G`, with memoization.
 
+See [this page](https://github.com/FStarLang/FStar/wiki/Memoizing-typechecking) for more discussions on memoization.
+
 --------------------------------------------------------------------------------
 
 3. Representation of meta-variables used in unification
