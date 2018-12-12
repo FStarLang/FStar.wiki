@@ -17,3 +17,9 @@ For this, we can rely on the free variables information at every AST node, that 
 ### Rolling back the cache
 
 We need to be careful about caching the results of typechecking paths that are rolled back or discarded during unification. We can maintain the cache along with the Union-Find graph that the unifier maintains and roll it back whenever the UF graph is.
+
+### Second-level cache
+
+We can also implement a second-level cache that maps hash of the term `t` to the tuple (`t`, its type). Once there is a hit in the cache for some term `t'`, we would avoid the possibility of hash-collision by calling checking `eq_term t t'` before taking the type from the cache entry. If it is indeed a successful hit, the entry `(&t', type)` will be promoted to the first-level cache.
+
+To avoid hash computations again and again, we can memoize the hash of the term in the AST node.
