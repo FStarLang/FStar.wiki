@@ -1,6 +1,7 @@
-## A list of hot research topics for Inria, Paris (from fall 2015) ##
+## A list of hot research topics for Inria, Paris (from fall 2018) ##
+http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2018/fstar-topics.pdf
 
-http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2016/fstar.pdf
+# The rest of the document is quite old
 
 ## Mechanized Metatheory in F* ##
 We've done [quite a bit of this already]
