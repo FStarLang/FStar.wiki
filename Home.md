@@ -85,7 +85,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[F* Lean Integration]]
 * [[Style guide]]
 * [[let mutable]]
-* [[Large scale separate verification & compilation]]
+* [Large-scale separate verification & compilation](https://github.com/FStarLang/FStar/wiki/Large-scale-separate-verification-&-compilation)
 * [[Roadmap for usable interfaces]]
 * [[Getting better mileage out of Z3]]
 * [[Improving the sequence library]]
