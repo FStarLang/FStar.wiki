@@ -13,8 +13,8 @@ operations in these effects are assumed to be realized in the target languages.
 The proposal is to provide the following interface for defining new effects :
 ``` F*
 effect MyEffect {
-  spec = (* a monad in DM *) ;
-  repr = (* either a plain monad or a monad in DM *) ;
+  spec = (* a monad (possibly in DM) *) ;
+  repr = (* a monad in (possibly in DM) *) ;
   interpretation = (* a monad morphism from repr to spec *) ;
   actions (* for primitive effects, it would be the same as axioms *)
 }
@@ -29,7 +29,7 @@ type monad = {
 ```
 Among the `spec` and `repr` fields, the following 3 cases are admissible :
 * only providing `spec` : this correspond to a primitive effect (at extraction, it is erased)
-* only providing `repr` : this corresponds to a DMForFree effect, the spec monad and interpretation are generated
+* only providing `repr` : this corresponds to a DMForFree effect, the monad *must* be in the DM fragment, the spec monad and interpretation are generated
 * providing both `repr` and `spec` : the field `interpretation` *must* be provided to relate the runtime semantic to the predicate transformer monad. This last case is an extension of the previous system.
 
 
