@@ -19,26 +19,36 @@ effect MyEffect {
   actions (* for primitive effects, it would be the same as axioms *)
 }
 ```
+
 # Examples
 
 ```fstar
-new_effect {
-  ND
-  with
-  repr = fset; (* finite sets *)
-  ret_repr = singleton;
-  bind_repr = fun m f -> union (map f m);
-  
-  spec = M;
-  ret_spec = retM;
-  bind_spec = bindM;
+effect ND {
+  spec = {
+    (* cont into prop, or should it just be the identity transformer here? *)
+    type = fun a -> (a -> prop) -> prop
+    ret_spec = ret_cont;
+    bind_spec = bind_cont;
+  };
 
-  (* optional *)
-  interpretation = fun m p -> forall_in_set p m; (* GM: Kenji correct me if this is wrong *)
+  repr = {
+    (* finite sets *)
+    type = fset;
+    ret = singleton;
+    bind = fun m f -> union (map f m);
+  };
 
-  choose = fun #a (m1 m2 : a) -> union (singleton m1) (singleton m2);
-  choose_spec = fun #a m1 m2 (p : a -> prop) -> p m1 /\ p m2; (* correct w.r.t interpretation (if present) *)
+  interpretation = fun #a (m : fset a) (p : a -> prop) -> forall_in_set p m; (* GM: Kenji correct me if this is wrong *)
 
-  fail = fun #a -> empty;
-  fail_spec = fun #a (p : a -> prop) -> True; (idem)
+  actions = {
+    choose = {
+      repr = fun #a (m1 m2 : a) -> union (singleton m1) (singleton m2);
+      spec = fun #a m1 m2 (p : a -> prop) -> p m1 /\ p m2; (* correct w.r.t interpretation (if present) *)
+    }
+
+    fail = {
+      repr = fun #a -> empty;
+      spec = fun #a (p : a -> prop) -> True; (idem)
+    }
+  }
 }
