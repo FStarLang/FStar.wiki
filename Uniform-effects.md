@@ -37,7 +37,6 @@ Among the `spec` and `repr` fields, the following 3 cases are admissible :
 ```fstar
 effect PrimitiveST {
   spec = {
-    (* cont into prop, or should it just be the identity transformer here? *)
     type = fun a -> (a -> st -> prop) -> st -> prop
     ret_spec = ....;
     bind_spec = ....;
