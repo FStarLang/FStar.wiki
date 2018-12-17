@@ -38,20 +38,19 @@ Among the `spec` and `repr` fields, the following 3 cases are admissible :
 ```fstar
 effect PrimitiveST {
   spec = {
-    typ = fun a -> (a -> st -> prop) -> st -> prop
-    ret_spec = ....;
-    bind_spec = ....;
+    t = fun a -> (a -> st -> prop) -> st -> prop
+    ret = ....;
+    bind = ....;
   };
 
   (* no repr, no interp *)
 
-  actions = {
-    get = {
-      spec = ....;
-    }
-    put = {
-      spec = ....;
-    }
+  (* actions *)
+  get = {
+    spec = ....;
+  } ;
+  put = {
+    spec = ....;
   }
 }
 ```
