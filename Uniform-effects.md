@@ -33,16 +33,71 @@ type monad = {
 # Examples
 
 ```fstar
+effect PrimitiveST {
+  spec = {
+    (* cont into prop, or should it just be the identity transformer here? *)
+    type = fun a -> (a -> st -> prop) -> st -> prop
+    ret_spec = ....;
+    bind_spec = ....;
+  };
+
+  (* no repr, no interp *)
+
+  actions = {
+    get = {
+      spec = ....;
+    }
+    put = {
+      spec = ....;
+    }
+  }
+}
+```
+
+effect ST4Free {
+  repr = {
+    (* cont into prop, or should it just be the identity transformer here? *)
+    type = fun a -> st -> M (a * st)
+    ret = ....;
+    bind = ....;
+  };
+
+  (* no spec, no interp *)
+
+  actions = {
+    get = {
+      repr = effect PrimitiveST {
+  spec = {
+    (* cont into prop, or should it just be the identity transformer here? *)
+    type = fun a -> (a -> st -> prop) -> st -> prop
+    ret_spec = ....;
+    bind_spec = ....;
+  };
+
+  (* no repr, no interp *)
+
+  actions = {
+    get = {
+      repr = fun s -> (s, s)
+    }
+    put = {
+      repr = fun s _s0 -> ((), s)
+    }
+  }
+}
+
+```
 effect ND {
   spec = {
-    t = fun a -> M a
-    ret = fun #a (x:a) -> x <: t a;
-    bind = fun #a #b m f -> let x : a = m in f x <: t b;
+    (* cont into prop, or should it just be the identity transformer here? *)
+    type = fun a -> (a -> prop) -> prop
+    ret_spec = ret_cont;
+    bind_spec = bind_cont;
   };
 
   repr = {
     (* finite sets *)
-    t = fset;
+    type = fset;
     ret = singleton;
     bind = fun m f -> union (map f m);
   };
@@ -61,3 +116,4 @@ effect ND {
     }
   }
 }
+```
