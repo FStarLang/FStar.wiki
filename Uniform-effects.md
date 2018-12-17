@@ -13,27 +13,36 @@ operations in these effects are assumed to be realized in the target languages.
 The proposal is to provide the following interface for defining new effects :
 ``` F*
 effect MyEffect {
-  spec = (* necessary, a monad in DM *) ;
-  repr = (* optional, provide the runtime implementation *) ;
-  interpretation = (* only necessary if repr is provided *) ;
+  spec = (* a monad in DM *) ;
+  repr = (* either a plain monad or a monad in DM *) ;
+  interpretation = (* only necessary if both repr and spec are provided *) ;
   actions (* for primitive effects, it would be the same as axioms *)
 }
 ```
+where a monad is a record providing the following data
+``` F*
+type monad = { 
+  t : Type -> Type ;
+  ret : #a -> (x:a) -> t a ;
+  bind : #a -> #b -> t a -> (a -> t b) -> t b
+}
+```
+
+
 
 # Examples
 
 ```fstar
 effect ND {
   spec = {
-    (* cont into prop, or should it just be the identity transformer here? *)
-    type = fun a -> (a -> prop) -> prop
-    ret_spec = ret_cont;
-    bind_spec = bind_cont;
+    t = fun a -> M a
+    ret = fun #a (x:a) -> x <: t a;
+    bind = fun #a #b m f -> let x : a = m in f x <: t b;
   };
 
   repr = {
     (* finite sets *)
-    type = fset;
+    t = fset;
     ret = singleton;
     bind = fun m f -> union (map f m);
   };
