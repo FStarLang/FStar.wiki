@@ -14,7 +14,7 @@ The proposal is to provide the following interface for defining new effects :
 ``` F*
 effect MyEffect {
   spec = (* a monad (possibly in DM) *) ;
-  repr = (* a monad in (possibly in DM) *) ;
+  repr = (* a monad (possibly in DM) *) ;
   interpretation = (* a monad morphism from repr to spec *) ;
   actions (* for primitive effects, it would be the same as axioms *)
 }
