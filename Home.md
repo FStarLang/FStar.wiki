@@ -89,6 +89,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Roadmap for usable interfaces]]
 * [[Getting better mileage out of Z3]]
 * [[Improving the sequence library]]
+* [[Uniform effects]]
 
 #### Tactics proposals
 
