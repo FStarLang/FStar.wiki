@@ -33,8 +33,6 @@ Among the `spec` and `repr` fields, the following 3 cases are admissible :
 * providing both `repr` and `spec` : the field `interpretation` *must* be provided to relate the runtime semantic to the predicate transformer monad. This last case is an extension of the previous system.
 
 
-
-
 # Examples
 
 ```fstar
