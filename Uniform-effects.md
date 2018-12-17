@@ -58,20 +58,18 @@ effect PrimitiveST {
 ```fstar
 effect ST4Free {
   repr = {
-    typ = fun a -> st -> M (a * st)
+    t = fun a -> st -> M (a * st)
     ret = ....;
     bind = ....;
   };
 
   (* no spec, no interp *)
 
-  actions = {
-    get = {
-      repr = fun s -> (s, s)
-    }
-    put = {
-      repr = fun s _s0 -> ((), s)
-    }
+  get = {
+    repr = fun s -> (s, s)
+  } ;
+  put = {
+    repr = fun s _s0 -> ((), s)
   }
 }
 ```
@@ -80,30 +78,32 @@ effect ST4Free {
 effect ND {
   spec = {
     (* cont into prop, or should it just be the identity transformer here? *)
-    typ = fun a -> (a -> prop) -> prop
-    ret_spec = ret_cont;
-    bind_spec = bind_cont;
+    t = fun a -> M a
+    ret = fun #a (x:a) -> x <: t a;
+    bind = fun #a #b (m:t a) (f:(a -> t b)) -> let x : a = m in f x <: t b;
   };
 
   repr = {
     (* finite sets *)
-    typ = fset;
+    t = fset;
     ret = singleton;
     bind = fun m f -> union (map f m);
   };
 
   interpretation = fun #a (m : fset a) (p : a -> prop) -> forall_in_set p m; (* GM: Kenji correct me if this is wrong *)
 
-  actions = {
-    choose = {
-      repr = fun #a (m1 m2 : a) -> union (singleton m1) (singleton m2);
-      spec = fun #a m1 m2 (p : a -> prop) -> p m1 /\ p m2; (* correct w.r.t interpretation (if present) *)
-    }
+  (* actions - spec for these could be derived from 'interpretation'   *)
+  (*           but it may be useful to have the possibility to provide *)
+  (*           them explicitly, for instance if 'interpretation' does  *)
+  (*           not compute. *)
+  choose = {
+    repr = fun #a (m1 m2 : a) -> union (singleton m1) (singleton m2);
+    spec = fun #a m1 m2 (p : a -> prop) -> p m1 /\ p m2; (* correct w.r.t interpretation (if present) *)
+  };
 
-    fail = {
-      repr = fun #a -> empty;
-      spec = fun #a (p : a -> prop) -> True; (idem)
-    }
+  fail = {
+    repr = fun #a -> empty;
+    spec = fun #a (p : a -> prop) -> True; (idem)
   }
 }
 ```
