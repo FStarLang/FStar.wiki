@@ -114,10 +114,9 @@ effect ND {
 open FStar.WellFounded
 open FStar.List.Tot
 
-(*** Monad IO *)
+(* Monad IO *)
 type out
 type input
-
 
 noeq
 type io (a:Type) =
@@ -133,11 +132,7 @@ let rec bind_io #a #b (m : io a) (f : a -> io b) : io b =
   | In g -> In (fun i -> axiom1 g i ; bind_io (g i) f)
 
 
-
-
-
-
-(*** Log transformer (DM) *)
+(* Log transformer (DM) *)
 type log (a:Type) = unit -> M (list out * a)
 
 let ret_log #a (x:a) : log a =
@@ -149,7 +144,7 @@ let bind_log #a #b (m : log a) (f : a -> log b) : log b =
   let (os', y) = f x () in
   (os @ os', y)
 
-(** θ : IO -> LogT (Cont_Type)*)
+(* θ : IO -> LogT (Cont_Type)*)
 let rec interpretation #a (m : io a) () (p : list out * a -> Type) : Tot Type (decreases m) =
   match m with
   | IORet x -> p ([], x)
@@ -157,10 +152,7 @@ let rec interpretation #a (m : io a) () (p : list out * a -> Type) : Tot Type (d
   | In g -> forall (i : input). (axiom1 g i ; interpretation (g i) () p)
 
 
-
-
-
-(*** Actions and spec *)
+(* Actions and spec *)
 open FStar.Tactics
 let tau () = compute (); trefl ()
 
@@ -176,26 +168,19 @@ let write (o : out) : io unit = Out o (IORet ())
 let write_spec o = interpretation (write o)
 
 
-
-
-
-(** Proposal for effect introduction *)
+(* Proposal for effect introduction *)
 effect IO {
 
-  (** Underlying computational monad *)
-  repr = io ;
-  ret_repr = ret_io ;
-  bind_repr = bind_io ;
+  (* Underlying computational monad *)
+  repr = { t = io ; ret = ret_io ; bind = bind_io } ;
 
-  (** DM monad providing the monad transformer *)
-  spec = log ;
-  ret_spec = ret_log ;
-  bind_spec = bind_log ;
+  (* DM monad providing the monad transformer *)
+  spec = { t = log ; ret = ret_log ; bind = bind_log } ;
 
-  (** Monad morphism repr -> spec *)
+  (* Monad morphism repr -> spec *)
   interpretation = interpretation;
 
-  (** Actions to be available on the Dijkstra monad *)
+  (* Actions to be available on the Dijkstra monad *)
   read = read ;
   write = write
 }
