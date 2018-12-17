@@ -21,7 +21,7 @@ effect MyEffect {
 ```
 # Examples
 
-```
+```fstar
 new_effect {
   ND
   with
