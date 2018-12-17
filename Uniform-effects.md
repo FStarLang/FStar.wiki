@@ -78,7 +78,7 @@ effect ST4Free {
 effect ND {
   spec = {
     (* cont into prop, or should it just be the identity transformer here? *)
-    t = fun a -> M a
+    t = fun a -> (unit -> M a) // TODO: update the rest
     ret = fun #a (x:a) -> x <: t a;
     bind = fun #a #b (m:t a) (f:(a -> t b)) -> let x : a = m in f x <: t b;
   };
