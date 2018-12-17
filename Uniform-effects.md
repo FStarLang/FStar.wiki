@@ -15,7 +15,7 @@ The proposal is to provide the following interface for defining new effects :
 effect MyEffect {
   spec = (* a monad in DM *) ;
   repr = (* either a plain monad or a monad in DM *) ;
-  interpretation = (* only necessary if both repr and spec are provided *) ;
+  interpretation = (* a monad morphism from repr to spec *) ;
   actions (* for primitive effects, it would be the same as axioms *)
 }
 ```
@@ -27,7 +27,10 @@ type monad = {
   bind : #a -> #b -> t a -> (a -> t b) -> t b
 }
 ```
-
+Among the `spec` and `repr` fields, the following 3 cases are admissible :
+* only providing `spec` : this correspond to a primitive effect (at extraction, it is erased)
+* only providing `repr` : this corresponds to a DMForFree effect, the spec monad and interpretation are generated
+* providing both `repr` and `spec` : the field `interpretation` has to be provided to relate the runtime semantic to the predicate transformer monad
 
 
 # Examples
