@@ -30,8 +30,7 @@ type monad = {
 Among the `spec` and `repr` fields, the following 3 cases are admissible :
 * only providing `spec` : this correspond to a primitive effect (at extraction, it is erased)
 * only providing `repr` : this corresponds to a DMForFree effect, the spec monad and interpretation are generated
-* providing both `repr` and `spec` : the field `interpretation` has to be provided to relate the runtime semantic to the predicate transformer monad
-
+* providing both `repr` and `spec` : the field `interpretation` has to be provided to relate the runtime semantic to the predicate transformer monad. This last case is an extension of the previous system.
 
 # Examples
 
@@ -109,4 +108,96 @@ effect ND {
     }
   }
 }
+```
+
+```F*
+open FStar.WellFounded
+open FStar.List.Tot
+
+(*** Monad IO *)
+type out
+type input
+
+
+noeq
+type io (a:Type) =
+  | IORet : a -> io a
+  | Out : out -> io a -> io a
+  | In : (input -> io a) -> io a
+
+let ret_io #a (x:a) : io a= IORet x
+let rec bind_io #a #b (m : io a) (f : a -> io b) : io b =
+  match m with
+  | IORet x -> f x
+  | Out o m -> Out o (bind_io m f)
+  | In g -> In (fun i -> axiom1 g i ; bind_io (g i) f)
+
+
+
+
+
+
+(*** Log transformer (DM) *)
+type log (a:Type) = unit -> M (list out * a)
+
+let ret_log #a (x:a) : log a =
+  fun () -> ([], x)
+
+let bind_log #a #b (m : log a) (f : a -> log b) : log b =
+  fun () ->
+  let (os, x) = m () in
+  let (os', y) = f x () in
+  (os @ os', y)
+
+(** θ : IO -> LogT (Cont_Type)*)
+let rec interpretation #a (m : io a) () (p : list out * a -> Type) : Tot Type (decreases m) =
+  match m with
+  | IORet x -> p ([], x)
+  | Out o m -> interpretation m () (fun (os, x) -> p (o :: os, x))
+  | In g -> forall (i : input). (axiom1 g i ; interpretation (g i) () p)
+
+
+
+
+
+(*** Actions and spec *)
+open FStar.Tactics
+let tau () = compute (); trefl ()
+
+
+let read () : io input = In IORet
+
+[@(postprocess_with tau)]
+let read_spec () = interpretation (read ())
+
+let write (o : out) : io unit = Out o (IORet ())
+
+[@(postprocess_with tau)]
+let write_spec o = interpretation (write o)
+
+
+
+
+
+(** Proposal for effect introduction *)
+effect IO {
+
+  (** Underlying computational monad *)
+  repr = io ;
+  ret_repr = ret_io ;
+  bind_repr = bind_io ;
+
+  (** DM monad providing the monad transformer *)
+  spec = log ;
+  ret_spec = ret_log ;
+  bind_spec = bind_log ;
+
+  (** Monad morphism repr -> spec *)
+  interpretation = interpretation;
+
+  (** Actions to be available on the Dijkstra monad *)
+  read = read ;
+  write = write
+}
+
 ```
