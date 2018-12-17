@@ -37,7 +37,7 @@ Among the `spec` and `repr` fields, the following 3 cases are admissible :
 ```fstar
 effect PrimitiveST {
   spec = {
-    type = fun a -> (a -> st -> prop) -> st -> prop
+    typ = fun a -> (a -> st -> prop) -> st -> prop
     ret_spec = ....;
     bind_spec = ....;
   };
@@ -58,8 +58,7 @@ effect PrimitiveST {
 ```fstar
 effect ST4Free {
   repr = {
-    (* cont into prop, or should it just be the identity transformer here? *)
-    type = fun a -> st -> M (a * st)
+    typ = fun a -> st -> M (a * st)
     ret = ....;
     bind = ....;
   };
@@ -81,14 +80,14 @@ effect ST4Free {
 effect ND {
   spec = {
     (* cont into prop, or should it just be the identity transformer here? *)
-    type = fun a -> (a -> prop) -> prop
+    typ = fun a -> (a -> prop) -> prop
     ret_spec = ret_cont;
     bind_spec = bind_cont;
   };
 
   repr = {
     (* finite sets *)
-    type = fset;
+    typ = fset;
     ret = singleton;
     bind = fun m f -> union (map f m);
   };
