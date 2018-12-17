@@ -54,6 +54,7 @@ effect PrimitiveST {
 }
 ```
 
+```fstar
 effect ST4Free {
   repr = {
     (* cont into prop, or should it just be the identity transformer here? *)
@@ -66,18 +67,6 @@ effect ST4Free {
 
   actions = {
     get = {
-      repr = effect PrimitiveST {
-  spec = {
-    (* cont into prop, or should it just be the identity transformer here? *)
-    type = fun a -> (a -> st -> prop) -> st -> prop
-    ret_spec = ....;
-    bind_spec = ....;
-  };
-
-  (* no repr, no interp *)
-
-  actions = {
-    get = {
       repr = fun s -> (s, s)
     }
     put = {
@@ -85,8 +74,9 @@ effect ST4Free {
     }
   }
 }
-
 ```
+
+```fstar
 effect ND {
   spec = {
     (* cont into prop, or should it just be the identity transformer here? *)
