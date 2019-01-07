@@ -46,3 +46,4 @@
 
 * fstarlib vs fstartaclib packaging
 * More incrementality/parallelism in building OCaml
+* Fine-grained statistics on time spent in the typechecker, time spent in Z3, etc. to identify performance regressions
