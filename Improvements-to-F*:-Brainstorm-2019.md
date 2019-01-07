@@ -33,6 +33,7 @@
 * How to make Meta-F* more suitable for routine use and small scale proofs?
    + Solve the context pollution problem for FStar.Tactics
    + See https://github.com/FStarLang/FStar/issues/1419
+   + Even simply uses of apply tactics can be very painful
    + ... ?
 
 # IDE
