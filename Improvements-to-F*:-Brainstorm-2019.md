@@ -11,7 +11,7 @@
 # Proof stability / Proof engineering
 
 * Context pollution
-   + Using Aseem's opaqueness recipes (pointer?)
+   + Using Aseem's opaqueness recipes (e.g. Style 2, hiding via indirection, from [this](https://github.com/FStarLang/FStar/wiki/Code-pattern-for-hiding-definitions-from-Z3-and-selectively-revealing-them) note is already implemented in EverCrypt)
    + Canaries: Simple proofs from Sequences, Buffers, Modifies, etc. attempted in larger proof contexts
 
 * Interacting with top-level proofs are much easier than with proofs in some nested scope
