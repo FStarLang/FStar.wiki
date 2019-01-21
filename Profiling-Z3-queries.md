@@ -18,6 +18,14 @@ fstar --z3refresh --log_queries --print_z3_statistics \
 
 The `smt2` files produced by a run with `--use_hints` should be smaller, as F* can rely on the hints to prune the context.
 
+### Which options to use
+
+As of 20190121, the following options are passed by F\* to Z3 when starting it. In order to get meaningful profiling results, you *MUST* pass these options to Z3.
+
+```
+ smt.case_split=3 smt.relevancy=2 model=true auto_config=false
+```
+
 ### Interpreting the results
 
 - Note the difference in verification time per query based on whether or not hint successfully replays.
