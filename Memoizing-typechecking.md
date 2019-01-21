@@ -23,3 +23,23 @@ We need to be careful about caching the results of typechecking paths that are r
 We can also implement a second-level cache that maps hash of the term `e` to the tuple (`e`, `t`), where `t` is its type. Once there is a hit in the cache for some term `e'`, we would avoid the possibility of hash-collision by checking `eq_term e e'` before taking the type `t` from the cache entry. If it is indeed a successful hit, the entry `(&e', t)` will be promoted to the first-level cache.
 
 To avoid hash computations again and again, we can memoize the hash of the term in the AST node.
+
+### Some initial attempts and discussions, 21st Jan. 2019
+
+`_memo_tc` branch contains code for _second level cache_, which maintains a table of term hashes and their computed type. In case there is a hit in the table, it confirms that the terms are indeed same using `eq_tm`. For hashing, it is currently using the generic hash functions from OCaml and F#.
+
+One issue with using physical addresses is that they can change with GC.
+
+Another issue with using the caches in the first phase is that implicit resolution does not play nice. E.g.
+
+```
+module T
+
+let id #a (x:a) = x
+
+let ff (g : int -> int) (h : unit -> unit) = 42
+
+let _ = ff id id  //each id is elaborated differently in the first phase, so just caching id is not good
+```
+
+So may be we should use the caches in second phase only?
