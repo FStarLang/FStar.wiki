@@ -1,4 +1,6 @@
-(Page in construction)
+(Page under construction)
+
+https://arxiv.org/abs/1803.06547
 
 (`tau` represents a metaprogram throughout this document)
 
