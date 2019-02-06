@@ -31,6 +31,8 @@ The `smt2` files produced by a run with `--use_hints` should be smaller, as F* c
   z3 smt.qi.profile=true b.smt2 > b.prof 2>&1
   qprofdiff -si a.prof b.prof
   ```
+
+  A script that helps make this easier can be found [here](https://github.com/jaybosamiya/dotfiles/blob/master/random-localbin-scripts/.local/bin/fstar-profile-queries).
 - More thorough profiling can be achieved using the [Z3 Axiom profiler](https://bitbucket.org/viperproject/axiom-profiler). 
 
   To produce an execution trace, run:
