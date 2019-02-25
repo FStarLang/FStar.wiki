@@ -104,11 +104,13 @@ val modifies_preserves_liveness
       (#pre: Preorder.preorder t)
       (r: HS.mreference t pre)
     : Lemma
-      (requires (modifies (loc_union s1 s2) h h' /\
-                 loc_disjoint s1 (loc_mreference r) /\
-                 loc_includes (address_liveness_insensitive_locs c) s2 /\
-                 h `HS.contains` r))
-      (ensures (h' `HS.contains` r))
+      (requires 
+        modifies (loc_union s1 s2) h h' /\
+        loc_disjoint s1 (loc_mreference r) /\
+        loc_includes (address_liveness_insensitive_locs c) s2 /\
+        h `HS.contains` r)
+      (ensures 
+        h' `HS.contains` r)
 ```
 
    * Computation types:
@@ -118,12 +120,15 @@ val modifies_preserves_liveness
         + Alignment is to the start column of the effect label
         + See above for an example
 
-JP: we're generally trying to avoid very long lines (as correctly pointed out in the guide), but the example consumes a lot of horizontal space: the body of the requires clause is already 18 characters in. Should we consider encouraging people to use a more regular indentation style, i.e. make the body of the requires clause just two more spaces in, i.e. make the loc_disjoint start at 8 characters in? 
-
 JP: Note that we could make this example use even less horizontal space by removing the triple-indentation (in favor of single-indentation) but I don't know what is the popular style these days.
 
-       
---------------------------
+ 
+## Formatting logical formulae
+
+- End the line with a formula connective (typically `/\` or `==>`)
+- For numeric ranges, prefer semi-open intervals (closed lower bound, open upper bound)
+- When writing numeric ranges, stick to the use of one form of inequality, i.e., prefer `0 <= i /\ i < len` with the `i` sandwiched between its bounds. The alternative `len > i /\ 0 <= i` is much harder to read. The same applies to the Boolean variants of these ranges, i.e., prefer `0 <= i && i < len`.
+- Prefer one conjunct per line, except when there's an obvious reason to prefer having more than one conjunct on the line, e.g., a numeric range like `0 <= i /\ i < len` is good to keep on a single line.
 
 ## Other things:
 
