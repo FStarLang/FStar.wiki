@@ -99,7 +99,7 @@ val modifies_preserves_liveness
       (#aloc: aloc_t)
       (#c: cls aloc)
       (s1 s2: loc c)
-      (h h' : HS.mem)
+      (h h': HS.mem)
       (#t: Type)
       (#pre: Preorder.preorder t)
       (r: HS.mreference t pre)
