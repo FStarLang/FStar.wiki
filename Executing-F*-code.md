@@ -1,3 +1,5 @@
+(This page it slightly outdated. It should also mention the possibility to generate: [C](https://github.com/FStarLang/kremlin), [WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064), and even [ASM](https://github.com/project-everest/vale) code.)
+
 By default F* only verifies the input code, it does not compile or execute it.
 To execute F* code one needs to translate it to either OCaml or F\#, using 
 F\*'s code extraction facility---this is invoked using the command line
