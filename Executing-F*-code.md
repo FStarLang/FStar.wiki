@@ -1,9 +1,11 @@
-(This page should also mention the possibility to generate: [C](https://github.com/FStarLang/kremlin), [WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064), and even [ASM](https://github.com/project-everest/vale) code.)
-
 By default F* only verifies the input code, it does not compile or execute it.
 To execute F* code one needs to translate for instance to OCaml or F\#, using 
 F\*'s code extraction facility---this is invoked using the command line
-argument `--codegen OCaml` or `--codegen FSharp`.
+argument `--codegen OCaml` or `--codegen FSharp`. F* can also generate 
+[C](https://github.com/FStarLang/kremlin),
+[WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064), or
+even [ASM](https://github.com/project-everest/vale) code,
+but that is not discussed here.
 
 The OCaml extractor will produce `<ModuleName>.ml` files for each F*
 module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These files will be located in the directory specified with `--out`; if no output directory is specified, the files are written out in the current directory.
