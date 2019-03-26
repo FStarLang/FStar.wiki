@@ -20,7 +20,7 @@ link it with the support library.
 
 This also means that some modules (e.g. `FStar.List`) should not be extracted (because we provide an optimized implementation written in ML that uses, say, `Batteries`). For that purpose, a `--no-codegen FStar.List` flag should be passed when extracting.
 
-To simplify things, a generic Makefile is provided in `ulib/ml/Makefile.include`; it provides a pre-set invocation of `fstar` where all the `--no-codegen` flags have been added. Furthermore, to speed up build times,  `make -C ulib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts, rather than copying `ml` files. The `examples/hello` directory provides an example.
+To simplify things, a generic Makefile is provided in `ulib/ml/Makefile.include`; it provides a pre-set invocation of F* where all the `--no-codegen` flags have been added. Furthermore, to speed up build times,  `make -C ulib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts, rather than copying `ml` files. The `examples/hello` directory provides an example.
 
 Several examples of how this process works can be found in the repository. *Reminder*: run `make -C ulib/ml` before proceeding to the following examples.
 
