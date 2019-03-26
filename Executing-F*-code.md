@@ -13,9 +13,10 @@ module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These f
 The extracted code often relies on a support library, providing, for
 example, implementations of various primitive functions provided by
 F\*'s standard library.  The sources for this support library are in
-`ulib/fs` (for F\#) and `ulib/ml` (for OCaml).  To compile the code
-further and obtain an executable, you will need to link the extracted
-code with the support library. To build the support library, run `make -C ulib/ml` in the `FStar` directory.
+`ulib/fs` (for F\#) and `ulib/ml` (for OCaml).  To build the support
+library, run `make -C ulib/ml` in the `FStar` directory. To compile the
+extracted code further and obtain an executable, you will need to link
+the extracted code with the support library.
 
 This also means that some modules (e.g. `FStar.List`) should not be extracted (because we provide an optimized implementation written in ML that uses, say, `Batteries`). For that purpose, a `--no-codegen FStar.List` flag should be passed when extracting.
 
