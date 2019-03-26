@@ -19,7 +19,7 @@ This also means that some modules (e.g. `FStar.List`) should not be extracted (b
 
 To simplify things, a generic Makefile is provided in `ulib/ml/Makefile.include`; it provides a pre-set invocation of `fstar` where all the `--no-codegen` flags have been added. Furthermore, to speed up build times,  `make -C ulib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts, rather than copying `ml` files. The `examples/hello` directory provides an example.
 
-Several examples of how this process works can be found in the repository. 
+Several examples of how this process works can be found in the repository. Reminder: run `make -C ulib/ml` before proceeding to the following examples.
 
   * `examples/hello` provides `hello.fst` and a `Makefile` that
     compiles and executes a hello world program in both F\# and OCaml.
