@@ -4,7 +4,8 @@
    are triples of `(file, start_pos, end_pos)`, and each `pos` is a
    pair of a `(line, col)`. In what follows, I'll just forget about
    this structure and just use ranges of the form `(d,u)`, where `d`
-   is a def range and `u` is a use range.
+   is a def range and `u` is a use range, both represented by single
+   integers throughout this document.
 
 2. Ranges produced by the parser and tosyntax
 
