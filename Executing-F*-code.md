@@ -21,7 +21,7 @@ module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These f
 The extracted code often relies on a support library, providing, for
 example, implementations of various primitive functions provided by
 F\*'s standard library.  The sources for this support library are in
-`ulib/fs` (for F\#) and `ulib/ml` (for OCaml).  To build the support
+`ulib/ml` (for OCaml) and `ulib/fs` (for F\#). To build the support
 library for OCaml, run `make -C ulib/ml` in the F* directory. To compile
 the extracted code further and obtain an executable, you will need to
 link it with the support library.
@@ -30,10 +30,18 @@ This also means that some modules (e.g. `FStar.List`) should not be extracted (b
 
 To simplify things, a generic Makefile is provided in `ulib/ml/Makefile.include`; it provides a pre-set invocation of F* where all the `--no-codegen` flags have been added. Furthermore, to speed up build times,  `make -C ulib/ml` now builds a `.cmxa` file in addition to the individual `.cmx` files. You may want to link against that to simplify your build scripts, rather than copying `ml` files. The `examples/hello` directory provides an example.
 
-Several examples of how this process works can be found in the repository. *Reminder*: run `make -C ulib/ml` before proceeding to the following examples.
+Several examples of how this process works can be found in the repository.
+*Reminder*: run `make -C ulib/ml` before proceeding to any of the OCaml extraction examples.
 
   * `examples/hello` provides `hello.fst` and a `Makefile` that
-    compiles and executes a hello world program in both F\# and OCaml.
+    compiles and executes a hello world program in OCaml. You can
+    try that out via:
+
+        $ make -C examples/hello ocaml
+
+    (There is also an attempt to extract this to F# and run it,
+     but it [doesn't currently work](https://github.com/FStarLang/FStar/issues/1087).)
+
   * `doc/tutorial/code/exercises` provides `ex1a-safe-read-write.fst`
     (a simplistic example of access control on files) and
     `Makefile`. The build target `acls-fs.exe` compiles and runs the
