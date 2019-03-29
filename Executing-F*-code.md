@@ -6,6 +6,11 @@ argument `--codegen OCaml` or `--codegen FSharp`. F* can also generate
 [WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064), or
 even [ASM](https://github.com/project-everest/vale) code,
 but that is not discussed here.
+Also since F# extraction is plagued by some bugs
+(eg. [#1096](https://github.com/FStarLang/FStar/issues/1096),
+[#1087](https://github.com/FStarLang/FStar/issues/1087) and
+[more](https://github.com/FStarLang/FStar/issues?q=is%3Aopen+is%3Aissue+label%3Aarea%2Ffsharp-vs-ocaml+label%3Acomponent%2Fextraction)),
+the rest of this page is really only about OCaml extraction.
 
 The OCaml extractor will produce `<ModuleName>.ml` files for each F*
 module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These files will be located in the directory specified with `--out`; if no output directory is specified, the files are written out in the current directory.
