@@ -59,8 +59,10 @@ Several examples of how this process works can be found in the repository.
   * `src/ocaml-output` provides a `Makefile` which we use to
     bootstrap the F\* compiler in OCaml.
 
+<!-- this seems obsolete, add it back if any of this is working
   * `src/Makefile` provides a make target `boot-fsharp` which we use
     to bootstrap the F\* compiler in F\#. See [[Bootstrap-process-of-F★-(the-gory-details)]].
+-->
 
 <!-- This was dropped when switching to universes:
 https://github.com/FStarLang/FStar/issues/827
