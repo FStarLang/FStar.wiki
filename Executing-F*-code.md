@@ -51,8 +51,11 @@ Several examples of how this process works can be found in the repository.
 
   * `examples/crypto` provides `RPC.fst` and `CntProtocol.fst` and a `Makefile` with the
     `rpc-test` and `cnt-test` targets providing a way to run a small, verified example
-     of remote procedure calls in OCaml (while linking with OpenSSL).
+     of remote procedure calls in OCaml (while linking with OpenSSL). This example
+     relies on `ucontrib/Platform/ml` which only works with OCaml 4.05.
 
+        $ opam switch 4.05.0
+        $ eval $(opam env)
         $ make -C examples/crypto rpc-test
         $ make -C examples/crypto cnt-test
 
