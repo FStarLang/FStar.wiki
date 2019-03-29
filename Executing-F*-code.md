@@ -42,10 +42,12 @@ Several examples of how this process works can be found in the repository.
     (There is also an attempt to extract this to F# and run it,
      but it [doesn't currently work](https://github.com/FStarLang/FStar/issues/1087).)
 
-  * `doc/tutorial/code/exercises` provides `ex1a-safe-read-write.fst`
-    (a simplistic example of access control on files) and
-    `Makefile`. The build target `Ex01a-ocaml` illustrates a way to
-    compile and run in OCaml.
+  * `doc/tutorial/code/exercises` provides
+    a simplistic example of access control on files in `Ex1a.fst`
+    The make target `Ex01a-ocaml` illustrates how to extract this
+    to OCaml and run it:
+
+        $ make -C doc/tutorial/code/exercises Ex01a-ocaml
 
   * `examples/crypto` provides `rpc.fst` and a `Makefile` with the
     `rpc-ml` target providing a way to run a small, verified example
