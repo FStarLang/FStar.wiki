@@ -1,11 +1,12 @@
 By default F* only verifies the input code, it does not compile or execute it.
 To execute F* code one needs to translate for instance to OCaml or F\#, using 
 F\*'s code extraction facility---this is invoked using the command line
-argument `--codegen OCaml` or `--codegen FSharp`. F* can also generate 
-[C](https://github.com/FStarLang/kremlin),
-[WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064), or
-even [ASM](https://github.com/project-everest/vale) code,
-but that is not discussed here.
+argument `--codegen OCaml` or `--codegen FSharp`. Code written in a
+C-like shalowly embedded DSL can be extracted to [C](https://github.com/FStarLang/kremlin)
+or [WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064),
+and code written in an ASM-like deeply embedded DSL can be extracted
+to [ASM](https://github.com/project-everest/vale) code,
+but none of that is not discussed on this page.
 Also since F# extraction is plagued by some bugs
 (eg. [#1096](https://github.com/FStarLang/FStar/issues/1096),
 [#1087](https://github.com/FStarLang/FStar/issues/1087) and
