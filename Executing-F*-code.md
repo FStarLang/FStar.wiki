@@ -59,6 +59,9 @@ Several examples of how this process works can be found in the repository.
         $ make -C examples/crypto rpc-test
         $ make -C examples/crypto cnt-test
 
+     If the last commands fail because of errors in `ucontrib/CoreCrypto/ml` then read the
+     `INSTALL.md` file there on how to install dependencies like OpenSSL on various platforms.
+
   * `src/ocaml-output` provides a `Makefile` which we use to
     bootstrap the F\* compiler in OCaml.
 
