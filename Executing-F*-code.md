@@ -49,18 +49,27 @@ Several examples of how this process works can be found in the repository.
 
         $ make -C doc/tutorial/code/exercises Ex01a-ocaml
 
-  * `examples/crypto` provides `rpc.fst` and a `Makefile` with the
-    `rpc-ml` target providing a way to run a small, verified example
-    of remote procedure calls in OCaml (while linking with OpenSSL).
+  * `examples/crypto` provides `RPC.fst` and `CntProtocol.fst` and a `Makefile` with the
+    `rpc-test` and `cnt-test` targets providing a way to run a small, verified example
+     of remote procedure calls in OCaml (while linking with OpenSSL).
+
+        $ make -C examples/crypto rpc-test
+        $ make -C examples/crypto cnt-test
+
   * `src/ocaml-output` provides a `Makefile` which we use to
-    bootstrap the F\* compiler in OCaml. 
+    bootstrap the F\* compiler in OCaml.
+
   * `src/Makefile` provides a make target `boot-fsharp` which we use
     to bootstrap the F\* compiler in F\#. See [[Bootstrap-process-of-F★-(the-gory-details)]].
+
+<!-- This was dropped when switching to universes:
+https://github.com/FStarLang/FStar/issues/827
   * `examples/wysteria/Makefile` contains make targets for extracting
     and compiling Wysteria code. Target `codegen` generates code with
     some admitted interfaces (`lib/ordset.fsi`, `lib/ordmap.fsi`, and
     `ffi.fsi`) and target `ocaml` compiles the extracted code
     providing concrete implementations of those interfaces.
+-->
 
 **Advanced**:
 
