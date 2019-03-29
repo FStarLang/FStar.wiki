@@ -44,10 +44,9 @@ Several examples of how this process works can be found in the repository.
 
   * `doc/tutorial/code/exercises` provides `ex1a-safe-read-write.fst`
     (a simplistic example of access control on files) and
-    `Makefile`. The build target `acls-fs.exe` compiles and runs the
-    code using F\#; `acls-ocaml.exe` illustrates a simple way to
-    compile and run in OCaml; while `hard-acl` illustrates a harder,
-    but more general way to run in OCaml.
+    `Makefile`. The build target `Ex01a-ocaml` illustrates a way to
+    compile and run in OCaml.
+
   * `examples/crypto` provides `rpc.fst` and a `Makefile` with the
     `rpc-ml` target providing a way to run a small, verified example
     of remote procedure calls in OCaml (while linking with OpenSSL).
