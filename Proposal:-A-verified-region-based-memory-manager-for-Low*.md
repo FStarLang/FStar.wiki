@@ -26,7 +26,7 @@ val mbuffer (a:Type0) (rrel rel:srel a) :Tot Type0
 
 ### Regions with runtime significance
 
-Starting with the POPL '16 paper on Mumon and then in the Low* paper, we hinted at the possibility of making regions concrete, hinting that we may do so in the future.
+Starting with the POPL '16 paper on Mumon and then in the Low* paper, we discussed the possibility of making regions concrete, hinting that we may do so in the future. I think it would be nice to do.
 
 In particular, I see it as a useful primitive to support efficient, en masse deallocation of all objects in a region and efficient bump-pointer allocation of objects with a region. Here's what it might look like (sketch). 
 
