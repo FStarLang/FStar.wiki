@@ -199,6 +199,15 @@ Here are some elements of the design space of Low* v3 that have come up in many 
 
     - Const pointers
 
+    - [Aseem]: Some specific points of re-design: should we make
+      HyperStack more abstract, rather than a transparent layer over
+      Heaps? Or can we design it so that for the common cases that we
+      want to automate, we don't have to use Heap lemmas, while for
+      other cases, we can conditionally expose them? For buffers, can we
+      design it so that it is only parametric on the underlying reference
+      preorder and then expose the base length and base offset to frame
+      the appropriate precondition for writing?
+
 
 7. Heap: More abstract modeling of the heap
 
