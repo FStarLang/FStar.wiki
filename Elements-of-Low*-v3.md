@@ -234,6 +234,12 @@ Here are some elements of the design space of Low* v3 that have come up in many 
   obligations about `modifies` into a separate VC may be a good
   investment.
 
+   [Aseem]: Going a step further, the tactics can also try to prove the
+  `modifies` obligations, without SMT, by applying appropriate lemmas. In
+  the latest iteration of `modifies` lemmas, we have been trying to control
+  how SMT arrives at the proof, and this should be scriptable (at least for
+  the common cases where we aim to provide good automation).
+
    Likewise for liveness and disjointness reasoning.
 
 10. More data structures for Low*
