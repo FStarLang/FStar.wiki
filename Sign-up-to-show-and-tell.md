@@ -6,3 +6,5 @@ For the date, enter the earliest Monday that you'd like to present or leave it b
 | Name         | Title               | Date (Monday) |
 | ------------ | --------------------| ------------- |
 | Nik          | Fun with Setoids    |  May 29       |
+| Jay          | EverParse for non-network parsing | ? |
+| Jay          | Experiments with Meta-F* | ? |
