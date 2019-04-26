@@ -8,3 +8,4 @@ For the date, enter the earliest Monday that you'd like to present or leave it b
 | Nik          | Fun with Setoids    |  May 29       |
 | Jay          | EverParse for non-network parsing | ? |
 | Jay          | Experiments with Meta-F* | ? |
+| Tahina       | EverParse reading and writing with combinators | Once my intern arrives |
