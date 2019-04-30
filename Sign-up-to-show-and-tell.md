@@ -12,3 +12,4 @@ For the date, enter the earliest Monday that you'd like to present or leave it b
 | Chris        | Fun types for assembly language semantics | ? |
 | Chris (or someone) | Experience and examples of using calc | ? |
 | Benjamin Beurdouche | MLS | ? |
+| Santiago     | Hacl* loop combinators | ? |
