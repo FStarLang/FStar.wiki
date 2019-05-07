@@ -65,7 +65,7 @@ variety of concerns, memory being only one part. In other words, our
 prior attempts have tackled "Scaling problem 2", but "Scaling problem
 1" remains a significant hurdle.
 
-Meanwhile, another we have been exploring another approach that aims
+Meanwhile, we have been exploring another approach that aims
 to provide similar SL-like capabilities to reasoning about memory, but
 through a very different mechanism, that aims to also address "Scaling
 problem 1", i.e., we are aiming to factor reasoning about memory
