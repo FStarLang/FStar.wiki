@@ -24,7 +24,7 @@ intermingled with reasoning about other concerns (e.g., arithmetic)
 and the interactions can cause proofs to slow down significantly;
 
 Scaling problem 2: when programming with a large number of mutable
-locations, specifications and proofs often becomes quadratic to reason
+locations, specifications and proofs it often becomes quadratic to reason
 about locations pairwise.
 
 ## Separation logic
