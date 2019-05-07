@@ -1,6 +1,6 @@
 ## Background on Low*
 
-Low* is a DSL in F* that allows build verified C-like programs. It
+Low* is a DSL in F* that allows to build verified C-like programs. It
 provides a low-level memory model with support for pointers, arrays,
 stack and heap allocation, deallocation, and arbitrary aliasing
 patterns. It has a straightforward metatheory built by relating its
