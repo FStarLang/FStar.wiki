@@ -119,8 +119,8 @@ that swaps the contents of two pointers.
     : LensST unit (pair_lens x y)
       (requires fun h -> True)
       (ensures fun (x0, y0) _ (x1, u1) ->
-          h1.[x] == h0.[y] /\
-          h1.[y] == h0.[x])
+          x1 == y0 /\
+          y1 == x0)
 ```
 
 Some main benefits of this style:
