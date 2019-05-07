@@ -33,7 +33,7 @@ A widespread approach to reasoning about memory (and an alternative to
 dynamic frames) is separation logic (SL). SL simplifies reasoning
 about memory, particularly in the common case where accessing mutually
 disjoint memory locations. In such a setting, SL specifications and
-proofs can closely resemble reasoning about functional programs
+proofs can closely resemble reasoning about functional programs that
 manipulate an n-tuple of values, largely ignoring the fact that these
 values are actually maintained within mutable memory cells.
 
