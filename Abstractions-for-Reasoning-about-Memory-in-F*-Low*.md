@@ -152,6 +152,9 @@ Some challenges:
    ... requiring potentially some kind of AC-rewriting or proofs of
    lens inclusion.
    
+   [CH: Any chance we can reuse the AC-rewriting tactics we used
+        for separation logic, or is this conceptually harder?]
+
 2. Abstraction: Lenses should be defined not just based on pointers to
    memory. Instead, we should be able to encapsulate any stateful
    resource within a lens. E.g., a resource could be represented as a handle
