@@ -138,6 +138,9 @@ Some main benefits of this style:
     monolithic memory model (making reasoning more functional, in the
     style of a user-defined state monad)
 
+    [CH: Is this last point simply trying to say that this new state
+         monad will support reification, while the underlying Low* model
+         supports monotonicity instead? Or is there more to this?]
 
 Some challenges:
 
