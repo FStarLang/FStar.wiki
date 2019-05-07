@@ -12,7 +12,7 @@ memory. For this, Low* provides libraries that structure
 specifications in the style of Kassios' dynamic frames (aka modifies
 clauses). This style of specification has a number of benefits: it is
 general, can handle arbitrary pattern of aliasing, and it is embedded
-within first order logic so encodeable to an SMT solver.
+within first-order logic so encodeable to an SMT solver.
 
 Nevertheless, reasoning about memory in Low* remains challenging,
 incurring a significant specification and proof overhead in stating
