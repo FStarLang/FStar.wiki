@@ -43,12 +43,11 @@ programs use relatively simple aliasing patterns. However, building
 verification conditions in separation logic in a manner suitable for
 encoding to an SMT solver remains an active area of research.
 
-## Lenses for separating structured reasoning about memory
 
 Prior attempts at encoding separation logic in F*/Low* involved the
 following elements:
 
-- A library that defined the separting conjunction ( * ) of SL as an
+- A library that defined the separating conjunction ( * ) of SL as an
   assertion on top of F\*'s existing memory models.
 
 - Specifying programs using * instead of the underlying, lower-level
@@ -64,6 +63,8 @@ need to run tactics efficiently over monolithic large VCs that mix a
 variety of concerns, memory being only one part. In other words, our
 prior attempts have tackled "Scaling problem 2", but "Scaling problem
 1" remains a significant hurdle.
+
+## Lenses for separating structured reasoning about memory
 
 Meanwhile, we have been exploring another approach that aims
 to provide similar SL-like capabilities to reasoning about memory, but
