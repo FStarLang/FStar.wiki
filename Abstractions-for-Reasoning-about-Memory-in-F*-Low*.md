@@ -142,7 +142,7 @@ Some main benefits of this style:
 Some challenges:
 
 1. Composition: We want to compose lenses and decompose lenses, in
-   support of framing. For example, we want to use a computation on
+   support of framing. For example, we want to call a computation
    `val write (x:pointer a) (v:a) : LensST unit (ptr_lens x) ... `
    from `swap` and have a way to conveniently select one of the
    pointers in the enclosing footprint of `swap`. 
