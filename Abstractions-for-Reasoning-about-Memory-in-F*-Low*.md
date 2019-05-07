@@ -154,13 +154,17 @@ Some challenges:
    
 2. Abstraction: Lenses should be defined not just based on pointers to
    memory. Instead, we should be able to encapsulate any stateful
-   resource within a lens. E.g., a resource can be represent a handle
+   resource within a lens. E.g., a resource could be represented as a handle
    to some state (e.g., `state`), a memory footprint associated with
-   it (`fp : state -> loc`) and an operation to read and update the
+   it (`fp : state -> loc`), an operation to read and update the
    state abstractly (`sel: mem -> state -> t` and `upd: mem -> state
-    -> t -> mem`), and some abstract invariant (`inv:state -> mem ->
-    prop`) with the expected properties.
-    
+   -> t -> mem`), and some abstract invariant (`inv:state -> mem ->
+   prop`) with the expected properties.
+
+   [CH: Didn't completely understand this one. Any concrete instantiation
+        that's not pointer based? Since having a memory footprint seems
+        to me directly related to the pointers to those locations.]
+        
 3. Keys for resources: To build efficient, normalizable verification
    conditions, we need to map resources to unique resource handles
    (e.g., 0, 1, 2, 3... etc.) How to assign these handles, how to
