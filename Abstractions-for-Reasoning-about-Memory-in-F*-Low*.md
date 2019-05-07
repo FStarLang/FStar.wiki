@@ -4,7 +4,7 @@ Low* is a DSL in F* that allows to build verified C-like programs. It
 provides a low-level memory model with support for pointers, arrays,
 stack and heap allocation, deallocation, and arbitrary aliasing
 patterns. It has a straightforward metatheory built by relating its
-memory model to CompCert Clight's.
+memory model to that of CompCert Clight.
 
 Low* has been used successfully to verify a variety of non-trivial
 programs. The main verification task in Low* involves reasoning about
