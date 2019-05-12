@@ -12,7 +12,7 @@ memory. For this, Low* provides libraries that structure
 specifications in the style of Kassios' dynamic frames (aka modifies
 clauses). This style of specification has a number of benefits: it is
 general, can handle arbitrary pattern of aliasing, and it is embedded
-within first-order logic so encodeable to an SMT solver.
+within first-order logic so encodable to an SMT solver.
 
 Nevertheless, reasoning about memory in Low* remains challenging,
 incurring a significant specification and proof overhead in stating
@@ -20,12 +20,12 @@ and maintaining anti-aliasing invariants. We find that it scales
 poorly in two respects: 
 
 Scaling problem 1: reasoning about the shape and contents of memory is
-intermingled with reasoning about other concerns (e.g., arithmetic)
-and the interactions can cause proofs to slow down significantly;
+intermingled with reasoning about other concerns (e.g., arithmetic), 
+and the interactions can cause proofs to slow down significantly.
 
 Scaling problem 2: when programming with a large number of mutable
-locations, specifications and proofs it often becomes quadratic to reason
-about locations pairwise.
+locations, specifications, and proofs, it often becomes quadratic
+to reason about locations pairwise.
 
 ## Separation logic
 
@@ -62,35 +62,46 @@ to make it work at scale. Part of the difficulty is perhaps due to the
 need to run tactics efficiently over monolithic large VCs that mix a
 variety of concerns, memory being only one part. In other words, our
 prior attempts have tackled "Scaling problem 2", but "Scaling problem
-1" remains a significant hurdle.
+1" remains a significant hurdle. But even then, our prior attempts
+have in most part relied solely on tactics to write and verify such
+programs, but not providing the programmer a convenient manual fallback
+option, e.g., to make an explicit call to the framing combinator.
 
-## Lenses for separating structured reasoning about memory
+## Resources and views for separating structured reasoning about memory
 
 Meanwhile, we have been exploring another approach that aims
 to provide similar SL-like capabilities to reasoning about memory, but
-through a very different mechanism, that aims to also address "Scaling
-problem 1", i.e., we are aiming to factor reasoning about memory
-footprints out of the VC completely.
+through a very different (actually, increasingly more related) mechanism,
+that aims to also address "Scaling problem 1", i.e., we are aiming
+to factor reasoning about memory footprints out of the VC completely.
 
-**The main idea: LensST a l pre post**
+**The main idea: RST a res pre post**
 
 We provide an indexed effect as a structured way to specify the
-footprint of a computation.
+footprint and an invariant of a computation, and a high-level
+view of the relevant portion of the memory.
    
-In contrast to Low*'s `ST a pre post` effect, where read footprints
-are specified using liveness assertions in pre and write footprints
+This contrasts with Low*'s `ST a pre post` effect, where read footprints
+are specified using liveness assertions in pre, and write footprints
 are specified using `modifies` assertions in `post` ...
 
-The index `l : hs_lens a b` on the LensST effect describes:
+The index `res : resource` on the RST effect describes:
 
-  - the set of memory locations that a computation may read or write
+  - the set `fp` of memory locations that a computation may read or write
 
-  - a set of abstract handles to name those memory locations (e.g.,
-    integers, some enumerated type, fields of a tuple etc.)
-     
-  - a bijection between memories restricted to those locations and
-    some type (the "view"), the abstraction at which pre and post
-    assert properties about memory (restricted to their footprint)
+  - an invariant `inv` on memory that depends on at most `fp` locations
+
+  - a type `t` of high-level views of memories satisfying `inv`
+
+  - a function `sel` computing a view for a given memory satisfying `inv`,
+    which (similarly to `inv`) depends on at most `fp` locations
+
+We can then straightforwardly define (i) an empty resource (with `fp`
+empty, `inv` taken to be `True`, and view type `unit`), and (ii) a
+separating conjunction of resources `res1 <*> res2` (with `fp` the
+union of footprints, `inv` taken to be the pointwise conjunction of
+the individual invariants together with an additional footprint
+disjointness condition, and `sel` computing the pair of the two views).
 
 For example, consider two styles of specification for a computation
 that swaps the contents of two pointers. 
@@ -111,16 +122,16 @@ that swaps the contents of two pointers.
           h1.[y] == h0.[x])
 ```          
 
-2. LensST
+2. RST
 
 
 ```
   val swap (x y: pointer a)
-    : LensST unit (pair_lens x y)
-      (requires fun h -> True)
-      (ensures fun (x0, y0) _ (x1, u1) ->
-          x1 == y0 /\
-          y1 == x0)
+    : RST unit (ptr_resource x <*> ptr_resource y)
+      (requires fun _ -> True)
+      (ensures fun h0 _ h1 ->
+          sel h0 (ptr_view x) == sel h1 (ptr_view y) /\
+          sel h0 (ptr_view y) == sel h1 (ptr_view x))
 ```
 
 Some main benefits of this style:
@@ -129,50 +140,206 @@ Some main benefits of this style:
     from the rest of the spec. (addressing problem 1, i.e., memory
     reasoning is no longer intermingled with the rest)
     
-  - It internalizes reasoning about disjointness / liveness and maybe
-    even some footprint-local invariants into the lens, freeing the
+  - It internalises reasoning about disjointness / liveness and maybe
+    even some footprint-local invariants into the resource, freeing the
     rest of the program from confronting them. (addressing problem 2,
     providing a form of separation logic)
     
-  - It provides a user-defined memory model on top of the underlying
-    monolithic memory model (making reasoning more functional, in the
-    style of a user-defined state monad)
+  - It provides a user-defined (more) high-level view of the memory on
+    top of the underlying monolithic memory model.
 
-    [CH: Is this last point simply trying to say that this new state
-         monad will support reification, while the underlying Low* model
-         supports monotonicity instead? Or is there more to this?]
+The `RST a res pre post` idea differs from the previous iteration of
+these ideas (the `LensST a l pre post` effect) as follows:
 
-Some challenges:
+  - The resource `res` does not contain an abstract set of handles 
+    (to name the memory locations in `fp`) any more. The motivation
+    for this change is two-fold: on the one hand, this information
+    is already naturally encapsulated in the definition of `sel`. 
+    But more importantly, as `RST` is just a shallow embedding, 
+    it does not seem feasible to automatically generate and
+    manage such handles, e.g., compared to what one can do
+    about them in a deeply embedded setting, such as Vale.
 
-1. Composition: We want to compose lenses and decompose lenses, in
-   support of framing. For example, we want to call a computation
-   `val write (x:pointer a) (v:a) : LensST unit (ptr_lens x) ... `
-   from `swap` and have a way to conveniently select one of the
-   pointers in the enclosing footprint of `swap`. 
-   
-   This gets trickier if we have a lens made up of, say, 5 resources
-   and we want to frame away two of them retaining the others
-   ... requiring potentially some kind of AC-rewriting or proofs of
-   lens inclusion.
-   
-   [CH: Any chance we can reuse the AC-rewriting tactics we used
-        for separation logic, or is this conceptually harder?]
+  - The resource only contains a (high-level) view of the memory
+    instead of a full-blown lens (with both view and update
+    components). This change was motivated by the style of
+    specs we want to write, i.e., the sel-modifies style,
+    where the latter will now actually be expressed in terms
+    of views of frames rather than modifies clauses (see below).
 
-2. Abstraction: Lenses should be defined not just based on pointers to
-   memory. Instead, we should be able to encapsulate any stateful
-   resource within a lens. E.g., a resource could be represented as a handle
-   to some state (e.g., `state`), a memory footprint associated with
-   it (`fp : state -> loc`), an operation to read and update the
-   state abstractly (`sel: mem -> state -> t` and `upd: mem -> state
-   -> t -> mem`), and some abstract invariant (`inv:state -> mem ->
-   prop`) with the expected properties.
+  - The pre- and postconditions in `RST a res pre post` are on
+    entire memories (restricted to satisfy the `inv` of `res`), 
+    instead of being on the view type `t`. This change is related 
+    to not associating any abstract set of handles with a resource.
+    While the pre- and postconditions are defined on the entire
+    memory, we expect that the style of specification one writes
+    will be given in terms of the views of (abstract) resources
+    (see the type of the `swap` function above). Also, having
+    access to the entire memory allows us to easily define the
+    framing combinator in terms of the view of the frame (below).
 
-   [CH: Didn't completely understand this one. Any concrete instantiation
-        that's not pointer based? Since having a memory footprint seems
-        to me directly related to the pointers to those locations.]
-        
-3. Keys for resources: To build efficient, normalizable verification
-   conditions, we need to map resources to unique resource handles
-   (e.g., 0, 1, 2, 3... etc.) How to assign these handles, how to
-   manage them in the presence of dynamic allocation, unfolding
-   abstractions etc. 
+**Compositionality and framing**
+
+(This was previously stated as an outstanding challenge in the `LensST` iteration.)
+
+In order to (i) define the framing combinator, and (ii) relate
+abstract resources to resources describing their internal
+components (e.g., relating a 2D point with two disjoint pointers),
+we define a general notion of (constructive) resource inclusion
+as a type `let r_includes (outer inner:resource) = delta:resource{...}`
+of resource-deltas between `outer` and `inner`, where the refinement
+requires `delta` to truly be a delta (in terms of `fp` and `inv`).
+
+We can then straightforwardly give instances of
+`r_includes (res1 <*> res2) res1` and
+`r_includes (res2 <*> res1) res1`, both given by `res2`.
+But this notion of resource inclusion can also be used to pack
+and unpack abstract resources, e.g.,
+`r_includes (ptr_resource x <*> ptr_resource y) (point_resource (mk_point x y))`,
+and vice versa.
+
+The plan is to infer these deltas (at least of the first kind) using
+tactics and meta-programming, and then use them in the applications of the
+framing combinator. Note that the generality of this notion of
+resource inclusion means that we ought to be instantiate our existing
+commutative monoid tactics to split a term built out of resources
+and `<*>`s into two resources, the footprint and the frame, and
+just treat the frame part as the resource-delta.
+
+The framing combinator itself can then be defined as follows:
+
+```
+let frame #a #outer #inner (delta:r_includes outer inner) #pre #post
+          (f:unit -> RST a inner pre post)
+  : RST a outer pre (fun h0 x h1 -> post h0 x h1 /\ 
+                       sel (view_of delta) h0 == sel (view_of delta) h1)
+  = f ()
+```
+
+where we use the view of the frame to state that the frame
+remains unchanged during the evaluation of `f`, as opposed 
+to using the modifies clause. For this to
+be possible, it is crucial that we store an entire resource
+as the delta, rather than, say, just a delta-footprint.
+
+As a first stepping stone, we would like to infer the `delta`
+argument using tactics, and then at a later date perhaps add
+custom support to F* to insert `frame`s automatically.
+
+As noted above, compared to our prior separation logic attempts,
+where framing was built into the specs of actions and we solely
+relied on tactics, this style allows programmers to call
+`frame` explicitly in case it or `delta` cannot be inferred,
+or if that inference has not yet been implemented (like now).
+
+**Abstraction**
+
+(This was also stated as an outstanding challenge in the `LensST` iteration.)
+
+As the initial experiments show, working with abstract resources
+fits neatly into the `RST a res pre post` setting. But more needs
+to be done, e.g., moving from the toy example of 2D points to
+linked lists or other more complex datastructures.
+
+**Allocation**
+
+The `RST a res pre post` setting also naturally accommodates
+allocation (of, say, pointers). However, as a result of there
+being only one resource index on the effect, it only supports
+scoped allocation. For more general allocation, see below.
+
+The type of scoped allocation looks as follows:
+
+```
+val with_new_ptr (#res:resource)
+                 (#a:Type)
+                 (init:a)
+                 (#b:Type)
+                 (#pre:with_new_ptr_pre res)
+                 (#post:with_new_ptr_post res b)
+                 (f:(ptr:B.pointer a -> RST b (res <*> (ptr_resource ptr)) 
+                                              (fun h -> pre h /\ sel (ptr_view ptr) h == init) 
+                                              post)) 
+               : RST b res pre post
+```
+
+where `<with_new_ptr_pre res` and `with_new_ptr_post res b`
+are refinements of pre- and postconditions that are suitably
+stable under allocating pointers (and pushing and popping frames).
+
+**Code snippets**
+
+The current state of the `RST a res pre post` can be found in the `danel_lowstar_lens` branch in:
+
+  - views and resources ([LowStar.Resource](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/ulib/LowStar.Resource.fst))
+
+  - `RST` effect and framing ([LowStar.RST](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/ulib/LowStar.RST.fst))
+
+  - pointer resource (reading, writing, scoped allocation) ([LowStar.RST.Pointer](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/ulib/LowStar.RST.Pointer.fst))
+
+  - swapping two pointers ([Swap](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/examples/lowstar_resources/Swap.fst))
+
+  - 2D points ([Point](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/examples/lowstar_resources/Point.fst), [Point.Test](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/examples/lowstar_resources/Point.Test.fst))
+
+  - 2D points with equal coordinates ([EqPoint](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/examples/lowstar_resources/EqPoint.fst),[EqPoint.Test](https://github.com/FStarLang/FStar/blob/d11407f8e1d606d45eef1aac01a9db84eec416f5/examples/lowstar_resources/EqPoint.Test.fst))
+
+## Beyond `RST a res pre post`
+
+While the initial experiences with `RST a res pre post` are
+positive, there are still many places which we can improve.
+
+For instance, coming back to the 2D point example, let us
+restrict ourselves to points that additionally carry an
+additional invariant relating the values of the coordinates,
+e.g., saying that they have to be equal, keeping the point
+on the diagonal. In this case, we cannot give an instance
+of the resource inclusion
+`r_includes (eq_point_resource p) (ptr_resource p.x <*> ptr_resource p.y)`
+because we are forced to select the empty resource as the only
+delta candidate (delta can only have the empty footprint),
+and as a result we no longer can prove that the outer
+invariant is equivalent to the conjunction of the inner
+invariants.
+
+We can work around this problem by (i) defining a weaker form of
+resource inclusion (invariants do not have to be equivalent
+but instead the outer invariant just has to imply the
+conjunction of the inner invariants), and (ii) by defining
+a variant of `frame` that is restricted to postconditions
+that are sufficient to re-establish the outer invariant
+at the end of `frame`. In that sense, this variant of
+`frame` is a little bit similar to the use of snapshots
+in the monotonic state work.
+
+However, while we can work around the above problem, we
+are still left facing other problems, e.g., how to give an instance
+of `r_includes (ptr_resource p.x <*> ptr_resource p.y) (eq_point_resource p)`,
+and others alike, to use framing for packing-unpacking resources.
+
+We believe running into such problems is a direct consequence
+of `RST` being indexed by a single resource, leading to various 
+combinators having to be defined in a scoped manner.
+
+Instead, we see as a possible next step on from
+`RST a res pre post` an effect indexed by three resources
+
+```
+RST a (consumes res1) (returns res2) (provides res3) pre post
+```
+
+where `res1` are the resources expected/consumed by the
+given computation, `res2` are the resources returned to
+the caller, and `res3` are the fresh resources generated
+by the computation. Underneath we would also have invariants
+such as that `res2` is included in `res1`, and that `res3`
+is disjoint from `res1`. 
+
+In particular, we expect that this 3-index approach will 
+allow us to implement both non-scoped allocation, and
+packing-unpacking invariants not possible with a single
+resource index. In particular, we would turn packing
+and unpacking abstract resources from being expressed as
+resource inclusion (as in the above 1-index style) to
+effectful computations consuming-returning-providing
+resources. Of course we would also keep the notion of
+resource inclusion, so that we can still define framing.
