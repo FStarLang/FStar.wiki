@@ -64,7 +64,7 @@ variety of concerns, memory being only one part. In other words, our
 prior attempts have tackled "Scaling problem 2", but "Scaling problem
 1" remains a significant hurdle. But even then, our prior attempts
 have in most part relied solely on tactics to write and verify such
-programs, but not providing the programmer a convenient manual fallback
+programs, not providing the programmer a convenient manual fallback
 option, e.g., to make an explicit call to the framing combinator.
 
 ## Resources and views for separating structured reasoning about memory
@@ -78,7 +78,7 @@ to factor reasoning about memory footprints out of the VC completely.
 **The main idea: RST a res pre post**
 
 We provide an indexed effect as a structured way to specify the
-footprint and an invariant of a computation, and a high-level
+footprint and an invariant of a computation, together with a high-level
 view of the relevant portion of the memory.
    
 This contrasts with Low*'s `ST a pre post` effect, where read footprints
@@ -140,15 +140,15 @@ Some main benefits of this style:
     from the rest of the spec. (addressing problem 1, i.e., memory
     reasoning is no longer intermingled with the rest)
     
-  - It internalises reasoning about disjointness / liveness and maybe
+  - It internalises reasoning about disjointness/liveness, and maybe
     even some footprint-local invariants into the resource, freeing the
     rest of the program from confronting them. (addressing problem 2,
     providing a form of separation logic)
     
   - It provides a user-defined (more) high-level view of the memory on
-    top of the underlying monolithic memory model.
+    top of the underlying monolithic memory model to write specifications.
 
-The `RST a res pre post` idea differs from the previous iteration of
+The `RST a res pre post` effect differs from the previous iteration of
 these ideas (the `LensST a l pre post` effect) as follows:
 
   - The resource `res` does not contain an abstract set of handles 
@@ -160,12 +160,14 @@ these ideas (the `LensST a l pre post` effect) as follows:
     manage such handles, e.g., compared to what one can do
     about them in a deeply embedded setting, such as Vale.
 
-  - The resource only contains a (high-level) view of the memory
+  - The resource contains only a (high-level) view of the memory
     instead of a full-blown lens (with both view and update
     components). This change was motivated by the style of
-    specs we want to write, i.e., the sel-modifies style,
-    where the latter will now actually be expressed in terms
-    of views of frames rather than modifies clauses (see below).
+    specs we are already writing, i.e., the `sel-modifies` style, 
+    which naturally does not include uses of memory updates.
+    In fact, with this new `RST` effect, we will no more make use 
+    of `modifies` clauses in user-written specifications, instead
+    making use of equality of views of frames for that purpose.
 
   - The pre- and postconditions in `RST a res pre post` are on
     entire memories (restricted to satisfy the `inv` of `res`), 
@@ -196,7 +198,7 @@ We can then straightforwardly give instances of
 But this notion of resource inclusion can also be used to pack
 and unpack abstract resources, e.g.,
 `r_includes (ptr_resource x <*> ptr_resource y) (point_resource (mk_point x y))`,
-and vice versa.
+that packs a pair of pointers into one abstract 2D point, and vice versa.
 
 The plan is to infer these deltas (at least of the first kind) using
 tactics and meta-programming, and then use them in the applications of the
@@ -204,7 +206,7 @@ framing combinator. Note that the generality of this notion of
 resource inclusion means that we ought to be instantiate our existing
 commutative monoid tactics to split a term built out of resources
 and `<*>`s into two resources, the footprint and the frame, and
-just treat the frame part as the resource-delta.
+them simply treat the frame part as the needed resource-delta.
 
 The framing combinator itself can then be defined as follows:
 
@@ -227,9 +229,10 @@ argument using tactics, and then at a later date perhaps add
 custom support to F* to insert `frame`s automatically.
 
 As noted above, compared to our prior separation logic attempts,
-where framing was built into the specs of actions and we solely
-relied on tactics, this style allows programmers to call
-`frame` explicitly in case it or `delta` cannot be inferred,
+where framing was built into the specifications of actions and we
+solely relied on tactics for discharging the generated VCs, 
+this new `RST` style allows programmers to call the `frame` 
+combinator explicitly in case it or the `delta` cannot be inferred,
 or if that inference has not yet been implemented (like now).
 
 **Abstraction**
@@ -239,7 +242,7 @@ or if that inference has not yet been implemented (like now).
 As the initial experiments show, working with abstract resources
 fits neatly into the `RST a res pre post` setting. But more needs
 to be done, e.g., moving from the toy example of 2D points to
-linked lists or other more complex datastructures.
+linked lists and other more complex datastructures.
 
 **Allocation**
 
@@ -248,7 +251,7 @@ allocation (of, say, pointers). However, as a result of there
 being only one resource index on the effect, it only supports
 scoped allocation. For more general allocation, see below.
 
-The type of scoped allocation looks as follows:
+The type of scoped allocation of pointers looks as follows:
 
 ```
 val with_new_ptr (#res:resource)
@@ -264,8 +267,8 @@ val with_new_ptr (#res:resource)
 ```
 
 where `<with_new_ptr_pre res` and `with_new_ptr_post res b`
-are refinements of pre- and postconditions that are suitably
-stable under allocating pointers (and pushing and popping frames).
+are types of refined pre- and postconditions that are required to be 
+suitably stable under pointer allocation (pushing and popping frames).
 
 **Code snippets**
 
@@ -285,21 +288,21 @@ The current state of the `RST a res pre post` can be found in the `danel_lowstar
 
 ## Beyond `RST a res pre post`
 
-While the initial experiences with `RST a res pre post` are
+While our initial experiences with `RST a res pre post` are
 positive, there are still many places which we can improve.
 
 For instance, coming back to the 2D point example, let us
-restrict ourselves to points that additionally carry an
-additional invariant relating the values of the coordinates,
+restrict ourselves to points that also carry an additional
+invariant relating the values of the two coordinates,
 e.g., saying that they have to be equal, keeping the point
 on the diagonal. In this case, we cannot give an instance
 of the resource inclusion
 `r_includes (eq_point_resource p) (ptr_resource p.x <*> ptr_resource p.y)`
 because we are forced to select the empty resource as the only
-delta candidate (delta can only have the empty footprint),
+delta candidate (`delta` can only have the empty footprint),
 and as a result we no longer can prove that the outer
-invariant is equivalent to the conjunction of the inner
-invariants.
+resource's invariant is equivalent to the conjunction of the 
+inner resources' invariants.
 
 We can work around this problem by (i) defining a weaker form of
 resource inclusion (invariants do not have to be equivalent
@@ -309,7 +312,7 @@ a variant of `frame` that is restricted to postconditions
 that are sufficient to re-establish the outer invariant
 at the end of `frame`. In that sense, this variant of
 `frame` is a little bit similar to the use of snapshots
-in the monotonic state work.
+in our monotonic state work to temporarily escape the preorder.
 
 However, while we can work around the above problem, we
 are still left facing other problems, e.g., how to give an instance
@@ -327,12 +330,12 @@ Instead, we see as a possible next step on from
 RST a (consumes res1) (returns res2) (provides res3) pre post
 ```
 
-where `res1` are the resources expected/consumed by the
-given computation, `res2` are the resources returned to
+where `res1` are the resources the caller has to hold, 
+`res2` are the resources that are returned back to
 the caller, and `res3` are the fresh resources generated
-by the computation. Underneath we would also have invariants
-such as that `res2` is included in `res1`, and that `res3`
-is disjoint from `res1`. 
+by the given computation. Underneath we would also have 
+invariants such as that `res2` is included in `res1`, 
+and that `res3` is disjoint from `res1`. 
 
 In particular, we expect that this 3-index approach will 
 allow us to implement both non-scoped allocation, and
