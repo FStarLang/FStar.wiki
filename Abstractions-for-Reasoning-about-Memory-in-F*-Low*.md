@@ -148,6 +148,45 @@ Some main benefits of this style:
   - It provides a user-defined (more) high-level view of the memory on
     top of the underlying monolithic memory model to write specifications.
 
+The `RST a res pre post` effect is defined on top of Low*'s stack effect
+
+```
+effect RST (a:Type)
+           (res:resource)
+           (pre:imem (inv res) -> Type0)
+           (post: imem (inv res) -> a -> imem (inv res) -> Type0) = 
+       STATE a
+            (fun (k:a -> HS.mem -> Type)
+               (h0:HS.mem) ->
+               inv res h0 /\                 //Require the resource invariant
+               rst_inv res h0 /\             //Require the additional footprints invariant
+               pre h0 /\                     //Require the pre-condition
+               (forall (x:a) (h1:HS.mem).
+                 inv res h1 /\               //Ensure the resource invariant
+                 rst_inv res h1 /\           //Ensure the additional footprints invariant
+                 modifies res h0 h1 /\       //Ensure that only resource's footprint is modified
+                 post h0 x h1 ==>            //Ensure the post-condition
+                 k x h1))                    //prove the continuation under this hypothesis
+```
+
+where `imem inv = h:HS.mem{inv h}`. Regarding the invariants
+involved in this effect, `inv res` is the invariant of the resource; 
+`rst_inv` is an abstract invariant about the footprint of `res` 
+being among the not unused locations in a given memory; and 
+`modifies res h0 h1` abstractly packages up Low*'s modifies 
+clause on the resource's footprint and hyperstack's domain equality.
+
+_Note:_ In order to work with the invariant `rst_inv`, we also 
+need Low*'s buffer library to provide us additional lemmas about 
+abstract memory locations not being reused after they are freed, 
+such as
+
+```
+assume val lemma_loc_not_unused_in_modifies (l:B.loc) (h0 h1:HS.mem)
+  : Lemma (requires (B.loc_includes (B.loc_not_unused_in h0) l /\ B.modifies l h0 h1))
+          (ensures  (B.loc_includes (B.loc_not_unused_in h1) l))
+```
+
 The `RST a res pre post` effect differs from the previous iteration of
 these ideas (the `LensST a l pre post` effect) as follows:
 
@@ -330,19 +369,36 @@ Instead, we see as a possible next step on from
 RST a (consumes res1) (returns res2) (provides res3) pre post
 ```
 
-where `res1` are the resources the caller has to hold, 
+where `res1` are the resources the caller has to hold to call 
+a computation of type `RST a res1 res2 res3 pre post`, 
 `res2` are the resources that are returned back to
 the caller, and `res3` are the fresh resources generated
-by the given computation. Underneath we would also have 
-invariants such as that `res2` is included in `res1`, 
-and that `res3` is disjoint from `res1`. 
+by the given computation and handed to the caller. Underneath 
+we would also have invariants such as that `res2` is 
+included in `res1`, and that `res3` is disjoint from `res1`. 
 
 In particular, we expect that this 3-index approach will 
 allow us to implement both non-scoped allocation, and
 packing-unpacking invariants not possible with a single
-resource index. In particular, we would turn packing
-and unpacking abstract resources from being expressed as
-resource inclusion (as in the above 1-index style) to
-effectful computations consuming-returning-providing
-resources. Of course we would also keep the notion of
+resource index. In particular, we would turn packing and 
+unpacking abstract resources from being having to be 
+expressed as resource inclusion (as in the above 1-index 
+style) to effectful computations consuming-returning-providing
+resources. Of course we would also keep the notion of 
 resource inclusion, so that we can still define framing.
+
+For example, for the equal-coordinates 2D point, we 
+imagine the following scenario (with framing implicit):
+
+```
+{empty_resource}
+let (x,y) = (alloc 0,alloc 0) in
+{ptr_resource x <*> ptr_resource y}
+let p = pack x y in
+{eq_point_resource p}
+move_up (); move_down (); move_up ();
+{eq_point_resource p}
+let (x',y') = unpack p in
+{ptr_resource x' <*> ptr_resource y'}
+assert (!x' = !y')
+```
