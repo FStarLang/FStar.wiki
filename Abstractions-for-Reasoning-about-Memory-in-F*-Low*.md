@@ -366,7 +366,7 @@ Instead, we see as a possible next step on from
 `RST a res pre post` an effect indexed by three resources
 
 ```
-RST a (consumes res1) (returns res2) (provides res3) pre post
+RST a (expects res1) (returns res2) (provides res3) pre post
 ```
 
 where `res1` are the resources the caller has to hold to call 
