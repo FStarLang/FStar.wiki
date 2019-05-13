@@ -405,3 +405,27 @@ assert (!x' = !y');
 dealloc x'; dealloc y'
 {empty_resource}
 ```
+
+with pack and unpack having the following types
+
+```
+val unpack (p:eq_point)
+  : RST (B.pointer int & B.pointer int)
+        (expects  (eq_point_resource p))
+        (returns  (empty_resource))
+        (provides (fun (x,y) -> ptr_resource x <*> ptr_resource y))
+        (requires (fun h -> True))
+        (ensures  (fun h0 (x,y) h1 -> sel_x (point_view p) h0 = sel (ptr_view x) h1 /\
+                                      sel_y (point_view p) h0 = sel (ptr_view y) h1
+                                      (* sel (ptr_view x) h1 = sel (ptr_view y) h1 *)))
+
+val pack (x y:B.pointer int)
+  : RST (eq_point)
+        (expects  (ptr_resource x <*> ptr_resource y))
+        (returns  (empty_resource))
+        (provides (fun p -> eq_point_resource p))
+        (requires (fun h -> sel (ptr_view x) h = sel (ptr_view y) h))
+        (ensures  (fun h0 p h1 -> sel (ptr_view x) h0 = sel_x (point_view p) h1 /\
+                                  sel (ptr_view y) h0 = sel_y (point_view p) h1 /\
+                                  (* sel_x (point_view p) h1 = sel_y (point_view p) h1 *)))
+```
