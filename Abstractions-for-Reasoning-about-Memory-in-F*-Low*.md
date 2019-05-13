@@ -387,8 +387,8 @@ style) to effectful computations consuming-returning-providing
 resources. Of course we would also keep the notion of 
 resource inclusion, so that we can still define framing.
 
-For example, for the equal-coordinates 2D point, we 
-imagine the following scenario (with framing implicit):
+For example, for the equal-coordinates 2D point, we imagine 
+the following example scenario (with framing implicit):
 
 ```
 {empty_resource}
@@ -401,4 +401,7 @@ move_up (); move_down (); move_up ();
 let (x',y') = unpack p in
 {ptr_resource x' <*> ptr_resource y'}
 assert (!x' = !y')
+{ptr_resource x' <*> ptr_resource y'}
+dealloc x'; dealloc y'
+{empty_resource}
 ```
