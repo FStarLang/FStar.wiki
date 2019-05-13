@@ -400,7 +400,7 @@ move_up (); move_down (); move_up ();
 {eq_point_resource p}
 let (x',y') = unpack p in
 {ptr_resource x' <*> ptr_resource y'}
-assert (!x' = !y')
+assert (!x' = !y');
 {ptr_resource x' <*> ptr_resource y'}
 dealloc x'; dealloc y'
 {empty_resource}
