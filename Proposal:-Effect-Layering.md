@@ -43,9 +43,9 @@ During extraction, the `StateExn` computation type is reified to its underlying 
 
 ## An effect for a separation logic of resources
 
-In https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.TwoIndex.fst#L127, we define `RSTATE`, an indexed effect layered again on FStar.HyperStack.ST.STATE, but this time encapsulating a separation logic of abstract resource.
+In https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.fst#L131, we define `RSTATE`, an indexed effect layered again on FStar.HyperStack.ST.STATE, but this time encapsulating a separation logic of abstract resource.
 
-At https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.TwoIndex.fst#L154 we define a custom rule for the sequential composition of `RSTATE` computations.
+At https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.fst#L158 we define a custom rule for the sequential composition of `RSTATE` computations.
 
 Whereas the StateExn example of the previous section encapsulated a certain computational monad, revealing it for extraction purposes, here the new effect layer simply packages new reasoning principles for `RSTATE` computations that are proven sound in terms of their underlying `STATE` represenations.
 
