@@ -13,3 +13,4 @@ For the date, enter the earliest Monday that you'd like to present or leave it b
 | Chris (or someone) | Experience and examples of using calc | ? |
 | Benjamin Beurdouche | MLS | ? |
 | Santiago     | Hacl* loop combinators | May 13 |
+| Jay          | A "standard" F* project repository | ? |
