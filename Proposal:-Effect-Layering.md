@@ -18,7 +18,7 @@ However, packaging up exception handling in a user-defined error monad does not 
 ## An effect for error handling + state layered on top of State
 
 ```
-let st_exn_wp (a:Type) = wp:(post:option a -> mem -> Type) -> mem -> Type{monotone wp}
+let st_exn_wp (a:Type) = wp:((post:option a -> mem -> Type) -> mem -> Type){monotone wp}
 let st_exn (a:Type) (wp:st_exn_wp a) =
     unit -> State (option a) wp
 let st_exn_return ...
