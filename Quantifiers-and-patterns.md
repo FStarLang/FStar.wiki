@@ -46,6 +46,6 @@ forall (a:t) (b:t).{:pattern (a + b); (b + a)} a + b == b + a
 Separating the patterns with a semicolon requires both to match (it's treated as a logical AND). You can instead allow either of the patterns to match (a logical OR) with `\/`. For example, consider this pattern from `FStar.FunctionalExtensionality`:
 
 ```FStar
-type gfeq (#a:Type) (#b:Type) (f:gfun a b) (g:gfun a b) =
-    (forall x.{:pattern (f x) \/ (g x)} f x == g x)
+let feq_g (#a:Type) (#b:a -> Type) (f:arrow_g a b) (g:arrow_g a b)
+  = forall x.{:pattern (f x) \/ (g x)} f x == g x
 ```
