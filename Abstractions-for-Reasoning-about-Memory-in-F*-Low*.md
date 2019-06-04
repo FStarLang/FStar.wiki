@@ -182,7 +182,9 @@ effect RST (a:Type)
          pre h0 /\ (forall x h1 . post h0 x h1 ==> p x h1))
 ```
 
-where `imem inv = h:HS.mem{inv h}`. Regarding the invariants
+<!-- where `imem inv = h:HS.mem{inv h}`. --unused -->
+
+Regarding the invariants
 involved in this effect, `inv res` is the invariant of the resource; 
 `rst_inv` is an abstract invariant about the footprint of `res` 
 being among the not unused locations in a given memory; and 
