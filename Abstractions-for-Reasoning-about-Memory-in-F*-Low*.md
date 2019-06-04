@@ -250,10 +250,10 @@ that unpacks an abstract 2D point into two disjoint pointer resources, and vice 
 The plan is to infer these deltas (at least of the first kind) using
 tactics and meta-programming, and then use them in the applications of the
 framing combinator. Note that the generality of this notion of
-resource inclusion means that we ought to be instantiate our existing
+resource inclusion means that we ought to instantiate our existing
 commutative monoid tactics to split a term built out of resources
 and `<*>`s into two resources, the footprint and the frame, and
-them simply treat the frame part as the needed resource-delta.
+then simply treat the frame part as the needed resource-delta.
 
 The framing combinator itself can then be defined as follows:
 
