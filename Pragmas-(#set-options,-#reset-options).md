@@ -32,7 +32,7 @@ If checking the definition of function `f` in a file requires higher resources a
 ```F#
 val f: ...
 
-#set-options "--z3rlimit 50 --initial_fuel 5 --max_fuel 5 --initial_ifuel 2 --max_ifuel 2
+#set-options "--z3rlimit 50 --initial_fuel 5 --max_fuel 5 --initial_ifuel 2 --max_ifuel 2"
 
 let f x y = ...
 
