@@ -53,26 +53,25 @@ Whereas the StateExn example of the previous section encapsulated a certain comp
 
 1. Layered effects can carry an arbitrary number and structure of indices following the result type, i.e., we allow `L a i1... in`. Unlike the WP index of existing F* effects, these indices need not form a monad or obey any predetermined structure.
 
-2. All operations in the effect are required to be maximally generic in the indices of their effect arguments. E.g., the bind must have the following shape, where `l a i1..in` is the representation of `L a i1..in`.
+2. For now we don't impose any restrictions on the generality of indices in the effect operations. For example, the bind may have the following shape, where `l a i1..in` is the representation of `L a i1..in`.
 
 ```
-val bind_L #a #i1...#in #b #j1 .. #jn 
-        (f:l a i1 ... in) 
-        (g: (x:a -> l b (j1 x) ... (jn x)))
-        (l b k1 ... kn)
+val bind_L #a #i1...#ip #b #j1 .. #jq #k1 .. #kn
+        (f:l a i1 ... ip ... in)  //where indices from p+1 to n are computed somehow from i1 ... ip 
+        (g: (x:a -> l b (j1 x) ... (jq x) ... (jn x)))  //where again indices beyond q, including jn, are some function of j1 ... jq
+        (l b k1 ... kn)  //the indices k1 ... kn could also unconstrained here (the context may determine them)
 ```
 
-where `k1... kn` are computed (arbitrarily) from the other indices in scope.
+This may make unification problems trickier (as opposed to if we enforce that the indices of `f` and `g` are all general), but we will see what kind of problems arise in practice.
 
-This requirement of generality ensures that the typechecker can trivially unify sub-computations when sequentially composing them using `bind` (since all the implicit arguments are in the efficiently decidable fragment of higher-order unification using only patterns)
 
-3. There is a return of the form:
+3. Same goes for `return`, it could be of the form:
 
 ```
 val return #a (x:a) : l a i1...in
 ```
 
-for some `i1...in` computed in that scope.
+or be general in some of the indices.
 
 4. Sub effects between layered and non-layered effects are allowed, but must again be index generic in arguments.
 
@@ -83,12 +82,14 @@ sub_effect
  PURE ~> StateExn = st_exn_return
 ```
 
-But, when an effect layer is on the LHS of a sub-effect, it must be fully generic.
+and also sub-effecting with a layered effect on the left:
 
 ```
 sub_effect
  L ~> M = (lift_L_M : #a #ii ... #in (f:l a i1...n) : m a j1 ... jn
 ```
+
+Once again the lift could be general in any subset of the involved indices.
 
 ## Some observations
 
