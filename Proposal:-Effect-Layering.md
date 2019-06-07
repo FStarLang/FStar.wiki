@@ -73,7 +73,7 @@ val return #a (x:a) : l a i1...in
 
 or be general in some of the indices.
 
-4. Sub effects between layered and non-layered effects are allowed, but must again be index generic in arguments.
+4. Sub effects between layered and non-layered effects are allowed, and again with no requirements on the indices generality.
 
 E.g.,  this is allowed
 
@@ -82,7 +82,7 @@ sub_effect
  PURE ~> StateExn = st_exn_return
 ```
 
-and also sub-effecting with a layered effect on the left:
+or sub-effecting with a layered effect on the left:
 
 ```
 sub_effect
