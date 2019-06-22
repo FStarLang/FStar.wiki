@@ -1,4 +1,4 @@
-**Note**: This process is now automated via CI scripts, which can automatically build packages for Windows and Linux.
+**Note**: This process is now automated via CI scripts, which can automatically build packages for Windows and Linux. You can run `.scripts/process_build.sh` that both creates and tests the binary package.
 
 **Note**: to create the package successfully you will need tools like
 ocaml, opam, z3, make, git, [[Madoko|Compiling the tutorial using madoko]], LaTeX, and zip installed.
