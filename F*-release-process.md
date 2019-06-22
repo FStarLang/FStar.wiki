@@ -1,6 +1,6 @@
 See also [[Creating binary packages for your platform]]
 
-* Find volunteers for creating Mac packages. For Windows and Linux use the [weekly-build infrastructure](https://github.com/FStarLang/binaries/tree/master/weekly). You can trigger such builds any time via VSTS. Use the [FStar-BinaryBuild-Linux](https://msresearch-ext.visualstudio.com/Everest/_build/index?context=allDefinitions&path=%5CFStar&definitionId=82&_a=completed) and [FStar-BinaryBuild-Windows](https://msresearch-ext.visualstudio.com/Everest/_build/index?context=allDefinitions&path=%5CFStar&definitionId=79&_a=completed) definitions.
+* Find volunteers for creating Mac packages. For Windows and Linux use the [weekly-build infrastructure](https://github.com/FStarLang/binaries/tree/master/weekly). You can trigger such builds any time via [Azure DevOps](https://msr-project-everest.visualstudio.com/Everest) (aka VSTS). Use the [FStar-Binaries-Linux](https://msr-project-everest.visualstudio.com/Everest/_build?definitionId=18) and [FStar-Binaries-Windows](https://msr-project-everest.visualstudio.com/Everest/_build?definitionId=33) build definitions.
 
 * Find volunteers for testing packages on Windows, Mac, and Linux
 
