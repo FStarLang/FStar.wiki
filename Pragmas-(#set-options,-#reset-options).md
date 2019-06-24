@@ -21,7 +21,7 @@ Use `fstar.exe --help` to get a brief description of the behaviour of each optio
 
 Restores the options given originally in the command-line; then adds the options given.
 
-Note: this pragma does not (since commit 2d524c0863bbdc4dc45b3b8a81d58290258af275, merged to master on June 24, 2019) necessarily restart the SMT solver. The SMT solver is automatically restarted by F* when options that affect the encoding are changed, and only at the time of a *query*, not of a pragma.
+**Note**: this pragma does not (since commit 2d524c0863bbdc4dc45b3b8a81d58290258af275, merged to master on June 24, 2019) necessarily restart the SMT solver. The SMT solver is automatically restarted by F* when options that affect the encoding are changed, and only at the time of a *query*, not of a pragma. Currently, the options that trigger a solver restart when changed are `--z3seed`, `--z3cliopt`, `--using_facts_from`, `--smtencoding.valid_intro` and `--smtencoding.valid_elim`.
 
 ### #push-options "{option list}" and #pop-options
 
