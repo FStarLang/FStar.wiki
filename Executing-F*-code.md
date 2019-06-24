@@ -24,7 +24,7 @@ F\*'s standard library.  The sources for this support library are in
 `ulib/ml` (for OCaml) and `ulib/fs` (for F\#). To build the support
 library for OCaml, run the following command in the F* directory:
 ```
-$ make -C ulib/ml
+$ make -C ulib install-fstarlib
 ```
 To compile the extracted code further and obtain an executable,
 you will need to link it with the support library.
