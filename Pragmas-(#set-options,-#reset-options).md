@@ -9,7 +9,7 @@ Provides a way of overriding options given in the command-line. This is most oft
 
 Many options can only be set at the command-line and cannot be controlled using pragmas.
 
-The following options can be set through pragmas (https://github.com/FStarLang/FStar/blob/master/src/basic/FStar.Options.fs#L749)
+The following options can be set through pragmas (https://github.com/FStarLang/FStar/blob/master/src/basic/FStar.Options.fs#L1170, `let settable = ...`)
 
 * Typechecking: `admit_smt_queries`, `initial_fuel`, `initial_ifuel`, `max_fuel`, `max_ifuel`, `min_fuel`, `lax`, `reuse_hint_for`, `split_cases`, `__temp_no_proj`, `unthrottle_inductives`, `use_eq_at_higher_order`, `z3rlimit_factor`, `z3rlimit`, `z3refresh`
 
