@@ -3,7 +3,7 @@
 Pragmas are directives that are not part of the F★ language proper. They can be used to modify the way the parser and the type checker process the rest of a file.
 
 
-### \#set-options "{option list}"
+### #set-options "{option list}"
 
 Provides a way of overriding options given in the command-line. This is most often used to modify the Z3 resource limits or the amount of fuel and inversion fuel used to typecheck part of a file. 
 
@@ -11,19 +11,27 @@ Many options can only be set at the command-line and cannot be controlled using 
 
 The following options can be set through pragmas (https://github.com/FStarLang/FStar/blob/master/src/basic/FStar.Options.fs#L749)
 
-* Typechecking: `admit_smt_queries`, `cardinality`, `eager_inference`, `initial_fuel`, `initial_ifuel`, `max_fuel`, `max_ifuel`, `min_fuel`, `inline_arith`, `lax`, `reuse_hint_for`, `split_cases`, `__temp_no_proj`, `unthrottle_inductives`, `use_eq_at_higher_order`, `use_tactics`, `z3rlimit_factor`, `z3rlimit`, `z3refresh`
+* Typechecking: `admit_smt_queries`, `initial_fuel`, `initial_ifuel`, `max_fuel`, `max_ifuel`, `min_fuel`, `lax`, `reuse_hint_for`, `split_cases`, `__temp_no_proj`, `unthrottle_inductives`, `use_eq_at_higher_order`, `z3rlimit_factor`, `z3rlimit`, `z3refresh`
 
 * Debugging: `debug`, `debug_level`, `detail_errors`, `hide_genident_nums`, `hide_uvar_nums`, `hint_info`, `log_types`, `log_queries`, `print_before_norm`, `print_bound_var_types`, `print_effect_args`, `print_fuels`, `print_full_names`, `print_implicits`, `print_universes`, `print_z3_statistics`, `prn`, `show_signatures`, `silent`, `timing`, `trace_error`
 
 Use `fstar.exe --help` to get a brief description of the behaviour of each option
 
-   
 ### #reset-options ["{option list}"]
 
-Restores the options given originally in the command-line; then adds the options given. It also restarts the SMT solver process.
+Restores the options given originally in the command-line; then adds the options given.
 
-Although currently, `#reset-options` restarts the Z3 SMT solver process as a side effect, the plan is to decouple this behaviour in a separate pragma (e.g. `#reset-solver`).
+Note: this pragma does not (since commit 2d524c0863bbdc4dc45b3b8a81d58290258af275, merged to master on June 24, 2019) necessarily restart the SMT solver. The SMT solver is automatically restarted by F* when options that affect the encoding are changed, and only at the time of a *query*, not of a pragma.
 
+### #push-options "{option list}" and #pop-options
+
+The `#push-options <opts>` pragma will push a new option state in the stack, copied from the current one and modified by setting the options given as if by a `#set-options <opts>`. The previous state can be restored by doing `#pop-options`. The stack can grow to any depth.
+
+Doing `#reset-options` will *not* pop the stack, and only affect the current option state.
+
+### #restart-solver
+
+Force a restart of the SMT solver. In normal usage, you should not need to do this, but it can be helpful in debugging flaky proofs.
 
 ### Usage examples
 
