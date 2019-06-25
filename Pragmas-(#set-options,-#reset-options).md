@@ -35,21 +35,22 @@ Force a restart of the SMT solver. In normal usage, you should not need to do th
 
 ### Usage examples
 
-If checking the definition of function `f` in a file requires higher resources and more fuel than verifying other parts of the file, one could use first `#set-options` to temporarily increase the Z3 resource limits and fuel to typecheck `f` and then `#reset-options` to restore the original settings:
+If checking the definition of function `f` in a file requires higher resources and more fuel than verifying other parts of the file, one could use first `#push-options` to temporarily increase the Z3 resource limits and fuel to typecheck `f` and then `#pop-options` to restore the original settings:
 
 ```F#
 val f: ...
 
-#set-options "--z3rlimit 50 --initial_fuel 5 --max_fuel 5 --initial_ifuel 2 --max_ifuel 2"
+#push-options "--z3rlimit 50 --initial_fuel 5 --max_fuel 5 --initial_ifuel 2 --max_ifuel 2"
 
 let f x y = ...
 
-#reset-options
+#pop-options
 ```
+
 
 ***
 
-`#set-options "--lax"` is useful to focus on parts of a file at a time, and to mark progress when working on restoring full type checking of a file following changes in other modules. For example, when working towards the end of a large file, one may want to set `--lax` at the beginning of the file to skip type checking a large chunk known to verify and then use `#reset-options` to switch back to full type checking at the point one is working on.
+`#push-options "--lax"` is useful to focus on parts of a file at a time, and to mark progress when working on restoring full type checking of a file following changes in other modules. For example, when working towards the end of a large file, one may want to push `--lax` at the beginning of the file to skip type checking a large chunk known to verify and then use `#pop-options` to switch back to full type checking at the point one is working on.
 
 See [[Working with files with huge verification times]] for an example of this usage pattern. As an alternative, you should consider using hints to speed up replaying proofs. The Emacs interactive mode also provides an easier way of lax-typechecking parts of files using the `fstar-subp-advance-or-retract-to-point-lax` command (C-c C-l).
 
