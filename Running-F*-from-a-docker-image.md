@@ -47,7 +47,7 @@ Download and run the docker image.
 
 You should now be looking at an emacs window. To make sure everything works, open the file `/FStar/FStar/examples/hello/hello.fst. You can now verify this small example using the key combination Ctrl-c followed by Ctrl-n. The background of the verified part of the code should now be coloured blue. For more information on how to use emacs with F*, see the documentation of <link>fstar-mode<\link>.
 
-##F* in docker with Emacs GUI on Windows
+## F* in docker with Emacs GUI on Windows
 
 - Install docker using the binary installer. If you have only windows home edition you may have to install Docker Quickstart Terminal.
 
