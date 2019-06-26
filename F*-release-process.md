@@ -19,9 +19,8 @@ See also [[Creating binary packages for your platform]]
 * Bump the version in `version.txt`
 
 * [Draft a new release] on GitHub using the new branch
-  (or a specific commit on that branch),
-  the version maybe followed by some mnemonic as the
-  release title, and a description of the changes.
+  (or a specific commit on that branch).
+  The release title should be the version number optionally followed by some mnemonic.
   Can use GitHub for a list of [changes between two releases] or of
   [issues closed between two dates].
 
@@ -32,7 +31,8 @@ See also [[Creating binary packages for your platform]]
 * Have the Mac volunteer create package for their platform and add
   them to the release. For Windows and Linux use the weekly build infrastructure from the first step.
 
-* Have the volunteers test the binaries for their platform
+* Have the volunteers test the bin* Have the volunteers test the binaries for their platform
+aries for their platform
   https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
 
 * Create a release tag called `v0.9.x.y` by pressing the "Publish release" button.
