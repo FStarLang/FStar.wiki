@@ -15,14 +15,14 @@ See also [[Creating binary packages for your platform]]
 
 * Bump the version in `version.txt`
 
-* Create a new branch called `v0.9.x.y`
-  (CH: or a tag, but branch works better in case any problem is discovered and it needs to be updated)
-  For alpha or beta releases use `v0.9.x.y-alpha` or `v0.9.x.y-beta`.
+* Create a new branch called `v0.9.x.y-release`.
+  For alpha or beta releases use `v0.9.x.y-alpha-release` or `v0.9.x.y-beta-release`.
 
-* [Draft a new release] on GitHub using the new branch,
+* [Draft a new release] on GitHub using the new branch
+  (or a specific commit on that branch),
   the version maybe followed by some mnemonic as the
-  release title, and a description of the changes. Can use GitHub for
-  a list of [changes between two releases] or of
+  release title, and a description of the changes.
+  Can use GitHub for a list of [changes between two releases] or of
   [issues closed between two dates].
 
 [Draft a new release]: https://github.com/FStarLang/FStar/releases/new
@@ -34,6 +34,10 @@ See also [[Creating binary packages for your platform]]
 
 * Have the volunteers test the binaries for their platform
   https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
+
+* Create a release tag called `v0.9.x.y` by pressing the "Publish release" button.
+
+* Merge the `v0.9.x.y-release` into master.
 
 * At the end of a release, please remember to update the links at:
   https://www.fstar-lang.org/#download
