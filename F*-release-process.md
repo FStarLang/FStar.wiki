@@ -11,12 +11,12 @@ See also [[Creating binary packages for your platform]]
   (helps getting nicer release notes, but only works
    well if people actually use the tracker for their work).
 
-* Push all changes to the OCaml snapshot
-
-* Bump the version in `version.txt`
+* Push all changes to the OCaml snapshot to master.
 
 * Create a new branch called `v0.9.x.y-release`.
   For alpha or beta releases use `v0.9.x.y-alpha-release` or `v0.9.x.y-beta-release`.
+
+* Bump the version in `version.txt`
 
 * [Draft a new release] on GitHub using the new branch
   (or a specific commit on that branch),
