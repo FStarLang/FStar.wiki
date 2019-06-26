@@ -31,8 +31,7 @@ See also [[Creating binary packages for your platform]]
 * Have the Mac volunteer create package for their platform and add
   them to the release. For Windows and Linux use the weekly build infrastructure from the first step.
 
-* Have the volunteers test the bin* Have the volunteers test the binaries for their platform
-aries for their platform
+* Have the volunteers test the binaries for their platform
   https://github.com/FStarLang/FStar/blob/master/INSTALL.md#testing-a-binary-package
 
 * Create a release tag called `v0.9.x.y` by pressing the "Publish release" button.
