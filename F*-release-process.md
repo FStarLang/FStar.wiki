@@ -37,7 +37,7 @@ See also [[Creating binary packages for your platform]]
 
 * Create a release tag called `v0.9.x.y` by pressing the "Publish release" button.
 
-* Merge the `v0.9.x.y-release` into master.
+* Merge the `v0.9.x.y-release` branch into master.
 
 * At the end of a release, please remember to update the links at:
   https://www.fstar-lang.org/#download
