@@ -40,3 +40,13 @@ See also [[Creating binary packages for your platform]]
 
 * At the end of a release, please remember to update the links at:
   https://www.fstar-lang.org/#download
+
+* Update third-party packages:
+  - opam: needs to be done via a pull request on [opam-repository](https://github.com/ocaml/opam-repository),
+    or you can ping Tahina
+  - Chocolatey: happens automatically every 8 hours
+  - Homebrew: still don't know how to update the
+    [formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/fstar.rb),
+    but you can ping Benjamin Beurdouche
+
+
