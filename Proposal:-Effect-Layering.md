@@ -99,6 +99,8 @@ This is also reminiscent of prior aborted attempts at indexed effects. But, agai
 
 ## Next level of implementation details:
 
+Below we get into the next level of details, in particular how the layered effects are specified, how are they type checked, (each type checking requirement is specified as _**TCn**_), and how does the typechecker code change.
+
 Let's take an example of implementing `ST a req ens` as a layered effect on top of `STATE a wp`.
 
 `ST` has two indices in the form of the requires and the ensures clauses with the following type:
