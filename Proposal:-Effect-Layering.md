@@ -209,7 +209,7 @@ _**TC6.**_ `bind_indices` has the type: `a:Type -> b:Type -> indices a -> (a -> 
 _**TC7.**_ `bind_repr` has the type: `a:Type -> b:Type -> is1:indices a -> is2:(a -> indices b) -> c1:repr_comp a is1 -> c2:(x:a -> repr_comp b (is2 x)) -> <.. optionally some implicit arguments ..> -> repr_comp b (bind_indices a b is1 is2)`. The implicit arguments in bind_repr are same as those in bind_indices?
 
 
-Coming to the combinators, e.g. `if_then_else` etc. now, each of the combinators has a definition AND an associated proof for consistency of the combinator with the same combinator of the underlying effect. For example, here is the `if_then_else` combinator for our example:
+Coming to the combinators, e.g. `if_then_else` etc. now. Each of the combinators has a definition AND an associated proof for consistency of the combinator with the same combinator of the underlying effect. For example, here is the `if_then_else` combinator for our example:
 
 ```
 let if_then_else (a:Type) (p:Type) (is_then:indices a) (is_else:indices a) : indices a =
