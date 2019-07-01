@@ -96,3 +96,178 @@ Once again the lift could be general in any subset of the involved indices.
 With this proposal, we are beginning to approach the generality of polymonads (in that indices have no prescribed structure) ... but not quite. Polymonads are even more unrestricted. http://www.cs.bham.ac.uk/~pbl/msfp2014/polymonad.pdf
 
 This is also reminiscent of prior aborted attempts at indexed effects. But, again, not quite. For instance, prior attempts were trying to define and use a generic state monad as a computation type, juggle argument orders of effects etc. which led to many implementation pitfalls. But, it is quite close ...
+
+## Next level of implementation details:
+
+Let's take an example of implementing `ST a req ens` as a layered effect on top of `STATE a wp`.
+
+`ST` has two indices in the form of the requires and the ensures clauses with the following type:
+
+```
+type req_t = heap -> Type0
+type ens_t (a:Type) = heap -> a -> heap -> Type0
+```
+
+Below we represent the indices as tuples. In general, should we enforce that the indices are n-tuples? It makes it a little easier to write the types.
+
+```
+type indices (a:Type) = req_t * ens_t a
+```
+
+Following is how the programmer would specify the effect, we define each of the functions and their intent below.
+
+```
+layered_effect {
+  ST : result:Type -> indices result -> Effect
+
+  with
+    base_effect    = STATE;
+    repr_indices   = repr_indices;
+    repr_comp      = repr_comp;
+    return_indices = return_indices;
+    return_repr    = return_repr;
+    bind_indices   = bind_indices;
+    bind_repr      = bind_repr;
+    if_then_else   = if_then_else;
+    ...            = ...  //other combinators
+}
+
+(*
+ * Div is also a layered effect with requires and ensures as its indices
+ *)
+let lift_div_st (a:Type) (is:div_indices a) : indices a =
+  fun _       -> fst is
+  fun h0 r h1 -> snd is r /\ h0 == h1
+
+sub_effect Div ~> ST = lift_div_st
+```
+
+_**TC1.**_ A layered effect has form: `a:Type -> <.. n tuple indices ..> -> Effect`
+
+
+We now describe what each of the functions are and their typechecking obligations.
+
+In its full generality, the base effect over which the current effect is layered, could itself be an indexed effect (rather than a standard wp-based effect). `repr_indices` computea the base indices from the current effect indices.
+
+In the current example, the repr effect has just one index: wp.
+
+```
+let repr_indices (a:Type) ((pre, post):indices a) : st_wp a =
+  fun p h0 -> pre h0 /\ (forall r h1. post r h1 ==> p r h1)
+```
+
+_**TC2.**_ repr_indices has the type: `a:Type -> indices a -> <.. some number of optional implicits ..> -> (base_effect indices a)`. The optional implicits allow some of the base effect indices to be left unspecified.
+
+
+`repr_comp` is the representation of the layered computation.
+
+```
+let repr_comp (a:Type) (is:indices a) : Type =
+  unit -> STATE a (repr_indices a is)
+```
+
+_**TC3.**_ repr_comp has the type: `a:Type -> is:indices a -> Type`, and its definition is an arrow ending in `base_effect a (repr_indices a is)`.
+ 
+
+`return_indices` specify the indices of a monadic return.
+
+```
+let return_indices (a:Type) (x:a) : indices a =
+  fun _       -> True,
+  fun h0 r h1 -> r == x /\ h0 == h1
+```
+
+_**TC4.**_ `return_indices` has type: `a:Type -> x:a -> <.. optionally some implicit arguments ..> -> indices a`. The optional implicit arguments leave open the possibility of leaving some returned indices unspecified, perhaps to be determined by the context.
+
+`return_repr` is the representation of a `return` in the underlying effect:
+
+```
+let return_repr (a:Type) (x:a) : repr_comp a (return_indices a x) =
+  fun _ -> x
+```
+
+_**TC5.**_ `return_repr` has the type: `a:Type -> x:a -> <.. optionally some implicit arguments ..> -> repr_comp a (return_indices a x)`. The implicit arguments in return_repr are same as those in return_indices?
+
+Similarly `bind_repr` and `bind_indices`:
+
+```
+let bind_indices (a:Type) (b:Type) (is1:indices a) (is2:a -> indices b) : indices b =
+  fun h0      -> fst is1 h0 /\ forall x h1. snd is1 h0 x h1 ==> fst (is2 x) h1,
+  fun h0 y h2 -> forall x h1. snd is1 h0 x h1 ==> snd (is2 x) h1 y h2
+
+let bind_repr (a:Type) (b:Type)
+  (is1:indices a) (is2:a -> indices b)
+  (c1:repr_comp a is1) (c2: x:a -> repr_comp b (is2 x))
+  : repr_comp b (bind_indices a b is1 is2)
+  = fun _ ->
+    let x = c1 () in
+    c2 () x
+```
+
+_**TC6.**_ `bind_indices` has the type: `a:Type -> b:Type -> indices a -> (a -> indices b) -> <.. optionally some implicit arguments ..> -> indices b`.
+
+_**TC7.**_ `bind_repr` has the type: `a:Type -> b:Type -> is1:indices a -> is2:(a -> indices b) -> c1:repr_comp a is1 -> c2:(x:a -> repr_comp b (is2 x)) -> <.. optionally some implicit arguments ..> -> repr_comp b (bind_indices a b is1 is2)`. The implicit arguments in bind_repr are same as those in bind_indices?
+
+
+Coming to the combinators, e.g. `if_then_else` etc. now, each of the combinators has a definition AND an associated proof for consistency of the combinator with the same combinator of the underlying effect. For example, here is the `if_then_else` combinator for our example:
+
+```
+let if_then_else (a:Type) (p:Type) (is_then:indices a) (is_else:indices a) : indices a =
+  fun h0      -> l_ITE p (fst is_then h0) (fst is_else h0),
+  fun h0 x h1 -> l_ITE p (snd is_then h0 x h1) (snd is_else h0 x h1)
+```
+
+_**TC8.**_ `if_then_else` has the type: `a:Type -> p:Type -> indices a -> indices a -> <.. optionally some implicit arguments ..> -> indices a`.
+
+
+To make sure that the combinator makes sense in the underlying effect, the combinator `if_then_else` is accompanied by the proof `if_then_else_consistent` with an expected type. The programmer has to provide such a proof for all the combinators: `if_then_else`, `ite_indices`, `stronger`, `close`, `assert`, `assume`, `null`, and `trivial`.
+
+```
+let if_then_else_is_consistent
+  (a:Type) (p:Type) (is_then:indices a) (is_else:indices a)
+  : Lemma (st_stronger (repr_indices a (if_then_else a p is_then is_else))
+                       (st_if_then_else a p (repr_indices is_then) (repr_indices is_else)))
+  = <.. proof ..>
+```
+
+_**TC9.**_ `if_then_else_consistent` has the expected type.
+
+
+... Similarly other combinators and their associated proofs ...
+
+
+_**TC10.**_ Lifts to this effect from some effect `E` have the type: `a:Type -> <indices of E> -> <.. some optional implicits ..> -> indices a`
+
+
+### Typechecker changes:
+
+Changing `TcUtil.bind` and other functions:
+
+We want to change these to work over layered effects and wp-based effects using the same code.
+
+
+`lift_and_destruct`:
+
+Currently `lift_and_destruct` returns:
+
+```
+let (eff_decl, _, _), (u_t1, t1, wp1), (u_t2, t2, wp2) = lift_and_destruct env c1 c2
+```
+
+It will now be instead:
+
+```
+let (eff_decl, _, _), (u_t1, t1, is1), (u_t2, t2, is2) = lift_and_destruct env c1 c2
+```
+
+where `is1` and `is2` are list of indices ... `eff_decl` may be a wp-based effect or layered effect.
+
+
+Then `bind` will apply `eff_decl.bind_wp` to `is1` and `is2` with uvars for implicit arguments.
+
+The lattice of effects will now also contain layered effects and lifts to- and from them.
+
+
+### Implementation plan
+
+I will start with AST changes for parsing and populating these layered effects, then typechecking them, and keeping them in the environment. And finally changing `TcUtil` functions to work over these.
