@@ -262,12 +262,14 @@ It will now be instead:
 let (eff_decl, _, _), (u_t1, t1, is1), (u_t2, t2, is2) = lift_and_destruct env c1 c2
 ```
 
-where `is1` and `is2` are list of indices ... `eff_decl` may be a wp-based effect or layered effect.
+where `is1` and `is2` are list of indices ... `eff_decl` may be a wp-based effect or layered effect, in which case `is1` and `is2` are singletons (wps).
 
 
-Then `bind` will apply `eff_decl.bind_wp` to `is1` and `is2` with uvars for implicit arguments.
+Then `bind` will apply `eff_decl.bind_wp` to `is1` and `is2` with fresh uvars for implicit arguments.
 
 The lattice of effects will now also contain layered effects and lifts to- and from them.
+
+`bind` and other operators will never translate a layered effect to its underlying representation themselves? I.e. programmer must specify a `lift` OR we can take `repr_indices` and use it as a `lift` if required?
 
 
 ### Implementation plan
