@@ -147,7 +147,7 @@ _**TC1.**_ A layered effect has form: `a:Type -> <.. n tuple indices ..> -> Effe
 
 We now describe what each of the functions are and their typechecking obligations.
 
-In its full generality, the base effect over which the current effect is layered, could itself be an indexed effect (rather than a standard wp-based effect). `repr_indices` computea the base indices from the current effect indices.
+In its full generality, the base effect over which the current effect is layered, could itself be an indexed effect (rather than a standard wp-based effect). `repr_indices` computes the base effect indices from the current effect indices.
 
 In the current example, the repr effect has just one index: wp.
 
