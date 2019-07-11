@@ -1,3 +1,18 @@
+## Contributors
+
+So far, active contributors to the project (in no particular order) include:
+
+* Zoe Paraskevopoulou (initial design of memory lenses, views etc)
+* Guido Martínez (initial attempts at concurrent separation logic, tactic support)
+* Danel Ahman (design and implementation of the basic effectful constructs, the logic of resources, tactics for frame computations, basic free monad for par)
+* Aymeric Fromherz (libraries for locations, mutable arrays, parallel composition, and locks)
+* Denis Merigoux (libraries for locations, permissions, front end)
+* Aseem Rastogi (layered effects)
+* Tahina Ramananandro (libraries for locations, footprints)
+* Jonathan Protzenko (extraction, front end)
+* Nikhil Swamy (design) 
+
+
 ## Background on Low*
 
 Low* is a DSL in F* that allows to build verified C-like programs. It
