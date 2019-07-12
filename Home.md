@@ -70,6 +70,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[The-many-Makefile-targets]]
 * [[Editing files in the library]]
 * [[Writing code in the intersection of F★, F# and OCaml]]
+* [[Profiling F*]]
 * [[Creating binary packages for your platform]]
 * [[F* release process]]; [[Release notes for F* 0.9.5]]
 * [[Moving to menhir]]
