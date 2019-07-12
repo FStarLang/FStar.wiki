@@ -1,4 +1,4 @@
-## Profiling FStar with Linux perf
+## Profiling F* with Linux perf
 
 perf is a statistical profiler on Linux that can profile a binary without needing instrumentation.
 
