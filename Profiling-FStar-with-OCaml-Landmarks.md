@@ -12,7 +12,6 @@ opam install landmarks
 You will need to add the following to your FStar `_tags` file:
 ```
 true:
-  ...
   package(landmarks), package(landmarks.ppx)
 ```
 
