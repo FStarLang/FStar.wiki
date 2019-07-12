@@ -1,6 +1,6 @@
-## Profiling FStar with OCaml Landmarks
+## Profiling F* with OCaml Landmarks
 
-This page describes how you can profile FStar using the OCaml Landmarks library (https://github.com/LexiFi/landmarks).
+This page describes how you can profile F* using the OCaml Landmarks library (https://github.com/LexiFi/landmarks).
 
 ### Setup
 
