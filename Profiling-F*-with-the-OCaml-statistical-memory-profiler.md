@@ -1,4 +1,4 @@
-## Profiling Fstar with the OCaml statistical memory profiler
+## Profiling F* with the OCaml statistical memory profiler
 
 There is experimental statistical memory profiler support based on:
  https://github.com/jhjourdan/ocaml/tree/memprof
