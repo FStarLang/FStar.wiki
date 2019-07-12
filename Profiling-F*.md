@@ -1,4 +1,4 @@
-## Profiling Fstar
+## Profiling F*
 
 There are multiple tools you can use to profile FStar (on Linux with OCaml extraction), in order of ease of use:
  - Linux perf: statistical profiler that requires no instrumentation and. Results can be more involved to interpret. 
