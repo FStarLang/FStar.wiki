@@ -1,4 +1,4 @@
-## Profiling FStar with Spacetime
+## Profiling F* with Spacetime
 
 The OCaml Spacetime profiler allows you to see where in your program memory is allocated.
 
