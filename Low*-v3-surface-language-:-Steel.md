@@ -83,7 +83,7 @@ with x' = &x, &y {
 You can choose to bind the second sharing pointer to a new variable or not, if you don't use it. Indeed, inside CODE you will be able to use both `x'` and `x` who will have half the original permission of `x`. For `y`, you can still use it inside CODE, but only with half of its original permission. The other half will be restored to `y` at the end of the scope. Because we expect a lot of functions to require "&" arguments, a lot of sharing will have to be done at function call. We can provide a special syntax for that: 
 
 ```
-let x0 = foobar &{y} &{z} in ...
+let x0 = foobar::(&y, &z) in ...
 ```
 
 Effectively translating in the backend to:
