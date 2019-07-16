@@ -1,9 +1,8 @@
 The Low* v3 project, whose scope is described in [[Elements of Low* v3]], has moved forward a lot during the summer of 2019. The backend of Low* v3 now includes the following elements :
 * A library for managing permissions;
-* `LowStar.Array`, a redefinition of the underlying `LowStar.Monotonic.Buffer` that uses the permissions, with `share`, `merge` operations. Arrays with different permission ids are now disjoint, and new `split` and `glue` operations that split a buffer into two sub-parts left and right of an arbitrary index return two new `loc_disjoint` pointers; `LowStar.Monotonic.Buffer` is still expressible using `LowStar.Array` for backwards compability
+* `LowStar.Array`, a redefinition of the underlying `LowStar.Monotonic.Buffer` that uses the permissions, with `share`, `merge` operations. Arrays with different permission ids are now disjoint, and new `split` and `glue` operations that split a buffer into two sub-parts left and right of an arbitrary index return two new `loc_disjoint` pointers; `LowStar.Monotonic.Buffer` should still be expressible using `LowStar.Array` for backwards compability
 * The `LowStar.RST` monad, an abstraction over ST for resource-based reasoning about stateful programs.
 * `LowStar.RST.Array`, a resource abstraction over `LowStar.Array` to expose the new permission-specific and split-glue operations in a idiomatic separation-logic-compatible way;
-* A distinction between "full resources" that can be deallocated and normal resources that can only be mutated at most (the address in memory should be preserved).
 
 Users are expected to use mainly the `LowStar.RST.Array` library to implement and prove programs in the `RST` monad. However, such code currently is cumbersome to write, especially when framing is required. Hence, we propse syntax extensions to F* that could be elaborated to Low* v3 backend constructs, and ease the writing of programs in Low* v3.
 
