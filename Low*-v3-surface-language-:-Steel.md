@@ -33,7 +33,7 @@ However, you can see a lot of redundancy in the arguments of `rst_frame` : The f
 These two elements should reduce the arguments of `rst_frame` to only the function call. Then, we can propose a syntax extension that would resemble a C-like function call: 
 
 ```
-foobar(arg1, arg2, arg3)
+foobar::(arg1, arg2, arg3)
 ```
 instead of 
 ```
@@ -43,31 +43,59 @@ It is worth noting that the `rst_frame` combinator would be used at each functio
 
 ## Reasoning about resource permissions
 
-We want `RST` functions signatures to characterize the permissions of the resources they take as arguments and that they return. Currently, permissions are specified in the `pre` and `post` of the `RST` effect because they depend on the heap. This is cumbersome, so we propose a syntax extension inspired from Rust to be able to specify these permissions as argument/return type refinements:
+We want `RST` functions signatures to characterize the permissions of the resources they take as arguments and that they return. Currently, permissions are specified in the `pre` and `post` of the `RST` effect because they depend on the heap. This is cumbersome:
 
 ```
-val f : x: &'p_x a -> y:  &mut b -> z: c -> RST (ret: &'p_x t)
-  (to_resource x <*> to_resource y <*> to_resource z) // or (x <*> y <*> z) with a sugar and polymorphic as_resource ?
-  (to_resource ret <*> to_resource x <*> to_resource y)
-  (h0 -> ...) (h0 ret h1 -> ...)
-  // AF: Should we have the annotations in the pre/post resources directly? For instance when permissions change through sharing?
+val f : (x: a) -> (y: b )-> (z: c) -> (n: U32.t) -> RST (ret: t)
+  (to_resource_a x <*> to_resource_b y <*> to_resource_c z)
+  (to_resource_t ret <*> to_resource_b x <*> to_resource_c y)
+  (requires h0 -> get_perm h0 (to_resource x) < 1.0R /\ get_perm h1 (to_resource_c) = 1.0R) 
+  (ensures h0 ret h1 -> sel (to_resource_b y) h0 == sel (to_resource_b y) h1)
 ```
 
-`z: c` means that `z` is a full resource with permission 1 in heap `h0`. Then you have two qualifiers for "normal" resources, "&" and "&mut". "&" means that the permission should be above 0 (liveness), "&mut" means that the permission should be exactly one. All of the qualifiers for the argument would refer to the value of the permission in `h0`. The qualifier for the return type would refer to `h1`. Then, we propose optional name-binding for the values of the permissions of the arguments in the form of `'p_x`. More precise specification of permissions can still be done in `pre` and `post`. 
+Here is the syntax we want to be able to use, using the `old` and `new` selectors that restrict pre and post conditions to only talking about the resources and not the entire heap:
 
-With this, one would still have to write in `post` that the permissions of the argument haven't changed during the function call (most frequent case). We could make that the default case, and specify a change in the permission of an argument resource with the syntax `x : &'(p_x -> new_p_x) a` (`p_x` is the permission of `x` in `h0`, `new_p_x` is the permission of `x` in `h1`. Be careful though : you cannot retrieve permissions that are not in your context. Permission changes thus need to be precisely tracked to retrieve the full ownership of a resource later.
+```
+val f: (x: &res_a) -> (y: res_b) -> (z: res_c) -> (n: U32.t) -> RST (ret: res_t)
+  (consumes (z)) // For multiple use <*> ? Or a list ?
+  (requires old -> full_perm (old z))
+  (ensures old ret new -> old y = new y)
+```
+
+Note that we no longer have the `to_resource` function. Instead, we have the `res_a`, `res_b` and `res_c` type which all should be instantiations of a resource typeclass that provides the `<*>` operation, the `view`, the `inv`. It is up to `res_a` to provide a method for retrieving the buffer or the pointer behind it if you want.
+
+The backend should infer the aggregate of all the resources in the arguments for the "resources before" clause. For the "resources after" part, the backend will do a frame delta, removing what is in the (optional) `consumes` clause and adding  whatever resource is returned by the function. If you want to return a tuple then we need to provide helpers like `res_pair res0_t res1_t` that will instantiate the typeclass correctly from multiple instantiations.
+
+Then you have the qualifier for shared resources, "&". "&" means that the permission is above 0 (liveness) and strictly under 1, and that its value is the same in h0 and h1. Why do we add "strictly under 1" ? Because then we don't have to specify that the `sel` of the resource is conserved by the function. This is an opinionated choice, that will actually force the programmer to share the full resource before calling the function. But the claim is that will force the programmer to explicitly specify that most of the resources are untouched by the function, which greatly increase code readability. "&" will correspond to the most classic situation of a read-only buffer in a function, hence its special syntactic treatment.
+
+`y: res_b` or `z: res_c` doesn't provide any information on the permission, other than it is strictly above 0: you have to specify it in the pre and post.
 
 ## Sharing elaboration
 
 Right now, resource sharing is done via an explicit function call. However, we could introduce a syntactic sugar for scoped sharing that doesn't require you to call `merge` explicitely:  
 
 ```
-with x' = &x, &y, &mut z {
-   ...
+with x' = &x, &y {
+  CODE
 }
 ```
 
-You can choose to bind the second sharing pointer to a new variable or not, if you don't use it. The `&mut z` for is sugar for the current `frame_full_array` function.
+You can choose to bind the second sharing pointer to a new variable or not, if you don't use it. Indeed, inside CODE you will be able to use both `x'` and `x` who will have half the original permission of `x`. For `y`, you can still use it inside CODE, but only with half of its original permission. The other half will be restored to `y` at the end of the scope. Because we expect a lot of functions to require "&" arguments, a lot of sharing will have to be done at function call. We can provide a special syntax for that: 
+
+```
+let x0 = foobar &{y} &{z} in ...
+```
+
+Effectively translating in the backend to:
+
+```
+let x0 = with &y, &z {
+  foobar y z
+} in ...
+```
+
+
+
 
 ## Local mutable variables 
 
