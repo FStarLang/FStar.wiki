@@ -98,6 +98,11 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[F* tactics proposal]] (original design of tactics in relation to Lean)
 * [[Generalizing tactics to customize the behavior of F*]]
 
+#### Low* proposals
+
+* [[Elements-of-Low*-v3]]
+* [[Low*-v3-surface-language-:-Steel]]
+
 ### List of project topics on F*
 
 * [[Project topics on F*]]
