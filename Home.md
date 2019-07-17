@@ -101,6 +101,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 #### Low* proposals
 
 * [[Elements-of-Low*-v3]]
+* [[Abstractions-for-Reasoning-about-Memory-in-F*-Low*]]
 * [[Low*-v3-surface-language-:-Steel]]
 
 ### List of project topics on F*
