@@ -109,6 +109,7 @@ x := x1 + 1;
 
 This could be elaborated in the backend to a specific map of local mutable variables. But if we elaborate it to a standard pointer resource, then we can do `with x' = &x { ... }` and allow permission manipulations on those local variables.
 
+For a model of mutable local variables separate from resources, see: https://github.com/FStarLang/FStar/blob/0bbd0cc90345d8b969582405c3bc6aa5a8f62f33/examples/lowstar_resources/LocalVariables.fst
 
 
 
