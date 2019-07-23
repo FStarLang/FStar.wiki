@@ -69,7 +69,7 @@ got expression "elem2" of type "(Module.entry (Module.property elem1))"
 
 You can use " --__temp_no_proj Module" to disable the creation of `projectee`'s. 
 
-<div id='inconsistent-ocaml-files'/>
+<a name="inconsistent-ocaml-files"><a/>
 ### What to do about inconsistent OCaml object files?
 
 Sometimes OCaml files are inconsistent and need to be deleted, here is an example with its specific solution: 
