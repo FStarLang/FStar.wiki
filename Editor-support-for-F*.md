@@ -4,8 +4,8 @@ including syntax highlighting and interactive development.
 
 ### Emacs (recommended)
 
-[fstar-mode] supports F★'s new IDE protocol, including completion, type hints,
-documentation queries, and quick navigation.
+[fstar-mode] supports F★'s new IDE protocol described below on this page,
+and includes support for completion, type hints, documentation queries, and quick navigation.
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
@@ -17,7 +17,7 @@ documentation queries, and quick navigation.
 [vsfstar]: https://github.com/artagnon/vsfstar
 [Visual Studio Code]: https://code.visualstudio.com
 
-### Vim (outdated)
+### Vim (discontinued, last updated Mar 2016)
 
 [VimFStar] is a [Vim] plugin for F★ that supports interactive development and
 syntax highlighting.
@@ -25,7 +25,7 @@ syntax highlighting.
 [Vim]: http://www.vim.org/
 [VimFStar]: https://github.com/FStarLang/VimFStar
 
-### Atom (outdated)
+### Atom (discontinued, last updated Jun 2017)
 
 The [Atom] package for F★ supports
 syntax highlighting via [atom-fstar] and interactive development via [fstar-interactive].
