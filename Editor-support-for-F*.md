@@ -1,5 +1,5 @@
 You can edit F★ code using your favourite text editor, but Emacs,
-Atom, and Vim have extensions that add special support for F★,
+Visual Studio Code, Atom, and Vim have extensions that add special support for F★,
 including syntax highlighting and interactive development.
 
 ### Emacs (recommended)
