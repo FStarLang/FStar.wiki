@@ -25,7 +25,7 @@ syntax highlighting.
 [Vim]: http://www.vim.org/
 [VimFStar]: https://github.com/FStarLang/VimFStar
 
-### Atom (discontinued, last updated Jun 2017)
+### Atom (discontinued, last updated Jun/Nov 2017)
 
 The [Atom] package for F★ supports
 syntax highlighting via [atom-fstar] and interactive development via [fstar-interactive].
