@@ -10,6 +10,13 @@ documentation queries, and quick navigation.
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
 
+### Visual Studio Code (new)
+
+[vsfstar] is a [Visual Studio Code] extension for F* based on the LSP protocol. It currently includes support for syntax highlighting, code completion, and jump to definition.
+
+[vsfstar]: https://github.com/artagnon/vsfstar
+[Visual Studio Code]: https://code.visualstudio.com
+
 ### Vim (outdated)
 
 [VimFStar] is a [Vim] plugin for F★ that supports interactive development and
