@@ -1,1 +1,1 @@
-This is a placeholder. Content coming up soon.
+Download [Visual Studio Code Insiders](https://code.visualstudio.com/insiders/) and install the "F* Syntax Highlighting" and "vsfstar" extensions (<kbd>⇧⌘X</kbd>). In your preferences (<kbd>⌘,</kbd>), set `vsfstar.path` to point to the "fstar.exe" binary you built from the master branch of F*.
