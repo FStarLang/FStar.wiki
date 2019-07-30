@@ -5,7 +5,7 @@ including syntax highlighting and interactive development.
 ### Emacs (recommended)
 
 [fstar-mode] supports F★'s new IDE protocol described below on this page,
-and includes support for completion, type hints, documentation queries, and quick navigation.
+and includes support for interactive proofs, syntax highlighting, completion, type hints, documentation queries, and quick navigation.
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
