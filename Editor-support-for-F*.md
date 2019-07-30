@@ -14,6 +14,8 @@ and includes support for completion, type hints, documentation queries, and quic
 
 [vsfstar] is a [Visual Studio Code] extension for F* based on the LSP protocol. It currently includes support for syntax highlighting, code completion, and jump to definition.
 
+Instructions: Download [Visual Studio Code Insiders](https://code.visualstudio.com/insiders/) and install the "F* Syntax Highlighting" and "vsfstar" extensions (look for "Extensions" in the left ribbon). In your preferences (`Code > Preferences > Settings` on macOS, `File > Preferences > Settings` on Linux/Windows), set `vsfstar.path` to point to the full path of the "fstar.exe" binary you built from the master branch of F* -- use forward-slashes in the path on Windows.
+
 [vsfstar]: https://github.com/artagnon/vsfstar
 [Visual Studio Code]: https://code.visualstudio.com
 
