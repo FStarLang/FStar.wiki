@@ -19,7 +19,7 @@ Now run fstar, using the environment variable OCAML_SPACETIME_INTERVAL to turn o
 ```
 e.g.
 ```
-OCAML_SPACETIME_INTERVAL=100 bin/fstar.exe --admit_smt_quereies true --warn_error -271 --z3cliopt 'timeout=600000' --use_hints --use_extracted_interfaces true examples/micro-benchmarks/Unit1.Parser.fst
+OCAML_SPACETIME_INTERVAL=100 bin/fstar.exe --admit_smt_queries true --warn_error -271 --z3cliopt 'timeout=600000' --use_hints --use_extracted_interfaces true examples/micro-benchmarks/Unit1.Parser.fst
 ```
 This will output a file of the form `spacetime-<pid>`.
 
