@@ -1,4 +1,4 @@
-The Low* v3 project, whose scope is described in [[Elements of Low* v3]], has moved forward a lot during the summer of 2019. The backend of Low* v3 now includes the following elements :
+The Steel project, whose scope is described in [[Elements of Low* v3]] and explained in [[Steel]], has moved forward a lot during the summer of 2019. The backend of Low* v3 now includes the following elements :
 * A library for managing permissions;
 * `LowStar.Array`, a redefinition of the underlying `LowStar.Monotonic.Buffer` that uses the permissions, with `share`, `merge` operations. Arrays with different permission ids are now disjoint, and new `split` and `glue` operations that split a buffer into two sub-parts left and right of an arbitrary index return two new `loc_disjoint` pointers; `LowStar.Monotonic.Buffer` should still be expressible using `LowStar.Array` for backwards compability
 * The `LowStar.RST` monad, an abstraction over ST for resource-based reasoning about stateful programs.
