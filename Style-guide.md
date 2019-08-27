@@ -48,6 +48,8 @@
 
 * Use descriptive, multi-character names for top-level names, especially those exported by a module. (i.e., contrary to OCaml style, prefer giving names like `PartialMap.partial_map` rather than `PartialMap.t`, particularly as the module name may often be abbreviated or opened) 
 
+* Redefining commonly used operators with different semantics is a bad idea. We should avoid doing this. Redefining them while preserving semantics is better, but even that should be done rarely. For an example of this, see FStar.Integers, which redefines all the arithmetic operators, extending their domains from just mathematical integers to machine integers also. That's quite special, but at least it does this while preserving their semantics on math integers.
+
 # Formatting type annotations
 
 * Annotate all top-level terms with their full types. This may take one of the following forms:
