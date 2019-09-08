@@ -14,3 +14,4 @@ For the date, enter the earliest Monday that you'd like to present or leave it b
 | Benjamin Beurdouche | MLS | ? |
 | Santiago     | Hacl* loop combinators | May 13 |
 | Jay          | A "standard" F* project repository | ? |
+| Tom          | Performance profiling for F* in OCaml | August | 
