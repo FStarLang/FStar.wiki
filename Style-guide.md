@@ -252,3 +252,38 @@ let x = 5  (* like this? *)
 ```
 
 - multi-line comments
+
+# Documentation
+
+There are two styles of writing documentations for F* programs: `fsdoc` and `fslit`. Both styles are intended for different purposes but can and should coexist.
+
+Before writing documentation, it is strongly encouraged to create `.fsti` interface files with all your modules.
+
+## `fsdoc`
+
+`fsdoc` is the basic documentation style, akin to `ocamldoc`. `fsdoc` comments are introduced by the `(** ... *)` construct. Here is when you should use them.
+
+* `val` documentation: each `val` should have a single-line short comment describing its use. Ideally, this is displayed in the interactive mode when hovering the symbol. You should also include, after the short single-line comment, examples of usage of the `val`:
+
+```fstar
+(** Bla bla bla
+
+    Example:
+    {[
+        let x : nat = 1 in
+        foo y
+    ]}
+*)
+```
+
+* Document sectioning: use `fsdoc` header comments to clearly mark sections and subsections inside your module. You can use big headers (`(*** ... *)`) or smaller headers (`(***** ... *)`).
+
+## `fslit`
+
+`fslit` is a reStructuredText-based documentation tool whose goal is to create tutorials and walkthroughs in a literate programming style. You should use it in complement with `fsdoc` to provide a more verbose and linear way for a user to understand your module by reading it from top to bottom.
+
+`fslit` comments are introduced by the `///` syntax at the beginning of the line and use reStructuredText syntax for formatting. Here is what you should use them for.
+
+* Module statement of purpose: there should be an `fslit` comment at the beginning or the module describing what it aims to achieve and how, with mentions of relevant papers or external sources of documentation for concepts.
+
+* Code walkthrough: between two `val`s, you can insert an `fslit` comment to tell a story about how the module unrolls, patterns of usage between multiple `val`s, etc.
