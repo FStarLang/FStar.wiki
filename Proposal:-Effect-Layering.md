@@ -48,7 +48,7 @@ At https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.f
 
 Whereas the StateExn example of the previous section encapsulated a certain computational monad, revealing it for extraction purposes, here the new effect layer simply packages new reasoning principles for `RSTATE` computations that are proven sound in terms of their underlying `STATE` represenations.
 
-## Some technical requirements and non-requirements of layered effects (Outdated, will be updated soon)
+## Some technical requirements and non-requirements of layered effects (Rest of this page is outdated, will be updated soon)
 
 
 1. Layered effects can carry an arbitrary number and structure of indices following the result type, i.e., we allow `L a i1... in`. Unlike the WP index of existing F* effects, these indices need not form a monad or obey any predetermined structure.
