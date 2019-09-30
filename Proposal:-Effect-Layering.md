@@ -41,15 +41,15 @@ These definitions and the `layered effect` declaration introduce a new effect co
 
 During extraction, the `StateExn` computation type is reified to its underlying representation---the extracted code explicitly processes exceptions via their representation, but the source code need not.
 
-## An effect for a separation logic of resources (Outdated, to be updated soon)
-
+## An effect for a separation logic of resources
 In https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.fst#L131, we define `RSTATE`, an indexed effect layered again on FStar.HyperStack.ST.STATE, but this time encapsulating a separation logic of abstract resource.
 
 At https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.fst#L158 we define a custom rule for the sequential composition of `RSTATE` computations.
 
 Whereas the StateExn example of the previous section encapsulated a certain computational monad, revealing it for extraction purposes, here the new effect layer simply packages new reasoning principles for `RSTATE` computations that are proven sound in terms of their underlying `STATE` represenations.
 
-## Some technical requirements and non-requirements of layered effects
+## Some technical requirements and non-requirements of layered effects (Outdated, will be updated soon)
+
 
 1. Layered effects can carry an arbitrary number and structure of indices following the result type, i.e., we allow `L a i1... in`. Unlike the WP index of existing F* effects, these indices need not form a monad or obey any predetermined structure.
 
