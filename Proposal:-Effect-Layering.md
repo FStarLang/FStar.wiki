@@ -41,7 +41,7 @@ These definitions and the `layered effect` declaration introduce a new effect co
 
 During extraction, the `StateExn` computation type is reified to its underlying representation---the extracted code explicitly processes exceptions via their representation, but the source code need not.
 
-## An effect for a separation logic of resources
+## An effect for a separation logic of resources (Outdated, to be updated soon)
 
 In https://github.com/FStarLang/FStar/blob/danel_lowstar_lens/ulib/LowStar.RST.fst#L131, we define `RSTATE`, an indexed effect layered again on FStar.HyperStack.ST.STATE, but this time encapsulating a separation logic of abstract resource.
 
