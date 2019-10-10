@@ -125,8 +125,8 @@ FStar.Int64.fst ||| numeric
 || FStar.Reflection.Formula.fst ||| reflection
 || FStar.Reflection.fst ||| reflection
 || FStar.Reflection.Types.fsti ||| reflection
-|| FStar.ReflexiveTransitiveClosure.fst ||| math
-|| FStar.ReflexiveTransitiveClosure.fsti ||| math
+|santiago| FStar.ReflexiveTransitiveClosure.fst ||| math
+|santiago| FStar.ReflexiveTransitiveClosure.fsti ||| math
 || FStar.Relational.Comp.fst | | legacy |
 || FStar.Relational.Relational.fst  || legacy |
 || FStar.Relational.State.fst || legacy |
@@ -148,7 +148,7 @@ FStar.Int64.fst ||| numeric
 || FStar.Tactics.Canon.fst ||| tactics
 || FStar.Tactics.CanonCommMonoid.fst ||| tactics
 || FStar.Tactics.CanonCommMonoidSimple.fst ||| tactics
-|| FStar.Tactics.CanonCommSemiring.fst ||| tactics
+|santiago| FStar.Tactics.CanonCommSemiring.fst ||| tactics
 || FStar.Tactics.CanonCommSwaps.fst ||| tactics
 || FStar.Tactics.CanonMonoid.fst ||| tactics
 || FStar.Tactics.Derived.fst ||| tactics
