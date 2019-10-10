@@ -70,7 +70,7 @@ FStar.Int64.fst ||| numeric
 |aseem| FStar.Map.fst ||| container
 |aseem| FStar.Map.fsti ||| container
 || FStar.MarkovsPrinciple.fst ||| math
-|| FStar.Math.Lemmas.fst ||| math
+|aymeric| FStar.Math.Lemmas.fst ||| math
 || FStar.Math.Lib.fst ||| math
 || FStar.Matrix2.fsti || legacy | container
 || FStar.Modifies.fst ||| memory-model
