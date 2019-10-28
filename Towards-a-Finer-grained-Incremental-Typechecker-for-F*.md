@@ -3,7 +3,7 @@ A main obstacle towards scaling F\* towards verifying large
 developments is its usability. Usability covers many dimensions,
 ranging from documentation to better error reports. This note focuses
 on just a few of them: notably, latency of typechecking; better error
-localization; and improved syntactic structure.
+localization; and control over proof contexts.
 
 So far, perhaps the biggest step towards improving the usability of
 F\* has been its support for incrementally typechecking top-level
