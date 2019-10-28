@@ -115,14 +115,14 @@ next section.
 The main idea of the revised syntax is to introduce introduce two new
 syntactic forms for sequential and branching control flow that are
 easily extensible with additional fragments. For example, one could
-write the following block of sequentially composed terms, whose value
-is just the value of the last var, i.e., `xn`.
+write the following block of sequentially composed terms:
 
 ```
 begin_seq
-var x1:C1 = e1
+var x1 = e1
 ...
-var xn:Cn = en
+var xn = en
+return e
 end_seq
 ```
 
@@ -175,7 +175,7 @@ fragment
 
 ### Some examples
 
-Here are some examples of progresssions of incomplete valid programs,
+Here are some examples of programs,
 extended incrementally to a complete programs in stages.
 
 1. Double:
@@ -356,8 +356,8 @@ But, the `check` in the first branch repeatedly checks that the
 partial computations validate the goal, e.g., perhaps repeatedly
 proving some assertions in prior fragments already processed. We could
 try to be finer about this and turn those prior assertions into
-assumes when checking the continuation.
-
+assumes when checking the continuation. Or, perhaps support for 
+"effectful calc" statements would help here.
 
 Similarly, when checking a `begin_match x : C` each case is checked in
 isolation, and when the `end_match` is processed, we emit an
