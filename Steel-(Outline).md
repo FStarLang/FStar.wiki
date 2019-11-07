@@ -183,7 +183,7 @@ of varying complexity.
 
 #### Doubly linked lists
 
-#### Schorr-Waite algorithm on trees
+#### Schorr-Waite algorithm on graphs
 
 #### Concurrent merge sort on arrays
 
