@@ -365,7 +365,7 @@ exhaustiveness check.
 
 ## Editor support, for non-linear editing
 
-As described so far, we need to particular support from the editor
+As described so far, we need no particular support from the editor
 environment to support incrementality.
 
 However, the form of incrementality that we get is limited in that
