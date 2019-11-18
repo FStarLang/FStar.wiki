@@ -395,3 +395,8 @@ filled incrementally doesn't seem too much harder---we just need a way
 to focus on a hole within an expression tree, perhaps using a zipper
 like structure on our syntax trees.
 
+## More lightweight syntax (added by Catalin)
+
+At least for cases where the top level type annotation is anyway inferred, we could make it easier to switch code from non-incremental to incremental mode and back, by considering a more lightweight syntax. For instance, code written in `{` and `}` could be automatically switched from non-incremental (let) to incremental (var).
+
+A less ambitious idea is that we could make the current sliding admit less heavy by introducing syntax for "admitted blocks". Any code within say `{{` and `}}` is desugared to `admit()`.
