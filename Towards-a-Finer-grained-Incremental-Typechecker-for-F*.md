@@ -400,3 +400,65 @@ like structure on our syntax trees.
 At least for cases where the top level type annotation is anyway inferred, we could make it easier to switch code from non-incremental to incremental mode and back, by considering a more lightweight syntax. For instance, code written in `{` and `}` could be automatically switched from non-incremental (let) to incremental (var).
 
 A less ambitious idea is that we could make the current sliding admit less heavy by introducing syntax for "admitted blocks". Any code within say `{{` and `}}` is desugared to `admit()`.
+
+## Coq-like sections (Santiago)
+
+Sections à la Coq support a subset of the features above, but go a long way alleviating most of the issues (latency of typechecking; error localization; and control over SMT context). What I like the most about sections in Coq is that the syntax in non-intrusive and that it fits naturally the style of interactive verification in editors, in that a partially typechecked module is always a prefix of a file.
+
+Example:
+```FStar
+begin_section Double
+
+var x : ref int
+
+local
+val read (#a:Type) (r:ref a) : ST a 
+  (fun _ -> True) 
+  (fun h0 v h1 -> h0 == h1 /\ v == sel h0 r)
+let read #a r = !r
+
+local
+val write (#a:Type) (r:ref a) (v:a) : ST unit 
+  (fun _ -> True) 
+  (fun h0 _ h1 -> modifies (Set.singleton (addr_of r)) h0 h1 /\ sel h1 r == v)
+let write #a r v = r := v
+
+val double: unit -> ST unit
+  (fun _ -> True)
+  (fun h0 _ h1 -> modifies (Set.singleton (addr_of x)) h0 h1 /\ sel h1 x == 2 * sel h0 x)
+let double () = 
+  let v = read x in
+  write x (v + v)
+  
+end_section Double
+```
+
+`x`, `read` and `write` are only bound inside the section. When the section is closed, definitions without a `local` qualifier are generalized over variables declared in the section, while local definitions are inlined. E.g., the above would be equivalent to writing
+```FStar
+val double: x:ref int -> unit -> ST unit
+  (fun _ -> True)
+  (fun h0 _ h1 -> modifies (Set.singleton (addr_of x)) h0 h1 /\ sel h1 x == 2 * sel h0 x)
+let double x () = 
+  let v = !x in
+  x := v + v
+```
+
+## Agda-like holes (Santiago)
+
+A more ambitious proposal would be to support something similar to Agda holes. This changes radically the interactive verification experience.
+One can use `?` as a placeholder for any expression (including one with a computational type):
+```FStar
+val double: x:ref int -> ST unit
+  (fun _ -> True)
+  (fun h0 _ h1 -> modifies (Set.singleton (addr_of x)) h0 h1 /\ sel h1 x == 2 * sel h0 x)
+let double x () = 
+  let v = ? in
+  x := v + v
+```
+Typechecking this replaces `?` with a hole of an appropriate type. The editor should provide support for seeing this type and filling it in, potentially with expressions with additional placeholders:
+```FStar
+?1 : x:ref int -> unit -> ST a
+  (fun _ -> True)
+  (fun h0 v h1 -> modifies (Set.singleton (addr_of x)) h0 h1 /\ 2 * v == 2 * sel h1 x)
+```
+Doing this for computational types is challenging, but perhaps restricting where placeholders can appear (e.g. as the right-hand-side of a `let` or `match` branch) makes it manageable?
