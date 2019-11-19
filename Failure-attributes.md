@@ -15,7 +15,7 @@ When we want to ensure that, beyond just failing, the definition fails for the r
 
 When running with `--lax`, it is probably the case that many of the things expected to fail actually succeed since we are not fully checking them. Hence, definitions marked with `expect_failure` are actually just skipped when lax-checking.
 
-However, we can check for things that are supposed to fail *even* lax-checking by using the `expect_lax_failure` attribute, which has pretty much the same semantics (and can take an optional error list), except that the definitions do not get skipped on failure.
+However, we can check for things that are supposed to fail *even* lax-checking by using the `expect_lax_failure` attribute, which has pretty much the same semantics (and can take an optional error list), except that the definitions do not get skipped in lax mode.
 ```ocaml
 #set-options "--lax"
 [@expect_failure] let test5 = 1 + 'a' // ignored, so OK
