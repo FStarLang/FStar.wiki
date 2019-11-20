@@ -363,7 +363,7 @@ Similarly, when checking a `begin_match x : C` each case is checked in
 isolation, and when the `end_match` is processed, we emit an
 exhaustiveness check.
 
-### Effectful calc
+### Effectful calc (Guido)
 
 For hiding facts, would it be enough to do something like this?
 
@@ -391,7 +391,8 @@ let test () : Lemma (requires p) (ensures r) =
   ()
 ```
 
-I think this can easily be turned into a calc-like syntax for doing proofs.
+I think this can easily be turned into a calc-like syntax for doing proofs. This example
+is just for `Lemma` but should generalize to other effects too (though it cannot be effect-polymorphic sadly).
 
 
 ## Incrementally checking let-bindings (Guido)
