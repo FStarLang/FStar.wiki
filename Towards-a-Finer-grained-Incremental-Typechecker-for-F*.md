@@ -363,7 +363,38 @@ Similarly, when checking a `begin_match x : C` each case is checked in
 isolation, and when the `end_match` is processed, we emit an
 exhaustiveness check.
 
-### Incrementally checking let-bindings (Guido)
+### Effectful calc
+
+For hiding facts, would it be enough to do something like this?
+
+```fstar
+let wrap (pre post : prop)
+         (proof : unit -> Lemma (requires pre) (ensures post))
+         : Lemma (requires pre) (ensures post) =
+         proof ()
+
+assume val p : prop
+assume val q : prop
+assume val r : prop
+
+assume val pq : unit -> Lemma (requires p) (ensures q)
+assume val qr : unit -> Lemma (requires q) (ensures r)
+
+let test () : Lemma (requires p) (ensures r) =
+  assert p;
+  wrap p r (fun () ->
+    wrap p q pq;
+    wrap q r qr
+  );
+  //assert q; // fails, `q` is hidden here
+  assert r;
+  ()
+```
+
+I think this can easily be turned into a calc-like syntax for doing proofs.
+
+
+## Incrementally checking let-bindings (Guido)
 
 Here's an idea for obtaining incrementality without introducing a new construct for it.
 Start with this context:
@@ -403,7 +434,7 @@ Once `CONT` gets further defined (or we take another step), we can repeat this p
 
 Note that this is completely generic in the effect, we are only doing some VC magic by splitting. This might not work so well for some effects (e.g. angelic nondeterminism.. I think?), but we should be safe for all effects currently in use. 
 
-#### Many queries?
+### Many queries?
 
 This involves many SMT queries. However the contexts for each subquery are incrementally growing, so we could imagine an interaction such as:
 
