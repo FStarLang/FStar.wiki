@@ -455,6 +455,10 @@ This involves many SMT queries. However the contexts for each subquery are incre
 ;; more until we discharge all pieces ....
 (pop)
 ```
+(This is also different from the current interaction in that
+assert/declare parts of the VC incrementally instead of just
+checking it in one go. This change should not be consequential,
+I think.)
 
 However, the `(prove pre_g)` is really:
 ```smt2
@@ -463,7 +467,7 @@ However, the `(prove pre_g)` is really:
 (check-sat)
 (pop)
 ```
-And I think the `pop` will discard all of the state that the SMT accumulated in the proof of `pre_g`... I was hoping doing this incremental style would allow for reuse, but sadly it doesn't look like it at a first glance.
+And I think the `pop` will discard all of the state that the SMT accumulated in the proof of `pre_g`... I was hoping doing this incremental style would allow for reuse, but sadly it doesn't look like it at a first glance. The double negation of the formula we really want to prove makes these contexts not really monotonic...
 
 
 ## Editor support, for non-linear editing
