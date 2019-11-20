@@ -363,6 +363,77 @@ Similarly, when checking a `begin_match x : C` each case is checked in
 isolation, and when the `end_match` is processed, we emit an
 exhaustiveness check.
 
+### Incrementally checking let-bindings (Guido)
+
+Here's an idea for obtaining incrementality without introducing a new construct for it.
+Start with this context:
+```fstar
+assume val g : unit -> Pure int (requires pre) (ensures post)
+// which is really:
+assume val g : unit -> PURE int (fun p -> pre /\ (forall x. post x ==> p x))
+
+val f : unit -> PURE int WPf // some concrete WPf
+```
+
+Let's now check `f` incrementally, which begins with a call to `g`.
+```fstar
+let f () =
+  let x = g () in
+  CONT
+```
+For some body `CONT`, which we could even not know at this stage. The well-typedness of `f` is provided by the formula:
+```
+WPf `stronger` WP(body_of_f)
+= WPf `stronger` bind_wp WPg WPCONT
+= forall p. WPf p ==> WPg (fun x -> WPCONT x p)
+```
+We'll now unfold `WPg`, which happens to come from a requires/ensures, but it doesn't have to be.
+```
+  forall p. WPf p ==> pre /\ forall x. post x ==> WPCONT x p
+```
+Now, we don't know this formula since we don't know `WPCONT` (yet), but we can already check part of it: the `pre` part. We can split this into:
+```
+p, WPf p |= pre
+p, WPf p, x, post x |= WPCONT x p
+```
+The first VC is the precondition of the `g` call in the proper logical context, the second one
+is the VC for the continuation.
+
+Once `CONT` gets further defined (or we take another step), we can repeat this procedure and break down the VC more and more.
+
+Note that this is completely generic in the effect, we are only doing some VC magic by splitting. This might not work so well for some effects (e.g. angelic nondeterminism.. I think?), but we should be safe for all effects currently in use. 
+
+#### Many queries?
+
+This involves many SMT queries. However the contexts for each subquery are incrementally growing, so we could imagine an interaction such as:
+
+```smt2
+;; common prefix
+(push)
+(declare-const p)
+(assert (WPf p))
+
+;; check pre_g
+(prove pre_g)
+
+;; continue with context
+(declare-const x)
+(assert (post_g x))
+
+;; more until we discharge all pieces ....
+(pop)
+```
+
+However, the `(prove pre_g)` is really:
+```smt2
+(push)
+(assert (not pre_g))
+(check-sat)
+(pop)
+```
+And I think the `pop` will discard all of the state that the SMT accumulated in the proof of `pre_g`... I was hoping doing this incremental style would allow for reuse, but sadly it doesn't look like it at a first glance.
+
+
 ## Editor support, for non-linear editing
 
 As described so far, we need no particular support from the editor
