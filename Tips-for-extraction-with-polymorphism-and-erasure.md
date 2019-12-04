@@ -121,3 +121,5 @@ val of_buffer (l:UInt32.t) (#p #q:_) (buf:B.mbuffer UInt8.t p q{B.length buf == 
 
 *)
 ```
+
+This suggests maybe adding an attribute to some type functions so that they will be unconditionally erased in extraction to unit, rather than surviving as a type variable. In this case, FStar.Preorder.preorder could be tagged with the attribute. This may solve those extraction issues for those functions where there are not enough arguments to be permuted with those type functions (infamously, `LowParse.Slice.slice`)
