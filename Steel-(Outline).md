@@ -139,7 +139,7 @@ where
 `RCST` computations can be composed using combinators for
 
 - returning pure values
-- sequentially composition
+- sequential composition
 - branching composition
 - parallel composition
 
