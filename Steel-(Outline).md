@@ -198,7 +198,7 @@ can be used to interoperate with existing verified code in Low\*.
 Our instantiation shows how Low*'s specification style of dynamic
 frames can be accommodated within a fragment of Steel rCSL.
 
-We evaluate this by building verifying the following programs:
+We evaluate this by verifying the following programs:
 
 * ChaCha20 and Poly1305, a cryptographic algorithms in HACL*, verified
   in Steel but interoperating with existing Low* libraries.
