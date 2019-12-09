@@ -200,14 +200,14 @@ frames can be accommodated within a fragment of Steel rCSL.
 
 We evaluate this by verifying the following programs:
 
-* ChaCha20 and Poly1305, a cryptographic algorithms in HACL*, verified
-  in Steel but interoperating with existing Low* libraries.
+* ChaCha20 and Poly1305, cryptographic algorithms in HACL*, verified
+  in Steel, but interoperating with existing Low* libraries.
 
-* A secure file transfer application, programmed and verified in Steel
+* A secure file transfer application, programmed and verified in Steel,
   but making use of the verified EverCrypt library in Low* for its
   cryptographic needs.
 
-* A concurrent TLS terminator application programmed in Steel but
+* A concurrent TLS terminator application programmed in Steel, but
   built on top of a verified implementation of the TLS-1.3 handshake
   in Low*.
 
