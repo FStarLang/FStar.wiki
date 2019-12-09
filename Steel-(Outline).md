@@ -117,7 +117,7 @@ We provide two instantiations of the semantics:
 Using F*'s effect system, in particular its new support for "layered
 effects", we package the semantics from (1) into a new computation
 type in F* embodying the refined CSL quintuple described earlier. The
-computation type, `RCST` for "refined concurrenct state", has the
+computation type, `RCST` for "refined concurrent state", has the
 form:
 
 ```
