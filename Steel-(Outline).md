@@ -213,6 +213,8 @@ We evaluate this by verifying the following programs:
 
 ## A work plan
 
+(elaborated in https://github.com/FStarLang/FStar/issues/1894)
+
 In dependence order (concurrent tasks are given the same label)
 
 a. Settle on a basic instantiation of type of `hprop`s for the
