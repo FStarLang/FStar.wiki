@@ -62,7 +62,46 @@ can sum up the epsilons that represent
 -->
 
 
-# Relational F\*
+# Stating and proving program equivalences in F\*
+
+We aim to formalize and mechanize the state-separating proofs for packages within F\*.
+
+We see several potential benefits of doing this:
+
+* Working in F*'s dependently typed logic, we have the expressive power to speak about non-trivial equivalences at higher order
+
+* F*'s support for effects allow us to reason about equivalences among effectful programs, where effects (especially state) are pervasive in the state-separating proofs methodology
+
+* F*'s support for a combination of SMT and tactics may allow us to attain a good degree of automation for these proofs
+
+* Given extensive prior work in F* on libraries that provide efficient, verified, low-level implementations of cryptographic primitives, we hope to be able to apply, through several steps of abstractions, our methodology for cryptographic security proofs to those low-level implementations themselves. 
+
+Towards this end, we have started to design a library in which to state equivalences, including epsilon equivalences, among values, functions, modules, and functors.
+
+At the core of our library is a specification style based on setoids. Setoids (see Barthe et al. [2] for an introduction) equip a type with an equivalence relation---technically, we work with partial setoids which equip types with partial equivalence relation or PER, a symmetric, transitive relation that is not necessarily reflexive.
+
+The following module defines our library of Setoids: https://github.com/FStarLang/FStar/blob/nik_lib/examples/rel/Setoids.fst
+
+Using that library, we can state and prove several simple equivalences, automatically. For example, the code below proves that the identity function `fun x -> x` is relationally parametric, i.e., given any relation `arel` on the input type `a`, given `x0` and `x1` related by `arel`, `id x0` and `id x1` are also related by `arel`.
+
+```
+let id #a (arel:rel a) : (arel ^--> arel) = fun x -> x
+```
+Unpeeling the syntax a bit, give two relations `arel: rel a` and `brel: rel b`, the type `arel ^--> brel` is the type of functions `f : a -> b` that additionally satisfy the following property:
+
+```
+forall (x0 x1:a). arel x0 x1 ==> brel (f x0) (f x1)
+```
+
+That is, `arel ^--> brel` functions are those that take `arel`-related arguments to `brel`-related results.
+
+Briefly, we define
+
+```fstar
+
+```
+
+
 
 Relational F\* was introduced in [3] (more history/related work/context here).
 Instead of defining types in terms of just their value, we also provide a
