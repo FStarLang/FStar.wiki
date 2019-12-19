@@ -78,7 +78,7 @@ We see several potential benefits of doing this:
 
 Towards this end, we have started to design a library in which to state equivalences, including epsilon equivalences, among values, functions, modules, and functors.
 
-At the core of our library is a specification style based on relational types. For instances, one specification style we adopt is based on setoids (see Barthe et al. [2] for an introduction), which equip a type with an equivalence relation---technically, we work with partial setoids which equip types with partial equivalence relation or PER, a symmetric, transitive relation that is not necessarily reflexive.
+At the core of our library is a specification style based on relational types. For instances, one specification style we adopt is based on setoids (see  [Barthe et al.](http://www.cs.ru.nl/~venanzio/publications/Setoids_JFP_2003.pdf) for an introduction), which equip a type with an equivalence relation---technically, we work with partial setoids which equip types with partial equivalence relation or PER, a symmetric, transitive relation that is not necessarily reflexive.
 
 The following module defines our library of Setoids: https://github.com/FStarLang/FStar/blob/nik_lib/examples/rel/Setoids.fst
 
@@ -127,7 +127,7 @@ Aside from these basic equivalences, one can also define relational variants of 
 Modules in F* (as in ML) are outside the language of terms and do not enjoy the same kinds of abstraction facilities. F* itself lacks any built-in support for functors in its module language.
 
 However, to state equivalences among modules and functors, we encode modules and functors within F*'s term language. Specifically, we 
- * Encode modules as dependent maps from labels (the names of the symbols provided by a module) to values at a given relational type: the relational associated with a module is the pointwise conjunction of the relation of each of its operations
+ * Encode modules as dependent maps from labels (the names of the symbols provided by a module) to values at a given relational type: the relation associated with a module is the pointwise conjunction of the relation of each of its operations
  * Encode functors as relational-preserving maps from modules to modules
  * Enable functors at higher-order, i.e., functors that transform functors to functors are also permitted
 
