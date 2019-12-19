@@ -78,7 +78,7 @@ We see several potential benefits of doing this:
 
 Towards this end, we have started to design a library in which to state equivalences, including epsilon equivalences, among values, functions, modules, and functors.
 
-At the core of our library is a specification style based on setoids. Setoids (see Barthe et al. [2] for an introduction) equip a type with an equivalence relation---technically, we work with partial setoids which equip types with partial equivalence relation or PER, a symmetric, transitive relation that is not necessarily reflexive.
+At the core of our library is a specification style based on relational types. For instances, one specification style we adopt is based on setoids (see Barthe et al. [2] for an introduction), which equip a type with an equivalence relation---technically, we work with partial setoids which equip types with partial equivalence relation or PER, a symmetric, transitive relation that is not necessarily reflexive.
 
 The following module defines our library of Setoids: https://github.com/FStarLang/FStar/blob/nik_lib/examples/rel/Setoids.fst
 
@@ -87,7 +87,7 @@ Using that library, we can state and prove several simple equivalences, automati
 ```
 let id #a (arel:rel a) : (arel ^--> arel) = fun x -> x
 ```
-Unpeeling the syntax a bit, give two relations `arel: rel a` and `brel: rel b`, the type `arel ^--> brel` is the type of functions `f : a -> b` that additionally satisfy the following property:
+Unpeeling the syntax a bit, given two relations `arel: rel a` and `brel: rel b`, the type `arel ^--> brel` is the type of functions `f : a -> b` that additionally satisfy the following property:
 
 ```
 forall (x0 x1:a). arel x0 x1 ==> brel (f x0) (f x1)
@@ -95,67 +95,50 @@ forall (x0 x1:a). arel x0 x1 ==> brel (f x0) (f x1)
 
 That is, `arel ^--> brel` functions are those that take `arel`-related arguments to `brel`-related results.
 
-Briefly, we define
+One can also prove simple information-flow style properties by relational typing.
 
-```fstar
+For instance, we can define the `lo` relation to be equality while the `hi` relation to be trivial---meaning that when relating two runs of a program, those inputs and outputs that are related by `lo` contain no secrets and can flow to/from the adversary, while values related by `hi` may contain secrets.
 
 ```
-
-
-
-Relational F\* was introduced in [3] (more history/related work/context here).
-Instead of defining types in terms of just their value, we also provide a
-relation for that type, i.e. a function mapping two instances to a boolean.
-
-[TODO: Explain differences between `bool` and `Type0` here.]
-
-[TODO: Should we also introduce the information flow stuff? I currently don't
-use it for anything. If we don't end up using it, maybe we can "skip" `per`s and only work with `erel`s.]
-
-```fstar
-let rel (s:Type) = s -> s -> Type0
+let lo a : rel a = fun x y -> x == y
+let hi a : rel a = fun x y -> True
 ```
 
-In most cases that we're interested in here, this relation is going to be an
-equivalence relation.
-
-```fstar
-let equiv (#s:Type) (r: rel s) =
-  forall x. x `r` x /\
-  forall x y. x `r` y <==> y `r` x /\
-  forall x y z. x `r` y /\ y `r` z ==> x `r` z
-
-let erel (s:Type) = r:rel s { equiv r }
+Using our relational function types, we can give information flow types to some simple programs:
+```
+let f1 : (lo int ^--> lo int) = fun x -> x + 45
+let f2 : (hi int ^--> hi int) = fun x -> x + 45
 ```
 
-[TODO: Probably rename the following if we don't introduce the information flow mechanics.]
-
-```fstar
-let lo a : erel a = fun x y -> (x == y <: prop)
+Note, the same program can have more than one type (i.e., it may satisfy more than one relation), as in the case of `f1` and `f2`. However, the same term given a type that claims it takes secret inputs and returns public outputs is rejected.
+```
+[@(expect_failure [19])]
+let f3 : (hi int ^--> lo int) = fun x -> x + 45
 ```
 
-We can also define equivalence relations for functions and create an operator to
-use it more easily.
-
-```fstar
-let arrow_rel (#a:Type) (#b:Type) (arel:rel a) (brel:rel b) (f g : (a -> b)) : prop =
-    forall x0 x1. x0 `arel` x1 ==>
-             f x0 `brel` g x1
-
-let ( ^--> ) (#a:Type) (#b:Type) (arel:rel a) (brel:rel b) =
-  f:(a -> b){ f `arrow_rel arel brel` f}
+Other programs that correctly hide their secret inputs from the adversary are easily accepted.
+ 
+```
+let f3 : (hi int ^--> lo int) = fun x -> x - x
 ```
 
-A small example: We can prove that the following functions are indeed equivalent.
+Aside from these basic equivalences, one can also define relational variants of modules and functors.
 
-```fstar
-let f : (lo int ^--> lo int) = fun x -> x + 45
-let f' : (lo int ^--> lo int) = fun x -> 45 + x
+Modules in F* (as in ML) are outside the language of terms and do not enjoy the same kinds of abstraction facilities. F* itself lacks any built-in support for functors in its module language.
 
-let f_rel_f' : squash (f `arrow_rel (lo int) (lo int)` f') = ()
+However, to state equivalences among modules and functors, we encode modules and functors within F*'s term language. Specifically, we 
+ * Encode modules as dependent maps from labels (the names of the symbols provided by a module) to values at a given relational type: the relational associated with a module is the pointwise conjunction of the relation of each of its operations
+ * Encode functors as relational-preserving maps from modules to modules
+ * Enable functors at higher-order, i.e., functors that transform functors to functors are also permitted
+
+Within this regime, we are able to encode the packages of the state-separating proofs methodology as functors, and to prove the algebraic laws of package composition as equivalences among functor compositions. E.g., See https://github.com/FStarLang/FStar/blob/nik_lib/examples/rel/Setoids.fst#L443
+
+We also make use of relational variants of monadic encodings of effects, e.g., the code here shows the definition of a relational variant of a state+exception monad. https://github.com/FStarLang/FStar/blob/nik_lib/examples/rel/Setoids.Example.fst#L16 Specifically, the type `eff srel arel` shown below is the type of computations that transform `srel`-related initial states to `arel`-related optional results and `srel`-related final states.
+
 ```
-
-[TODO: Introduce state monad]
+let eff (#s:Type) (#a:Type) (srel:erel s) (arel:erel a) =
+  srel ^--> ((option_rel arel) ** srel)
+```
 
 # Cryptographic Notions of Equivalence in F\*
 
