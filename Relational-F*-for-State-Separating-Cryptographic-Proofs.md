@@ -216,7 +216,105 @@ we can do by indeed using the `assume` qualifier provided natively by F\*.
 
 # Example: Crypto Box
 
-[TODO: Document in detail the example contained in `Setoids.Crypto`.]
+To demonstrate the technique described above, we have implemented (but not yet
+completely verified) a security proof of the
+[Cryptobox](https://nacl.cr.yp.to/box.html) protocol, a simple KEM-DEM
+construction which was introduced as part of the NaCl library by Bernstein et
+al. It essentially provides three algorithms:
+- `gen()` to generate a public/private key pair
+- `enc(pk,sk,n,p)` to encrypt a plaintext `p` under a symmetric key `k`, where
+  `k :=pk^sk` using nonce `n`.
+- `dec(sk,pk,n,c)` to decrypt a ciphertext `c` a symmetric key `k`, where
+  `k :=pk^sk` using nonce `n`.
+
+(TODO: While cryptobox is the composition of a concrete DH-scheme and a concrete
+AE-scheme, our proof is valid for any composition of the two (given that both
+assumptions hold.))
+
+We use the security notion PKAE as introduced earlier and reduce the PKAE
+security of cryptobox to that of Oracle-Diffie-Hellman (ODH) and Authenticated
+Encryption ($AE). We thus first introduce the `PKAE^0` and `PKAE^1` packages in
+the file `Setoids.Crypto.PKAE.fst`. Both packages operate on packages state,
+which consists of an encryption/decryption log and a log that maps public keys
+to private keys and both packages provide the same GEN oracle implemented in the
+function `pkae_gen`. The packages also implement the oracles ENC and DEC,
+implemented as `pkae0_enc` and `pkae1_enc`, as well as `pkae0_dec` and
+`pkae1_dec` respectively. We then use these functions and the labels `GEN`,
+`ENC` and `DEC` to instantiate the two signature that both packages share
+`pkae_sig`. We then instantiate the two packages as `pkae0_functor` and
+`pkae1_functor`. The goal is to show that we can instantiate an `eq` type with
+the two packages and some epsilon `eps`.
+
+Before we build the reduction, we first introduce our two assumptions $AE and
+ODH. Both are relatively straight forward and can be found in files
+`Setoids.Crypto.AE.fst` and `Setoids.Crypto.ODH.fst`. Both packages rely on yet
+another set of packages called `KEY^0` and `KEY^1`. Both packages provide
+oracles SET and CSET to set keys, as well as oracles GET and HON to read keys
+(indexed by handles) and their honesty. For `KEY^0`, SET sets the keys passed as
+input, where for `KEY^1`, SET sets random keys of the same length.
+
+`ODH` allows the adversary to generate DH shares using the GENDH oracle
+(implemented as `gen_dh`) and use the ODH oracle (implemented as `odh`) to
+compute symmetric keys from two shares, where one share has to be present in the
+internal key log. The ODH oracle calls the SET oracle of the `KEY` package to
+store its keys. The assumption is that `ODH` composed with `KEY^0` (implemented
+as `odh_game0`) is indistinguishable from `ODH` composed with `KEY^1`
+(implemented as `odh_game1`). We express this assumption using the `assume`
+qualifier provided by F\* as follows:
+
+```fstar
+assume val odh_assumption : n:u32 -> os:odh_scheme n -> eq (odh_rel n) (odh_eps n) (odh_game0 n os) (odh_game1 n os)
+```
+
+where `n` is the key length (or share length).
+
+We then instantiate the $AE assumption by composing an `AE` package with a
+`KEY^1` package, such that ENC (`enc0`/`enc1`) and DEC (`dec0`/`dec1`) call the
+GET and HON oracles to obtain keys and decide if the should idealize a
+ciphertext for a given key handle. The composed packages are implemented as
+`ae_game0` and `ae_game1`.
+
+Finally, we conduct our proof in the file `Setoids.Crypto.Proof.fst`, where we
+first implement our reduction package (TODO: Currently it's confusingly named
+`pkae`). The reduction implements the same oracles as the `PKAE` package, but
+instead of calling the gen/enc/dec algorithms provided by cryptobox, it
+"implements" cryptobox using the oracles GENDH/ODH provided by the `ODH` package
+and the ENC/DEC oracles provided by the `AE` package. We then prove that the
+reduction composed with `(ODH|AE^0)oKEY^0` is equivalent to `PKAE^0` and
+similarly that `(ODH|AE^1)oKEY^0` is equivalent to `PKAE^1` (i.e. "simulation
+correctness") by proving that the oracles are equivalent.
+
+(TODO: We currently do this at the very end of the proof. It would probably be
+better to do it up front.)
+```fstar
+let pkae_eq_proof (n:u32) (aes:ae_scheme n) (os:odh_scheme n)
+  =
+    Perfect #_ #_ #(pkae_rel n os aes) (pkae0_composition n aes os) (MONPKAE.pkae0_functor n (pkaes n os aes)) (
+      pkae_gen_eq n os aes /\
+      pkae_enc_eq n os aes /\
+      pkae_dec_eq n os aes
+    )
+```
+
+We then use the algebra implemented by the `eq` type, as well as our assumptions
+that we can do a series of game-hops, which ultimately give us an instantiation
+of
+
+```fstar
+eq (pkae_rel n os aes)
+      (eps_sum2 n os aes)
+      (pkae0_composition n aes os)
+      (pkae1_composition n aes os)
+```
+The detailed series of proof steps are documented as inline-comments in the
+code.
+(TODO: The two proof steps (game-hops and simulation correctness) are currently
+not linked in the proof. This is still to be done as the final step of the
+proof.)
+
+
+
+
 
 # Current state of the project
 
