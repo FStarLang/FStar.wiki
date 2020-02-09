@@ -7,23 +7,23 @@ Quick Intro and Cheatsheet
 Declaring a class:
 ```
 class deq a = {
-  eq    : a -> a -> bool
-  eq_ok : (x y : a) -> Lemma (eq x y <==> x == y)
+  eq    : a -> a -> bool;
+  eq_ok : (x : a) -> (y : a) -> Lemma (eq x y <==> x == y)
 }
 ```
 
 Concrete instances:
 ```
-instance deq_int  : deq int  = { eq x y = (fun x y -> x = y); eq_ok = fun _ _ -> () }
-instance deq_bool : deq bool = { eq x y = (fun x y -> x = y); eq_ok = fun _ _ -> () }
+instance deq_int  : deq int  = {eq = (fun x y -> x = y); eq_ok = (fun _ _ -> ())}
+instance deq_bool : deq bool = {eq = (fun x y -> x = y); eq_ok = (fun _ _ -> ())}
 (* both proofs left to SMT, they look the same since both are eqtypes *)
 
 type abc = | A | B | C
-let eq_abc x y = match x y with
+let eq_abc x y = match x, y with
                  | A, A | B, B | C, C -> true
                  | _ -> false
 
-let eq_abc_ok (x y : abc) : Lemma (eq_abc x y <==> x == y) = () // GG! check if this works
+let eq_abc_ok (x y : abc) : Lemma (eq_abc x y <==> x == y) = ()
 
 (* no need to give a name *)
 instance _ : deq abc = { eq = eq_abc; eq_ok = eq_abc_ok }
