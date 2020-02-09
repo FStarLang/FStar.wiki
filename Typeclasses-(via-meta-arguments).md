@@ -1,4 +1,4 @@
-(Page in construction)
+(Page under construction)
 
 Meta-F* introduced a new way of doing implicit argument resolution to F*, which we used to implement typeclases. We describe the user view of typeclasses first, and then go into details about how they work.
 
