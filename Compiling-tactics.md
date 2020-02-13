@@ -1,5 +1,7 @@
 Summary of a discussion between NS, Guido and JP on 05/05.
 
+_This is more of an old design document, to see how to compile tactics in practice go [here](https://github.com/FStarLang/FStar/wiki/Running-tactics-natively-(and-plugins))_
+
 # Compiling tactics
 
 A reminder on OCaml file extensions.
