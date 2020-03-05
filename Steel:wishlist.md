@@ -14,6 +14,17 @@ with_locals [
 )
 ```
 - can we minimize the amount of annotations?
+
+### const pointer done right
+
+do we stand by the motto that every primitive concept in Low* has to be modeled as an abstract type in F*? do we really want to offer a specific library just for const pointers?
+
+### ghost references
+
+do we want a primitive library of references? I would advocate arrays of size 1 only -- references should be a special case
+
+kremlin could conceivably have a special treatment for arrays of units to eliminate them
+
 ### `size_t`
 
 The array type needs to have its length defined over an abstract module of size_t. size_t will be similar to a machine integer, in that it supports arithmetic operations. However, its maximum value will be unspecified.
