@@ -13,7 +13,7 @@ with_locals [
 ] (fun x y ->
 )
 ```
-
+- can we minimize the amount of annotations?
 ### `size_t`
 
 The array type needs to have its length defined over an abstract module of size_t. size_t will be similar to a machine integer, in that it supports arithmetic operations. However, its maximum value will be unspecified.
