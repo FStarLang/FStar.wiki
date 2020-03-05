@@ -108,6 +108,12 @@ This is a best effort thing, so it might be generally less polished and consiste
 
 * [[Project topics on F*]]
 
+### Ongoing work on Steel
+
+* [[Steel]] (outdated)
+* [[Steel-(Outline)]] (outdated)
+* [[Steel:-surface-language]] (outdated)
+* [[Steel:wishlist]]
 
 ### Notes
 
