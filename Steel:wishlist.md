@@ -94,6 +94,13 @@ a custom static allocator for embedded devices, where the outer allocator "owns"
 
 tricky issues of splitting ownership within a given struct
 
-## Null pointer
+### null pointer
 
 There should be a null pointer value which has length 0, but also allow for other arrays (for instance splitted arrays) to have length 0. There should not be a lemma saying that any array of size 0 is the null pointer.  Null pointer and other arrays of size 0 should be live (they should be in the ressource context) but you can only `sub` them, no indexing or update
+
+### The use of magic wands vs predicate refinements
+
+The following situations are naturally encoded into magic wands: 
+* when you split an array, same thing it should give you the `recombinable` predicate as a magic wand, so that gluing back can just be an application of the magic wand rule
+* same for sharing permissions.
+However this would pollute the ressource context with a lot of magic wand predicates, so we might want to do this a logical predicates in the refinements.
