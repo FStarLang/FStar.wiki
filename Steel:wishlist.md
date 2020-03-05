@@ -8,7 +8,7 @@ This page is a list of shortcomings of Low*v2 that we absolutely would like to a
 - a meta-programmed combinator that takes a list of local variables, e.g.
 ```
 with_locals [
-  0ul, 12ul; // local variable int x[12] = 0;
+  0ul, 12ul; // local variable int32_t x[12] = 0;
   false, 1ul; // local variable bool y[1] = { false };
 ] (fun x y ->
 )
