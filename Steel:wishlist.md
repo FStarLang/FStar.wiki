@@ -68,3 +68,7 @@ it would be really nice in terms of expressive power if we could model this with
 a custom static allocator for embedded devices, where the outer allocator "owns" the unused slots + bookkeeping data at the beginning of each block, and client "owns" the payload of each allocated block
 
 tricky issues of splitting ownership within a given struct
+
+## Null pointer
+
+There should be a null pointer value which has length 0, but also allow for other arrays (for instance splitted arrays) to have length 0. There should not be a lemma saying that any array of size 0 is the null pointer.  Null pointer and other arrays of size 0 should be live (they should be in the ressource context) but you can only `sub` them, no indexing or update
