@@ -55,3 +55,16 @@ char *tagged_array = malloc(sizeof header_s + MY_LEN);
 
 it would be really nice in terms of expressive power if we could model this with a magic wand.
 
+### concurrent toolkit
+
+- https://en.wikipedia.org/wiki/Read-copy-update -- a primitive used pervasively in the linux kernel that would also be very useful for our userland implementation
+- spinlocks, semaphores and threads: what is an API that is compilable to C?
+  - underlying data structure (e.g. pthread_t) is by-address
+  - passing data to initial thread creation requires the use of void* and cast; time to write Steel.Dyn? any way to make this safe?
+  - shall we aim for generality (compiles to both windows & unix) or target one specific API (e.g. pthreads) and rely on winpthreads?
+
+### low-level data structures
+
+a custom static allocator for embedded devices, where the outer allocator "owns" the unused slots + bookkeeping data at the beginning of each block, and client "owns" the payload of each allocated block
+
+tricky issues of splitting ownership within a given struct
