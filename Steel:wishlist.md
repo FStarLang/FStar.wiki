@@ -19,5 +19,17 @@ val little_endian: bool
 These will be defined by hand using compiler macros.
 
 ```
+// "Safe" version
 val size_of_uint16: x:UInt16.t { Steel.Target.size_at_least16 } -> y:size_t { v y == v x }
+// If Kremlin sees any occurrence of this one, it will generate at the beginning of the module: _Static_assert(sizeof size_t >= 2)
+val size_of_uint16_assert: x:UInt16.t -> y:size_t { v y == v x }
 ```
+
+### Casts via magic wands
+
+Oftentimes it's convenient to cast an array of integers to an array of bytes. The C standard comes with a strict aliasing restriction, meaning that we can only cast from `uint_n*` to `char*` and back to the exact same `uint_n*`; furthermore, for proof reasoning purposes, we don't want to allow arbitrary aliasing.
+
+It would be nice to be able to define a magic wand, that takes an array of machine integers, casts it to an array of bytes, and when the user relinquishes the permission for the array of bytes, the permission for the original array is returned to the user.
+
+For its functional specification, this operation would use `Steel.Target` to figure out whether the encoding is little or big-endian.
+
