@@ -104,3 +104,9 @@ The following situations are naturally encoded into magic wands:
 * when you split an array, same thing it should give you the `recombinable` predicate as a magic wand, so that gluing back can just be an application of the magic wand rule
 * same for sharing permissions.
 However this would pollute the ressource context with a lot of magic wand predicates, so we might want to do this a logical predicates in the refinements.
+
+### About automating proofs that require unrolling/rolling of ressources definition in context
+
+For instance you can view a struct as one reference to the whole struct or have a big star of all the fields of the struct. A tactic could do automatic recombining/exploding of the struct depending on what's expected. See heuristics of Mezzo to define a set of tactics to automate common pattern.
+
+Objective => define a limited subset of things where there is very high automation support.
