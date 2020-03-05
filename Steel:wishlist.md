@@ -33,3 +33,25 @@ It would be nice to be able to define a magic wand, that takes an array of machi
 
 For its functional specification, this operation would use `Steel.Target` to figure out whether the encoding is little or big-endian.
 
+### arraystruct
+
+We want to revive Tahina's original ArrayStruct experiment. Seeing that we can define things built into the memory model, we will not run into the universe restriction that Tahina encountered earlier, and we should be able to define a type of paths to navigate a flat layout.
+
+There are some C standard restrictions to be aware:
+- no empty structs or unions (TBD -- most compilers actually accept them)
+- non-zero arrays
+
+For the latter point, there is actually a C feature where one can have this:
+
+```
+struct header {
+  size_t len;
+  char data[0];
+} header_s;
+
+char *tagged_array = malloc(sizeof header_s + MY_LEN);
+((header_s *)tagged_array)->len = MY_LEN;
+```
+
+it would be really nice in terms of expressive power if we could model this with a magic wand.
+
