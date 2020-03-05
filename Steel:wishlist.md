@@ -1,5 +1,19 @@
 This page is a list of shortcomings of Low*v2 that we absolutely would like to address with STEEL, and in particular the redesign of the user programming model.
 
+### reinstate stack & heap
+
+- what have we learned from the shortcomings of push/pop frame?
+- can we have a more lexical discipline?
+- a combinator, e.g. `with_alloca 0ul 12ul (fun b -> ...)` where the function receives a permission and must return it
+- a meta-programmed combinator that takes a list of local variables, e.g.
+```
+with_locals [
+  0ul, 12ul; // local variable int x[12] = 0;
+  false, 1ul; // local variable bool y[1] = { false };
+] (fun x y ->
+)
+```
+
 ### `size_t`
 
 The array type needs to have its length defined over an abstract module of size_t. size_t will be similar to a machine integer, in that it supports arithmetic operations. However, its maximum value will be unspecified.
