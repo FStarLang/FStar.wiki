@@ -19,6 +19,11 @@ with_locals [
 
 do we stand by the motto that every primitive concept in Low* has to be modeled as an abstract type in F*? do we really want to offer a specific library just for const pointers?
 
+NS, DM, TR, JP:
+- this is hard to enforce, probably want the user to state what kind of annotations they expect to see in the generated C code
+- probably want a separate language of annotations to be checked by a hook of some sorts, like a tactic
+- difficult to figure out what is the right design; for instance one could rely on the user to annotate parameters and local let-bindings with const (the C compiler checks it, or krml) -- or a variant, e.g. user annotates function parameters and kremlin checks const as needed
+
 ### ghost references
 
 do we want a primitive library of references? I would advocate arrays of size 1 only -- references should be a special case
