@@ -30,6 +30,12 @@ do we want a primitive library of references? I would advocate arrays of size 1 
 
 kremlin could conceivably have a special treatment for arrays of units to eliminate them
 
+NS, DM, TR, JP:
+- PCMs are general and it's hard to settle on any given PCM because they encode layout but also temporal invariants through the use of monotonicity
+- it'd be nice to aim for something modular and reusable where someone can combine a shared, canonical layout PCM with a custom PCM for, say, the laws of a state machine, but we're not there yet -- would be nice to investigate
+- type class of pointer which is what extraction specializes on, and allows multiple PCMs?
+- it seems nice to allow everyone to agree on a distinguished PCM for low-level (concrete) programming while for reasoning over ghost refs could be done with arbitrary PCMs
+
 ### `size_t`
 
 The array type needs to have its length defined over an abstract module of size_t. size_t will be similar to a machine integer, in that it supports arithmetic operations. However, its maximum value will be unspecified.
