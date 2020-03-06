@@ -99,6 +99,12 @@ it would be really nice in terms of expressive power if we could model this with
   - passing data to initial thread creation requires the use of void* and cast; time to write Steel.Dyn? any way to make this safe?
   - shall we aim for generality (compiles to both windows & unix) or target one specific API (e.g. pthreads) and rely on winpthreads?
 
+discussion:
+- would be nice to enforce that the user hoists the closures themselves at the top-level, and we can probably reveal in Steel that the closures receive some heap-allocated data
+- no surprises
+- kremlin will transform a polymorphic fork-join into pthread_create along with suitable casts to void*
+- user-facing API might need to be changed to reflect the thread handle as a pointer to a resource in memory
+
 ### low-level data structures
 
 a custom static allocator for embedded devices, where the outer allocator "owns" the unused slots + bookkeeping data at the beginning of each block, and client "owns" the payload of each allocated block
