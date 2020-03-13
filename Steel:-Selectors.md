@@ -19,7 +19,9 @@ To this end, we provide an abstraction layer on top of the `Steel` effect using 
 At a high-level, we associate to each separation logic predicate in our context a *projection*, that returns
 the value(s) that this predicate encapsulates.
 Instead of exposing the whole memory in the requires and ensures clauses, we then provide *selectors* that
-allow us to access the projection of each resource in the context.
+allow us to access the projection of each resource.
+We prove once and for all that a specification using selectors satisfies the depends_only_on requirement.
+This allows to abstract over this requirement using layered effects and avoid it leaking into the VCs passed to the SMT solver.
 Our previous example becomes the following:
 ```fstar
 val f (#a:Type) (r:ref a) : Steel unit
@@ -31,4 +33,8 @@ val f (#a:Type) (r:ref a) : Steel unit
   (requires fun (h:selector (ptr r)) -> project h (ptr r) == 1)
   (ensures fun (h0:selector (ptr r)) _ (h1:selector (ptr r)) -> project h1 (ptr r) == 2)
 ```
+# Formal definition of selectors
 
+# Frame rule
+
+# Crafting SMT-friendly VCs through fine-tuned normalization
