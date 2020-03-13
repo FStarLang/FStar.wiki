@@ -13,7 +13,7 @@ val f (#a:Type) (r:ref a) : Steel unit
 Nevertheless, these pre- and postconditions come with an additional requirement, they need to be *frameable*.
 Informally, we need to prove that each condition depends only on the associated separation logic predicate.
 In the previous example, this means proving that `get_ref h r` depends only on `ptr r`.
-Although doable for simple refinements, this clobbers the SMT context, and can become tricky once the complexity of specifications grow.
+Although doable automatically for simple refinements, this clobbers the SMT context, and can become tricky once the complexity of specifications grow.
 
 To this end, we provide an abstraction layer on top of the `Steel` effect using *selectors*.
 At a high-level, we associate to each separation logic predicate in our context a *projection*, that returns
