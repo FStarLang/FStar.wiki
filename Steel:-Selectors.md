@@ -35,7 +35,7 @@ val f (#a:Type) (r:ref a) : Steel unit
 ```
 # Formal definition of selectors
 Before defining selectors, we first need to define projections on `slprop`s.
-To this end, we define `viewable`s that enhance separation logic assertions.
+To this end, we define `viewable`s that enhance separation logic assertions to pack them with `projection`s.
 ```fstar
 type projection' (a:Type) (fp:slprop) = hmem fp -> GTot a
 type projection (a:Type) (fp:slprop) = f:projection' a fp{value_depends_only_on_fp f}
@@ -46,6 +46,16 @@ type viewable = {
   sel:projection a fp
 }
 ```
+A `projection` is a function indexed by a type `a` and an `slprop` `fp` that, given a memory where `fp` is valid returns the value of type `a` that `fp` encapsulates.
+To be valid, this projection must depend only on the memory fragment associated to `fp`.
+For instance, for a reference `r:ref a`, a natural projection is `sel_ref:projection a (ptr r) = fun h -> get_ref h r` which returns a value of type `a`.
+Projections are intended to be used for specification purposes only. We therefore give them the `GTot` type, which gives more flexibility to define projections on more complex datatypes.
+
+
+
+
+
+
 # Frame rule
 
 # Crafting SMT-friendly VCs through fine-tuned normalization
