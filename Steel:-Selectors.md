@@ -51,10 +51,28 @@ To be valid, this projection must depend only on the memory fragment associated 
 For instance, for a reference `r:ref a`, a natural projection is `sel_ref:projection a (ptr r) = fun h -> get_ref h r` which returns a value of type `a`.
 Projections are intended to be used for specification purposes only. We therefore give them the `GTot` type, which gives more flexibility to define projections on more complex datatypes.
 
+It is worth noting that it is always possible to package an `slprop` into a viewable, even when the separation logic predicate does not encapsulate any meaningful value (for instance if it is a magic wand). We can define the associated projection to be `fun h -> ()`.
 
+TODO: Define viewables with inductive Star
 
+TODO: Present selectors operating on viewables
 
+After defining `projection`, and `viewables` as an abstraction over `slprop`, we can now define a new `Steel` effect operating on `viewable` and `selector` on top of the previous effect (that we will refer to as `SteelBasic` here) that used `slprop`, and exposed `mem` for refinements.
 
+TODO: Check with actual implementation + how to incorporate layered effects
+```fstar
+effect Steel 
+  (a:Type) 
+  (fp0:viewables)
+  (fp1:a -> viewables) 
+  (pre:selector fp0 -> GTot prop) 
+  (post:(selector fp0) -> (x:a) -> (selector (fp1 x)) -> GTot prop)
+= SteelBasic a 
+  (fp_of fp0) 
+  (fun _ -> fp_of (fp1 x))
+  (requires fun h -> pre (mk_selector h fp0))
+  (ensures fun h0 x h1 -> post (mk_selector h0 fp0) x (mk_selector h1 (fp1 x)))
+```
 
 # Frame rule
 
