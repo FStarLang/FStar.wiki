@@ -53,11 +53,30 @@ Projections are intended to be used for specification purposes only. We therefor
 
 It is worth noting that it is always possible to package an `slprop` into a viewable, even when the separation logic predicate does not encapsulate any meaningful value (for instance if it is a magic wand). We can define the associated projection to be `fun h -> ()`.
 
-TODO: Define viewables with inductive Star
+From there, we can lift `star` from `slprop` to `viewable` by defining an inductive type.
+Using an inductive type gives us more flexibility for normalization, as we will see later.
 
-TODO: Present selectors operating on viewables
+```fstar
+type viewables =
+| VUnit: viewable -> viewables
+| VStar: viewables -> viewables -> viewables
 
-After defining `projection`, and `viewables` as an abstraction over `slprop`, we can now define a new `Steel` effect operating on `viewable` and `selector` on top of the previous effect (that we will refer to as `SteelBasic` here) that used `slprop`, and exposed `mem` for refinements.
+let rec t_of (v:viewables) = match v with
+| VUnit v -> v.t
+| VStar v1 v2 -> (t_of v1, t_of v2)
+
+let rec fp_of (v:viewables) = ...
+let rec sel_of (v:viewables) = ...
+```
+A selector is a function parametrized by the `viewables` in the context that returns the projection of any
+subresource (lifting the notion of subresource from `slprop` as well).
+
+```fstar
+let selector (r:viewables) =
+  fun (r0:viewables{exists delta. r `equiv` r0 <*> delta}) -> GTot (t_of r0)
+```
+
+After defining `projection`, and `viewables` as an abstraction over `slprop`, we can now define a new `Steel` effect operating on `viewables` and `selector` on top of the previous effect (that we will refer to as `SteelBasic` here) that used `slprop`, and exposed `mem` for refinements.
 
 TODO: Check with actual implementation + how to incorporate layered effects
 ```fstar
