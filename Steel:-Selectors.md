@@ -129,12 +129,25 @@ val frame
           (fun h -> pre (focus_selector h inner0))
           (fun h0 x h1 -> 
              post (focus_selector h0 inner0) x (focus_selector h1 (inner1 x) /\
-             expand_frame_equalities h0 h1 delta
+             expand_frame_equalities delta h0 h1
           )
 ```
 
+It's worth pointing several things in this signature. First, we do not actually take `outer1` as a parameter, but instead return the equivalent `inner1 x <*> delta`. In conjunction with how `bind` works for `Steel` and `SteelBasic`, this allows F* to automatically infer the outer resource in the context at each call of `frame` by unification from the postresource returned by the previous function call, or by the resource initially in the context if this is the first function call.
 
+Second, the (simplified) `resolve_frame` annotation in the implicit `delta` automatically calls a tactic based on canonicalization inside commutative monoids to infer the frame.
 
+Lastly, instead of framing a user-supplied predicate that would depend only on the resource `delta`, we automatically add to the SMT context (through `expand_delta_equalities`, defined below) that the projection
+of each subresource of delta is the same in the initial and final state. We then leave it to SMT reasoning to prove the preservation of predicates depending on `delta`.
 
+```fstar
+let expand_delta_equalities (delta:viewables)
+  (#outer0:viewables{exists delta'. outer0 `equiv` delta <*> delta'}) (h0:selector outer0)
+  (#outer1:viewables{exists delta'. outer1 `equiv` delta <*> delta'}) (h1:selector outer1)
+  = match delta with
+  | VUnit v -> h0 v == h1 v
+  | VStar v1 v2 -> expand_delta_equalities v1 h0 h1 /\ expand_delta_equalities v2 h0 h1
+```
+  
 
 # Crafting SMT-friendly VCs through fine-tuned normalization
