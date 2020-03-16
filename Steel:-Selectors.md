@@ -93,6 +93,48 @@ effect Steel
   (ensures fun h0 x h1 -> post (mk_selector h0 fp0) x (mk_selector h1 (fp1 x)))
 ```
 
-# Frame rule
+# Lifting the frame rule to `Steel`
+To implement programs using the new `Steel` effect, we need to lift standard operators, such as `frame`
+
+Given a function `val f: unit -> Steel a inner0 inner1 pre post`, we want to call it from a larger
+initial context `outer0` and final context `outer1` such that `outer0` is equivalent to `inner0 <*> delta` for some frame `delta`, and `outer1 x` is equivalent to `inner1 x <*> delta` for any returned value x.
+
+First, types for `pre` and `post` need to be reconciled with what is expected in the larger context.
+`pre` has type `selector inner0 -> GTot prop`, but we require type `selector outer0 -> GTot prop`.
+To this end, we provide a restriction of selectors to a subresource that preserves all projections in the subresource:
+```fstar
+let focus_selector 
+  (#outer:viewables) (h:selector outer) 
+  (inner:viewables{exists delta. outer `equiv` inner <*> delta}) 
+  : (selector inner)
+  = fun (r:viewables{exists delta. inner `equiv` r <*> delta}) -> h r
+```
+
+We can then implement the frame rule in `Steel`
+// TODO: Check the actual implementation
+```fstar
+val frame
+  (#outer:viewables)
+  (#inner0:viewables)
+  (#a:Type)
+  (#inner1:a -> viewables)
+  (#[resolve_frame()]
+    delta:viewables{outer `equiv` inner0 <*> delta})
+  (#pre:selector inner0 -> GTot prop)
+  (#post:selector inner0 -> (x:a) -> selector (inner1 x) -> GTot prop)
+  ($f:unit -> Steel a inner0 inner1 pre post)
+  : Steel a
+          outer
+          (fun x -> inner1 x <*> delta)
+          (fun h -> pre (focus_selector h inner0))
+          (fun h0 x h1 -> 
+             post (focus_selector h0 inner0) x (focus_selector h1 (inner1 x) /\
+             expand_frame_equalities h0 h1 delta
+          )
+```
+
+
+
+
 
 # Crafting SMT-friendly VCs through fine-tuned normalization
