@@ -148,6 +148,9 @@ let expand_delta_equalities (delta:viewables)
   | VUnit v -> h0 v == h1 v
   | VStar v1 v2 -> expand_delta_equalities v1 h0 h1 /\ expand_delta_equalities v2 h0 h1
 ```
-  
+We voluntarily only add equalities for the `atomic` subresources (i.e. the ones stored in `VUnit`). This is a trade-off between completeness of the specification and saturation of the SMT context. 
+At the moment, we believe that selectors would almost always be called with `atomic` subresources, hence equalities on composite resources would not be useful.
+Furthermore, we can always prove such equalities from equalities on atomic subresources, or package a composite
+resource into an atomic one when needed. We leave this flexibility to the user.
 
 # Crafting SMT-friendly VCs through fine-tuned normalization
