@@ -59,7 +59,7 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.Axiomatic.Array.fst               | idem                                   |
 | nik           | FStar.BaseTypes.fsti                    | core                                   |
 | nik           | FStar.BigOps.fst                        | core                                   |
-| nik           | FStar.BigOps.fsti                       | core                                   |
+| nik           | FStar.BigOps.fsti                       | done; core                             |
 | nik           | FStar.BitVector.fst                     | core                                   |
 |               | FStar.Buffer.fst                        |                                        |
 |               | FStar.Buffer.Quantifiers.fst            |                                        |
