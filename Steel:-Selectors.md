@@ -161,3 +161,5 @@ An especially useful instance is `expand_delta_equalities`. By normalization, we
 
 // TODO: Experiment with the new Steel effect, and comment about good practices to have good normalization and tactics
 
+# A typical viewables library
+TODO: Present a standard, slightly complex library + design choices, including what goes in the interface, what goes in the fst, what get the __reduce__ attribute
