@@ -154,3 +154,10 @@ Furthermore, we can always prove such equalities from equalities on atomic subre
 resource into an atomic one when needed. We leave this flexibility to the user.
 
 # Crafting SMT-friendly VCs through fine-tuned normalization
+
+To improve the efficiency of the solver, we make a heavy use of normalization to craft SMT-friendly Verification Conditions.
+Pre and postconditions in the definition of the `Steel` effect are encapsulated by a call to `normal`, which performs normalization on all terms with the attribute `__reduce__`.
+An especially useful instance is `expand_delta_equalities`. By normalization, we pass to the SMT a conjunction of equalities on subresources instead of a recursive function computing it.
+
+// TODO: Experiment with the new Steel effect, and comment about good practices to have good normalization and tactics
+
