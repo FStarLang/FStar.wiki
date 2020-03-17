@@ -14,6 +14,12 @@ Please look files that are marked "done" for documentation style. Briefly:
 
 * For multi-line code blocks, use `{[ ]}` delimiters
 
+* Focus primarily on documenting what's there. If you see opportunities
+  for code improvement, please note them in TODOs, unless those improvements
+  are trivially applicable.
+
+* Prioritize documenting interface files, i.e., .fsti
+
 * Once you're done adding documentation, you should
   - Add your file to the DOC_FILES variable at the end of ulib/Makefile
 
