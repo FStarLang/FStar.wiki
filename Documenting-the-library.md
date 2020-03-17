@@ -1,214 +1,252 @@
+The table below lists all files in ulib together with an a documentation owner.
 
-|Assigned to | File name                     | Rename to?      |  Move to?  | Notes |
-|----------- |-------------------------------|-----------------|------------|-------|
-|            | FStar.Algebra.CommMonoid.fst  |                 |            | math  |
-|| FStar.Algebra.Monoid.fst      |                 |           | math
-|nik | FStar.All.fst                 | FStar.Effect.ML |           | effects |
-|| FStar.Array.fst               |                 | legacy    | Superceded by LowStar.Buffer?
-|| FStar.Array.fsti              |                 | legacy    | idem
-|| FStar.Axiomatic.Array.fst     |                 | legacy    | idem 
-|nik | FStar.BaseTypes.fsti          |                   |                 | core |
-|| FStar.BigOps.fst              ||| core |
-|| FStar.BigOps.fsti             ||| core |
-|| FStar.BitVector.fst           ||| core |
-|| FStar.Buffer.fst              |                 | legacy    |
-|| FStar.Buffer.Quantifiers.fst  |                 | legacy    | 
-|| FStar.BufferNG.fst            |                 | legacy
-|nik | FStar.BV.fst ||| core |
-|nik | FStar.BV.fsti ||| core |
-|| FStar.Bytes.fsti                 | FStar.Native.Bytes?   | native
-|| FStar.Calc.fst ||| core
-|nik | FStar.Char.fsti                  | FStar.Native.Char |  native |
-| denis/jay | FStar.Classical.fst              | FStar.Squash.Properties? | | core
-| denis/jay | FStar.Classical.fsti             | FStar.Squash.Properties? | | core
-|nik | FStar.ConstantTime.Integers.fst  |                          | experimental |
-|nik | FStar.ConstantTime.Integers.fsti |                          | experimental |
-|| FStar.Constructive.fst           |                          | legacy       | these are now in prims
-|| FStar.Crypto.fst                 |                          | legacy       |
-|nik | FStar.Date.fsti                  | FStar.Native.Date        | | native |
-|nik | FStar.DependentMap.fst           | || container |
-|nik | FStar.Dyn.fsti                   | FStar.Native.Dyn || native |
-|| FStar.Endianness.fst             | || core
-|| FStar.Endianness.fsti            | || core
-|nik | FStar.ErasedLogic.fst            |                          | legacy       |
-|| FStar.Error.fst                       |                           | legacy? | superceded by Prims.either |
-|| FStar.Exn.fst                         | FStar.Native.Exn | | native
-|| FStar.Fin.fst                          | FStar.Finiteness? |             | math; partially experimental (finish?)
-|| FStar.Float.fsti                      | FStar.Native.Float || native
-|nik | FStar.FunctionalExtensionality.fst ||| core |
-|nik | FStar.FunctionalExtensionality.fsti ||| core |
-|nik | FStar.Ghost.fsti                    | FStar.Erased?   | | core |
-|aseem| FStar.GSet.fst                       | FStar.GhostSet? || container
-|aseem| FStar.GSet.fsti                      |  FStar.GhostSet? || container
-|aseem| FStar.Heap.fst ||| memory-model
-|aseem| FStar.HyperStack.All.fst        | FStar.Effect.HyperStack.ML? | | effect
-|aseem| FStar.HyperStack.fst ||| memory-model
-|| FStar.HyperStack.IO.fst         | | legacy| merge with FStar.Effect.HyperStack.ML?
-|aseem| FStar.HyperStack.ST.fst         | FStar.Effect.HyperStack.ST || effect
-|aseem| FStar.HyperStack.ST.fsti        | FStar.Effect.HyperStack.ST || effect
-|nik | FStar.IFC.fst ||| |
-|| FStar.IndefiniteDescription.fst ||| core 
-|| FStar.Int.Cast.fst                  ||| numeric
-|| FStar.Int.Cast.Full.fst          ||| numeric (merge with FStar.Int.Cast)?
-|| FStar.Int.fst ||| numeric
-||FStar.Int128.fst ||| numeric
-||FStar.Int16.fst ||| numeric
-||FStar.Int31.fst ||| numeric
-||FStar.Int32.fst ||| numeric
-||FStar.Int63.fst ||| numeric
-FStar.Int64.fst ||| numeric
-|| FStar.Int8.fst ||| numeric
-|| FStar.Integers.fst ||| numeric
-|| FStar.IO.fst ||| core
-|| FStar.List.fst ||| container
-|| FStar.List.Pure.Base.fst ||| container
-|| FStar.List.Pure.fst ||| container
-|| FStar.List.Pure.Properties.fst ||| container
-|| FStar.List.Tot.Base.fst ||| container
-|| FStar.List.Tot.fst ||| container
-|| FStar.List.Tot.Properties.fst ||| container
-|aseem| FStar.Map.fst ||| container
-|aseem| FStar.Map.fsti ||| container
-|| FStar.MarkovsPrinciple.fst ||| math
-|aymeric| FStar.Math.Lemmas.fst ||| math
-|| FStar.Math.Lib.fst ||| math
-|| FStar.Matrix2.fsti || legacy | container
-|| FStar.Modifies.fst ||| memory-model
-|| FStar.Modifies.fsti ||| memory-model
-|| FStar.ModifiesGen.fst ||| memory-model
-|| FStar.ModifiesGen.fsti ||| memory-model
-|| FStar.Monotonic.DependentMap.fst ||| container
-|| FStar.Monotonic.DependentMap.fsti ||| container
-|aseem| FStar.Monotonic.Heap.fst ||| memory-model
-|aseem| FStar.Monotonic.Heap.fsti  ||| memory-model
-|aseem| FStar.Monotonic.HyperHeap.fst  ||| memory-model
-|aseem| FStar.Monotonic.HyperHeap.fsti  ||| memory-model
-|aseem| FStar.Monotonic.HyperStack.fst  ||| memory-model
-|aseem| FStar.Monotonic.HyperStack.fsti  ||| memory-model
-|aseem| FStar.Monotonic.Map.fst  ||| container
-|aseem| FStar.Monotonic.Seq.fst ||| container
-|aseem| FStar.Monotonic.Witnessed.fst ||| memory-model
-|aseem| FStar.Monotonic.Witnessed.fsti ||| memory-model
-|aseem| FStar.MRef.fst ||| memory-model
-|| FStar.Mul.fst ||| core
-|| FStar.Option.fst ||| core
-|aseem| FStar.Order.fst ||| math
-|aseem| FStar.OrdMap.fst ||| container
-|aseem| FStar.OrdMapProps.fst ||| container
-|aseem| FStar.OrdSet.fst ||| container
-|aseem| FStar.OrdSetProps.fst ||| container
-|| FStar.Pervasives.fst ||| core
-|| FStar.Pervasives.Native.fst ||| core
-|| FStar.Pointer.Base.fst || legacy | memory-model
-|| FStar.Pointer.Base.fsti || legacy | memory-model
-|| FStar.Pointer.Derived1.fst || legacy | memory-model
-|| FStar.Pointer.Derived1.fsti || legacy | memory-model
-|| FStar.Pointer.Derived2.fst || legacy | memory-model
-|| FStar.Pointer.Derived2.fsti || legacy | memory-model
-|| FStar.Pointer.Derived3.fst || legacy | memory-model
-|| FStar.Pointer.Derived3.fsti || legacy | memory-model
-|| FStar.Pointer.fst || legacy | memory-model
-|| FStar.PredicateExtensionality.fst ||| core
-|aseem| FStar.Preorder.fst ||| math
-|| FStar.Printf.fst ||| core
-|| FStar.PropositionalExtensionality.fst ||| core
-|| FStar.Range.fsti ||| native 
-|| FStar.Reader.fst ||| effect
-|| FStar.Real.fsti ||| numeric
-|aseem| FStar.Ref.fst ||| memory-model
-|| FStar.Reflection.Arith.fst ||| reflection
-|| FStar.Reflection.Basic.fst ||| reflection
-|| FStar.Reflection.Const.fst ||| reflection
-|| FStar.Reflection.Data.fst ||| reflection
-|| FStar.Reflection.Derived.fst ||| reflection
-|| FStar.Reflection.Derived.Lemmas.fst ||| reflection
-|| FStar.Reflection.Formula.fst ||| reflection
-|| FStar.Reflection.fst ||| reflection
-|| FStar.Reflection.Types.fsti ||| reflection
-|santiago| FStar.ReflexiveTransitiveClosure.fst ||| math
-|santiago| FStar.ReflexiveTransitiveClosure.fsti ||| math
-|| FStar.Relational.Comp.fst | | legacy |
-|| FStar.Relational.Relational.fst  || legacy |
-|| FStar.Relational.State.fst || legacy |
-|| FStar.Seq.Base.fst ||| container
-|| FStar.Seq.fst ||| container
-|| FStar.Seq.Properties.fst ||| container
-|| FStar.Seq.Sorted.fst ||| container
-|aseem| FStar.Set.fst ||| container
-|aseem| FStar.Set.fsti ||| container
-|aseem| FStar.Squash.fst ||| core
-|aseem| FStar.Squash.fsti ||| core
-|aseem| FStar.SquashProperties.fst ||| core
-|aseem| FStar.ST.fst ||| effect
-|| FStar.String.fsti ||| native
-|| FStar.StrongExcludedMiddle.fst ||| core
-|| FStar.Tactics.Arith.fst ||| tactics
-|| FStar.Tactics.Builtins.fst ||| tactics
-|| FStar.Tactics.BV.fst ||| tactics
-|| FStar.Tactics.Canon.fst ||| tactics
-|| FStar.Tactics.CanonCommMonoid.fst ||| tactics
-|| FStar.Tactics.CanonCommMonoidSimple.fst ||| tactics
-|santiago| FStar.Tactics.CanonCommSemiring.fst ||| tactics
-|| FStar.Tactics.CanonCommSwaps.fst ||| tactics
-|| FStar.Tactics.CanonMonoid.fst ||| tactics
-|| FStar.Tactics.Derived.fst ||| tactics
-|| FStar.Tactics.Effect.fst ||| tactics
-|| FStar.Tactics.fst ||| tactics
-|| FStar.Tactics.Logic.fst ||| tactics
-|| FStar.Tactics.PatternMatching.fst ||| tactics
-|| FStar.Tactics.Result.fst ||| tactics
-|| FStar.Tactics.Simplifier.fst ||| tactics
-|| FStar.Tactics.Typeclasses.fst ||| tactics
-|| FStar.Tactics.Types.fsti ||| tactics
-|| FStar.Tactics.Util.fst ||| tactics
-|| FStar.TaggedUnion.fst || legacy |
-|| FStar.TaggedUnion.fsti || legacy |
-|| FStar.Tcp.fsti ||| native
-|aseem| FStar.TSet.fst ||| container
-|| FStar.TwoLevelHeap.fst || legacy | memory-model
-|| FStar.Udp.fsti ||| container
-|| FStar.UInt.fst ||| numeric
-|| FStar.UInt128.fst ||| numeric
-|| FStar.UInt128.fsti  ||| numeric
-|| FStar.UInt16.fst  ||| numeric
-|| FStar.UInt31.fst  ||| numeric
-|| FStar.UInt32.fst  ||| numeric
-|| FStar.UInt63.fst  ||| numeric
-|| FStar.UInt64.fst  ||| numeric
-|| FStar.UInt8.fst  ||| numeric
-|aseem| FStar.Universe.fst ||| core
-|aseem| FStar.Universe.fsti ||| core
-|| FStar.Util.fst ||| core (defunct?)
-|| FStar.Vector.Base.fst ||| container
-|| FStar.Vector.Base.fsti ||| container
-|| FStar.Vector.fst ||| container
-|| FStar.Vector.Properties.fst ||| container
-|| FStar.WellFounded.fst ||| math
-|| LowStar.Buffer.fst ||| container
-|| LowStar.BufferCompat.fst || legacy |
-|| LowStar.BufferOps.fst ||| container
-|| LowStar.BufferView.Down.fst ||| container
-|| LowStar.BufferView.Down.fsti ||| container
-|| LowStar.BufferView.fst ||| container
-|| LowStar.BufferView.fsti ||| container
-|| LowStar.BufferView.Up.fst ||| container
-|| LowStar.BufferView.Up.fsti ||| container
-|| LowStar.ConstBuffer.fst ||| container
-|| LowStar.ConstBuffer.fsti ||| container
-|| LowStar.Endianness.fst ||| core
-|| LowStar.ImmutableBuffer.fst ||| container
-|| LowStar.Literal.fsti ||| core
-|| LowStar.Modifies.fst ||| memory-model
-|| LowStar.ModifiesPat.fst ||| memory-model
-|| LowStar.Monotonic.Buffer.fst ||| container
-|| LowStar.Monotonic.Buffer.fsti ||| container
-|| LowStar.PrefixFreezableBuffer.fst ||| container
-|| LowStar.PrefixFreezableBuffer.fsti ||| container
-|| LowStar.Printf.fst ||| core
-|| LowStar.Regional.fst ||| memory-model
-|| LowStar.Regional.Instances.fst ||| memory-model
-|| LowStar.RVector.fst ||| container
-|| LowStar.ToFStarBuffer.fst || legacy |
-|| LowStar.UninitializedBuffer.fst ||| container
-|| LowStar.Vector.fst ||| container
-|aseem| prims.fst |FStar.Prims?|| core
+Please sign up to own files that are not yet assigned.
+
+Documentation work takes place in the shared `fstardoc` branch.
+
+Please look files that are marked "done" for documentation style. Briefly:
+
+* Include a top-level description of the intent of the module in a `///` comment
+
+* Add a `(** *)` comment to every top-level definition
+
+* In both kinds of comments, inline code fragments are delimited with a `[]`
+
+* For multi-line code blocks, use `{[ ]}` delimiters
+
+* Once you're done adding documentation, you should
+  - Add your file to the DOC_FILES variable at the end of ulib/Makefile
+
+  - run `make fstardoc`, which will format your file using `fstar
+    --print_in_place` and run fstardoc.py to extract a .md file from
+    it. Note, this will reformat your file to conform to formatting
+    guidelines.
+
+  - We will eventually run `make fstardoc` as part of CI and complain
+    if a file in ulib changes when reformatted.
+
+  - Note, fstardoc.py still has some limitations in the formatting. 
+    We will work simultaneously on improving its output
+
+  - For now, the generated .md files are not yet hosted anywhere. You
+    can optionally upload them manually to the `fstardoc` branch of
+    fstarlang.github.io, if you wish. We will eventually automate this
+    process in CI.
+
+# Table of modules
+
+
+| Assigned to   | File name                               | Notes                                  |
+|---------------|-----------------------------------------|----------------------------------------|
+| nik           | prims.fst                               | done; core                             |
+| nik           | FStar.Pervasives.fst                    | done; core                             |
+| nik           | FStar.Pervasives.Native.fst             | done; core                             |
+| nik           | FStar.Squash.fsti                       | done; core                             |
+| nik           | FStar.Squash.fst                        | core                                   |
+| nik/denis/jay | FStar.Classical.fsti                    | done; core                             |
+| nik/denis/jay | FStar.Classical.fst                     | core                                   |
+|               | FStar.Algebra.CommMonoid.fst            | math                                   |
+|               | FStar.Algebra.Monoid.fst                | math                                   |
+| nik           | FStar.All.fst                           | effects                                |
+|               | FStar.Array.fst                         | Superceded by LowStar.Buffer?          |
+|               | FStar.Array.fsti                        | idem                                   |
+|               | FStar.Axiomatic.Array.fst               | idem                                   |
+| nik           | FStar.BaseTypes.fsti                    | core                                   |
+| nik           | FStar.BigOps.fst                        | core                                   |
+| nik           | FStar.BigOps.fsti                       | core                                   |
+| nik           | FStar.BitVector.fst                     | core                                   |
+|               | FStar.Buffer.fst                        |                                        |
+|               | FStar.Buffer.Quantifiers.fst            |                                        |
+|               | FStar.BufferNG.fst                      |                                        |
+| nik           | FStar.BV.fst                            | core                                   |
+| nik           | FStar.BV.fsti                           | core                                   |
+|               | FStar.Bytes.fsti                        |                                        |
+|               | FStar.Calc.fst                          | core                                   |
+| nik           | FStar.Char.fsti                         |                                        |
+| nik           | FStar.ConstantTime.Integers.fst         |                                        |
+| nik           | FStar.ConstantTime.Integers.fsti        |                                        |
+|               | FStar.Constructive.fst                  | these are now in prims                 |
+|               | FStar.Crypto.fst                        |                                        |
+| nik           | FStar.Date.fsti                         | native                                 |
+| nik           | FStar.DependentMap.fst                  | container                              |
+| nik           | FStar.Dyn.fsti                          | native                                 |
+|               | FStar.Endianness.fst                    | core                                   |
+|               | FStar.Endianness.fsti                   | core                                   |
+| nik           | FStar.ErasedLogic.fst                   |                                        |
+|               | FStar.Error.fst                         | superceded by Prims.either             |
+|               | FStar.Exn.fst                           | native                                 |
+|               | FStar.Fin.fst                           | math; partially experimental (finish?) |
+|               | FStar.Float.fsti                        | native                                 |
+| nik           | FStar.FunctionalExtensionality.fst      | core                                   |
+| nik           | FStar.FunctionalExtensionality.fsti     | core                                   |
+| nik           | FStar.Ghost.fsti                        | core                                   |
+| aseem         | FStar.GSet.fst                          | container                              |
+| aseem         | FStar.GSet.fsti                         | container                              |
+| aseem         | FStar.Heap.fst                          | memory-model                           |
+| aseem         | FStar.HyperStack.All.fst                | effect                                 |
+| aseem         | FStar.HyperStack.fst                    | memory-model                           |
+|               | FStar.HyperStack.IO.fst                 | merge with FStar.Effect.HyperStack.ML? |
+| aseem         | FStar.HyperStack.ST.fst                 | effect                                 |
+| aseem         | FStar.HyperStack.ST.fsti                | effect                                 |
+| nik           | FStar.IFC.fst                           |                                        |
+| nik           | FStar.IndefiniteDescription.fst         | core                                   |
+|               | FStar.Int.Cast.fst                      | numeric                                |
+|               | FStar.Int.Cast.Full.fst                 | numeric (merge with FStar.Int.Cast)?   |
+|               | FStar.Int.fst                           | numeric                                |
+|               | FStar.Int128.fst                        | numeric                                |
+|               | FStar.Int16.fst                         | numeric                                |
+|               | FStar.Int31.fst                         | numeric                                |
+|               | FStar.Int32.fst                         | numeric                                |
+|               | FStar.Int63.fst                         | numeric                                |
+|               | FStar.Int64.fst                         | numeric                                |
+|               | FStar.Int8.fst                          | numeric                                |
+|               | FStar.Integers.fst                      | numeric                                |
+| nik           | FStar.IO.fst                            | core                                   |
+| nik           | FStar.List.fst                          | container                              |
+| nik           | FStar.List.Pure.Base.fst                | container                              |
+| nik           | FStar.List.Pure.fst                     | container                              |
+| nik           | FStar.List.Pure.Properties.fst          | container                              |
+| nik           | FStar.List.Tot.Base.fst                 | container                              |
+| nik           | FStar.List.Tot.fst                      | container                              |
+| nik           | FStar.List.Tot.Properties.fst           | container                              |
+| aseem         | FStar.Map.fst                           | container                              |
+| aseem         | FStar.Map.fsti                          | container                              |
+|               | FStar.MarkovsPrinciple.fst              | math                                   |
+| aymeric       | FStar.Math.Lemmas.fst                   | math                                   |
+|               | FStar.Math.Lib.fst                      | math                                   |
+|               | FStar.Matrix2.fsti                      | container                              |
+|               | FStar.Modifies.fst                      | memory-model                           |
+|               | FStar.Modifies.fsti                     | memory-model                           |
+|               | FStar.ModifiesGen.fst                   | memory-model                           |
+|               | FStar.ModifiesGen.fsti                  | memory-model                           |
+|               | FStar.Monotonic.DependentMap.fst        | container                              |
+|               | FStar.Monotonic.DependentMap.fsti       | container                              |
+| aseem         | FStar.Monotonic.Heap.fst                | memory-model                           |
+| aseem         | FStar.Monotonic.Heap.fsti               | memory-model                           |
+| aseem         | FStar.Monotonic.HyperHeap.fst           | memory-model                           |
+| aseem         | FStar.Monotonic.HyperHeap.fsti          | memory-model                           |
+| aseem         | FStar.Monotonic.HyperStack.fst          | memory-model                           |
+| aseem         | FStar.Monotonic.HyperStack.fsti         | memory-model                           |
+| aseem         | FStar.Monotonic.Map.fst                 | container                              |
+| aseem         | FStar.Monotonic.Seq.fst                 | container                              |
+| aseem         | FStar.Monotonic.Witnessed.fst           | memory-model                           |
+| aseem         | FStar.Monotonic.Witnessed.fsti          | memory-model                           |
+| aseem         | FStar.MRef.fst                          | memory-model                           |
+| nik           | FStar.Mul.fst                           | core                                   |
+| nik           | FStar.Option.fst                        | core                                   |
+| aseem         | FStar.Order.fst                         | math                                   |
+| aseem         | FStar.OrdMap.fst                        | container                              |
+| aseem         | FStar.OrdMapProps.fst                   | container                              |
+| aseem         | FStar.OrdSet.fst                        | container                              |
+| aseem         | FStar.OrdSetProps.fst                   | container                              |
+|               | FStar.Pointer.Base.fst                  | memory-model                           |
+|               | FStar.Pointer.Base.fsti                 | memory-model                           |
+|               | FStar.Pointer.Derived1.fst              | memory-model                           |
+|               | FStar.Pointer.Derived1.fsti             | memory-model                           |
+|               | FStar.Pointer.Derived2.fst              | memory-model                           |
+|               | FStar.Pointer.Derived2.fsti             | memory-model                           |
+|               | FStar.Pointer.Derived3.fst              | memory-model                           |
+|               | FStar.Pointer.Derived3.fsti             | memory-model                           |
+|               | FStar.Pointer.fst                       | memory-model                           |
+| nik           | FStar.PredicateExtensionality.fst       | core                                   |
+| aseem         | FStar.Preorder.fst                      | math                                   |
+| nik           | FStar.Printf.fst                        | core                                   |
+| nik           | FStar.PropositionalExtensionality.fst   | core                                   |
+| nik           | FStar.Range.fsti                        | native                                 |
+| nik           | FStar.Reader.fst                        | effect                                 |
+| nik           | FStar.Real.fsti                         | numeric                                |
+| aseem         | FStar.Ref.fst                           | memory-model                           |
+|               | FStar.Reflection.Arith.fst              | reflection                             |
+|               | FStar.Reflection.Basic.fst              | reflection                             |
+|               | FStar.Reflection.Const.fst              | reflection                             |
+|               | FStar.Reflection.Data.fst               | reflection                             |
+|               | FStar.Reflection.Derived.fst            | reflection                             |
+|               | FStar.Reflection.Derived.Lemmas.fst     | reflection                             |
+|               | FStar.Reflection.Formula.fst            | reflection                             |
+|               | FStar.Reflection.fst                    | reflection                             |
+|               | FStar.Reflection.Types.fsti             | reflection                             |
+| santiago      | FStar.ReflexiveTransitiveClosure.fst    | math                                   |
+| santiago      | FStar.ReflexiveTransitiveClosure.fsti   | math                                   |
+|               | FStar.Relational.Comp.fst               | legacy                                 |
+|               | FStar.Relational.Relational.fst         | legacy                                 |
+|               | FStar.Relational.State.fst              | legacy                                 |
+| nik           | FStar.Seq.Base.fst                      | container                              |
+| nik           | FStar.Seq.fst                           | container                              |
+| nik           | FStar.Seq.Properties.fst                | container                              |
+| nik           | FStar.Seq.Sorted.fst                    | container                              |
+| aseem         | FStar.Set.fst                           | container                              |
+| aseem         | FStar.Set.fsti                          | container                              |
+| aseem         | FStar.SquashProperties.fst              | core                                   |
+| aseem         | FStar.ST.fst                            | effect                                 |
+| nik           | FStar.String.fsti                       | native                                 |
+| nik           | FStar.StrongExcludedMiddle.fst          | core                                   |
+|               | FStar.Tactics.Arith.fst                 | tactics                                |
+|               | FStar.Tactics.Builtins.fst              | tactics                                |
+|               | FStar.Tactics.BV.fst                    | tactics                                |
+|               | FStar.Tactics.Canon.fst                 | tactics                                |
+|               | FStar.Tactics.CanonCommMonoid.fst       | tactics                                |
+|               | FStar.Tactics.CanonCommMonoidSimple.fst | tactics                                |
+| santiago      | FStar.Tactics.CanonCommSemiring.fst     | tactics                                |
+|               | FStar.Tactics.CanonCommSwaps.fst        | tactics                                |
+|               | FStar.Tactics.CanonMonoid.fst           | tactics                                |
+|               | FStar.Tactics.Derived.fst               | tactics                                |
+|               | FStar.Tactics.Effect.fst                | tactics                                |
+|               | FStar.Tactics.fst                       | tactics                                |
+|               | FStar.Tactics.Logic.fst                 | tactics                                |
+|               | FStar.Tactics.PatternMatching.fst       | tactics                                |
+|               | FStar.Tactics.Result.fst                | tactics                                |
+|               | FStar.Tactics.Simplifier.fst            | tactics                                |
+|               | FStar.Tactics.Typeclasses.fst           | tactics                                |
+|               | FStar.Tactics.Types.fsti                | tactics                                |
+|               | FStar.Tactics.Util.fst                  | tactics                                |
+|               | FStar.TaggedUnion.fst                   |                                        |
+|               | FStar.TaggedUnion.fsti                  |                                        |
+|               | FStar.Tcp.fsti                          | native                                 |
+| aseem         | FStar.TSet.fst                          | container                              |
+|               | FStar.TwoLevelHeap.fst                  | memory-model; deprecate                |
+|               | FStar.Udp.fsti                          | container                              |
+|               | FStar.UInt.fst                          | numeric                                |
+|               | FStar.UInt128.fst                       | numeric                                |
+|               | FStar.UInt128.fsti                      | numeric                                |
+|               | FStar.UInt16.fst                        | numeric                                |
+|               | FStar.UInt31.fst                        | numeric                                |
+|               | FStar.UInt32.fst                        | numeric                                |
+|               | FStar.UInt63.fst                        | numeric                                |
+|               | FStar.UInt64.fst                        | numeric                                |
+|               | FStar.UInt8.fst                         | numeric                                |
+| aseem         | FStar.Universe.fst                      | core                                   |
+| aseem         | FStar.Universe.fsti                     | core                                   |
+|               | FStar.Util.fst                          | core (defunct?)                        |
+|               | FStar.Vector.Base.fst                   | container                              |
+|               | FStar.Vector.Base.fsti                  | container                              |
+|               | FStar.Vector.fst                        | container                              |
+|               | FStar.Vector.Properties.fst             | container                              |
+| nik           | FStar.WellFounded.fst                   | math                                   |
+|               | LowStar.Buffer.fst                      | container                              |
+|               | LowStar.BufferCompat.fst                |                                        |
+|               | LowStar.BufferOps.fst                   | container                              |
+| nik           | LowStar.BufferView.Down.fst             | container                              |
+| nik           | LowStar.BufferView.Down.fsti            | container                              |
+| nik           | LowStar.BufferView.fst                  | container                              |
+| nik           | LowStar.BufferView.fsti                 | container                              |
+| nik           | LowStar.BufferView.Up.fst               | container                              |
+| nik           | LowStar.BufferView.Up.fsti              | container                              |
+| nik           | LowStar.ConstBuffer.fst                 | container                              |
+| nik           | LowStar.ConstBuffer.fsti                | container                              |
+|               | LowStar.Endianness.fst                  | core                                   |
+|               | LowStar.ImmutableBuffer.fst             | container                              |
+|               | LowStar.Literal.fsti                    | core                                   |
+|               | LowStar.Modifies.fst                    | memory-model                           |
+|               | LowStar.ModifiesPat.fst                 | memory-model                           |
+|               | LowStar.Monotonic.Buffer.fst            | container                              |
+|               | LowStar.Monotonic.Buffer.fsti           | container                              |
+|               | LowStar.PrefixFreezableBuffer.fst       | container                              |
+|               | LowStar.PrefixFreezableBuffer.fsti      | container                              |
+| nik           | LowStar.Printf.fst                      | core                                   |
+|               | LowStar.Regional.fst                    | memory-model                           |
+|               | LowStar.Regional.Instances.fst          | memory-model                           |
+|               | LowStar.RVector.fst                     | container                              |
+|               | LowStar.ToFStarBuffer.fst               |                                        |
+|               | LowStar.UninitializedBuffer.fst         | container                              |
+|               | LowStar.Vector.fst                      | container                              |
+
