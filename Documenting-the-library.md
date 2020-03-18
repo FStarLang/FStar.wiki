@@ -30,10 +30,9 @@ Please look files that are marked "done" for documentation style. Briefly:
        + Note, this will reformat your file to conform to formatting
          guidelines. 
 
-       + Note, --print_in_place does not enforce any whitespace 
-         conventions, notably in comments. Please make an effort to
-         also clean whitespace as you write docs. Use emacs' whitespace-cleanup
-         mode and run M-x whitespace-cleanup.
+       + Note, --print_in_place does not yet enforce any whitespace 
+         conventions, notably in comments. We will enhance it to remove
+         all trailing whitespace.
  
   - We will eventually run `make fstardoc` as part of CI and complain
     if a file in ulib changes when reformatted.
