@@ -57,10 +57,10 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.Array.fst                         | Superceded by LowStar.Buffer?          |
 |               | FStar.Array.fsti                        | idem                                   |
 |               | FStar.Axiomatic.Array.fst               | idem                                   |
-| nik           | FStar.BaseTypes.fsti                    | core                                   |
+| nik           | FStar.BaseTypes.fsti                    | done; core                             |
 | nik           | FStar.BigOps.fst                        | core                                   |
 | nik           | FStar.BigOps.fsti                       | done; core                             |
-| nik           | FStar.BitVector.fst                     | core                                   |
+| nik           | FStar.BitVector.fst                     | done; core                             |
 |               | FStar.Buffer.fst                        |                                        |
 |               | FStar.Buffer.Quantifiers.fst            |                                        |
 |               | FStar.BufferNG.fst                      |                                        |
@@ -69,8 +69,8 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.Bytes.fsti                        |                                        |
 |               | FStar.Calc.fst                          | core                                   |
 | nik           | FStar.Char.fsti                         |                                        |
-| nik           | FStar.ConstantTime.Integers.fst         |                                        |
-| nik           | FStar.ConstantTime.Integers.fsti        |                                        |
+| nik           | FStar.ConstantTime.Integers.fst         | experimental                           |
+| nik           | FStar.ConstantTime.Integers.fsti        | experimental                           |
 |               | FStar.Constructive.fst                  | these are now in prims                 |
 |               | FStar.Crypto.fst                        |                                        |
 | nik           | FStar.Date.fsti                         | native                                 |
