@@ -25,14 +25,22 @@ Please look files that are marked "done" for documentation style. Briefly:
 
   - run `make fstardoc`, which will format your file using `fstar
     --print_in_place` and run fstardoc.py to extract a .md file from
-    it. Note, this will reformat your file to conform to formatting
-    guidelines.
+    it. 
 
+       + Note, this will reformat your file to conform to formatting
+         guidelines. 
+
+       + Note, --print_in_place does not enforce any whitespace 
+         conventions, notably in comments. Please make an effort to
+         also clean whitespace as you write docs. Use emacs' whitespace-cleanup
+         mode and run M-x whitespace-cleanup.
+ 
   - We will eventually run `make fstardoc` as part of CI and complain
     if a file in ulib changes when reformatted.
 
   - Note, fstardoc.py still has some limitations in the formatting. 
     We will work simultaneously on improving its output
+
 
   - For now, the generated .md files are not yet hosted anywhere. You
     can optionally upload them manually to the `fstardoc` branch of
