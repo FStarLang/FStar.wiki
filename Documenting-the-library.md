@@ -75,13 +75,13 @@ Please look files that are marked "done" for documentation style. Briefly:
 | nik           | FStar.BV.fsti                           | done;core                              |
 |               | FStar.Bytes.fsti                        |                                        |
 |               | FStar.Calc.fst                          | core                                   |
-| nik           | FStar.Char.fsti                         |                                        |
+| nik           | FStar.Char.fsti                         | done                                   |
 | nik           | FStar.ConstantTime.Integers.fst         | experimental                           |
-| nik           | FStar.ConstantTime.Integers.fsti        | experimental                           |
-|               | FStar.Constructive.fst                  | these are now in prims                 |
+| nik           | FStar.ConstantTime.Integers.fsti        | done; experimental                     |
+|               | FStar.Constructive.fst                  | legacy                                 |
 |               | FStar.Crypto.fst                        |                                        |
-| nik           | FStar.Date.fsti                         | native                                 |
-| nik           | FStar.DependentMap.fst                  | container                              |
+| nik           | FStar.Date.fsti                         | done; native                           |
+| nik           | FStar.DependentMap.fst                  | done; container                        |
 | nik           | FStar.Dyn.fsti                          | native                                 |
 |               | FStar.Endianness.fst                    | core                                   |
 |               | FStar.Endianness.fsti                   | core                                   |
