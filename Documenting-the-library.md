@@ -72,7 +72,7 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.Buffer.Quantifiers.fst            |                                        |
 |               | FStar.BufferNG.fst                      |                                        |
 | nik           | FStar.BV.fst                            | core                                   |
-| nik           | FStar.BV.fsti                           | core                                   |
+| nik           | FStar.BV.fsti                           | done;core                              |
 |               | FStar.Bytes.fsti                        |                                        |
 |               | FStar.Calc.fst                          | core                                   |
 | nik           | FStar.Char.fsti                         |                                        |
