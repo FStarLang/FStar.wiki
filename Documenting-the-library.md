@@ -81,7 +81,8 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.Constructive.fst                  | legacy                                 |
 |               | FStar.Crypto.fst                        |                                        |
 | nik           | FStar.Date.fsti                         | done; native                           |
-| nik           | FStar.DependentMap.fst                  | done; container                        |
+| nik           | FStar.DependentMap.fsti                 | done; container                        |
+| nik           | FStar.DependentMap.fst                  | container                              |
 | nik           | FStar.Dyn.fsti                          | native                                 |
 |               | FStar.Endianness.fst                    | core                                   |
 |               | FStar.Endianness.fsti                   | core                                   |
