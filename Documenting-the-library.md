@@ -262,4 +262,31 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | LowStar.ToFStarBuffer.fst               |                                        |
 |               | LowStar.UninitializedBuffer.fst         | container                              |
 |               | LowStar.Vector.fst                      | container                              |
-
+| denis         | Steel.Memory.fsti                       | steel; memory-model                    |
+| denis         | Steel.Memory.fst                        | steel; memory-model                    |
+| denis         | Steel.Actions.fsti                      | steel; memory-model                    |
+| denis         | Steel.Actions.fst                       | steel; memory-model                    |
+| nik/aseem     | Steel.Semantics.Hoare.MST.fst           | steel; semantics                       |
+| nik/aseem     | Steel.Actions.fst                       | steel; memory-model                    |
+| aseem         | Steel.Semantics.Instantiate.fsti        | steel; semantics                       |
+| aseem         | Steel.Semantics.Instantiate.fst         | steel; semantics                       |
+| aymeric       | Steel.Memory.Tactics.fst                | steel                                  |
+| nik           | Steel.Channel.Protocol.fst              | steel                                  |
+| nik           | Steel.Channel.Simplex.fst               | steel                                  |
+| nik           | Steel.Channel.Simplex.fsti              | steel                                  |
+| aymeric       | Steel.Effect.Atomic.fst                 | steel                                  |
+| aseem         | Steel.Effect.fst                        | steel                                  |
+| denis/aymeric | Steel.HigherReference.fst               | steel                                  |
+| denis/aymeric | Steel.HigherReference.fsti              | steel                                  |
+| denis/aymeric | Steel.Reference.fst                     | steel                                  |
+| denis/aymeric | Steel.Reference.fsti                    | steel                                  |
+| nik           | Steel.PCM.fst                           | steel                                  |
+| nik           | Steel.PCM.Memory.fsti                   | steel                                  |
+| nik           | Steel.PCM.Memory.fst                    | steel                                  |
+| nik           | Steel.Primitive.ForkJoin.fst            | steel                                  |
+| nik           | Steel.Primitive.ForkJoin.fsti           | steel                                  |
+| nik           | Steel.SpinLock.fst                      | steel                                  |
+| nik           | Steel.SpinLock.fsti                     | steel                                  |
+| aymeric       | Steel.SteelAtomic.Basics.fst            | steel                                  | 
+| nik/aymeric   | Steel.SteelT.Basics.fst                 | steel                                  |
+| nik/aymeric   | Steel.SteelT.Basics.fsti                | steel                                  |
