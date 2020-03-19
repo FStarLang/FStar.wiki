@@ -83,13 +83,13 @@ Please look files that are marked "done" for documentation style. Briefly:
 | nik           | FStar.Date.fsti                         | done; native                           |
 | nik           | FStar.DependentMap.fsti                 | done; container                        |
 | nik           | FStar.DependentMap.fst                  | container                              |
-| nik           | FStar.Dyn.fsti                          | native                                 |
+| nik           | FStar.Dyn.fsti                          | done; native                           |
 |               | FStar.Endianness.fst                    | core                                   |
 |               | FStar.Endianness.fsti                   | core                                   |
-| nik           | FStar.ErasedLogic.fst                   |                                        |
+|               | FStar.ErasedLogic.fst                   | legacy                                 |
 |               | FStar.Error.fst                         | superceded by Prims.either             |
-|               | FStar.Exn.fst                           | native                                 |
-|               | FStar.Fin.fst                           | math; partially experimental (finish?) |
+| nik           | FStar.Exn.fst                           | done; native                           |
+| nik           | FStar.Fin.fst                           | math; partial (finish?)                |
 |               | FStar.Float.fsti                        | native                                 |
 | nik           | FStar.FunctionalExtensionality.fst      | core                                   |
 | nik           | FStar.FunctionalExtensionality.fsti     | core                                   |
