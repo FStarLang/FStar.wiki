@@ -89,11 +89,12 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.ErasedLogic.fst                   | legacy                                 |
 |               | FStar.Error.fst                         | superceded by Prims.either             |
 | nik           | FStar.Exn.fst                           | done; native                           |
-| nik           | FStar.Fin.fst                           | math; partial (finish?)                |
-|               | FStar.Float.fsti                        | native                                 |
+| nik           | FStar.Fin.fst                           | done; math                             |
+| nik           | FStar.Float.fsti                        | done; native                           |
 | nik           | FStar.FunctionalExtensionality.fst      | core                                   |
-| nik           | FStar.FunctionalExtensionality.fsti     | core                                   |
-| nik           | FStar.Ghost.fsti                        | core                                   |
+| nik           | FStar.FunctionalExtensionality.fsti     | done; core                             |
+| nik           | FStar.Ghost.fsti                        | done; core                             |
+| nik           | FStar.Ghost.fst                         | core                                   |
 | aseem         | FStar.GSet.fst                          | container                              |
 | aseem         | FStar.GSet.fsti                         | container                              |
 | aseem         | FStar.Heap.fst                          | memory-model                           |
