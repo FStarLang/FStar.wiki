@@ -103,8 +103,8 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.HyperStack.IO.fst                 | merge with FStar.Effect.HyperStack.ML? |
 | aseem         | FStar.HyperStack.ST.fst                 | effect                                 |
 | aseem         | FStar.HyperStack.ST.fsti                | effect                                 |
-| nik           | FStar.IFC.fst                           |                                        |
-| nik           | FStar.IndefiniteDescription.fst         | core                                   |
+| nik           | FStar.IFC.fst                           | done;                                  |
+| nik           | FStar.IndefiniteDescription.fst         | done; core                             |
 |               | FStar.Int.Cast.fst                      | numeric                                |
 |               | FStar.Int.Cast.Full.fst                 | numeric (merge with FStar.Int.Cast)?   |
 |               | FStar.Int.fst                           | numeric                                |
