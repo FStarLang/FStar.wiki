@@ -223,12 +223,12 @@ Please look files that are marked "done" for documentation style. Briefly:
 |               | FStar.UInt.fst                          | numeric                                |
 |               | FStar.UInt128.fst                       | numeric                                |
 |               | FStar.UInt128.fsti                      | numeric                                |
-|               | FStar.UInt16.fst                        | numeric                                |
+| nik           | FStar.UInt16.fst                        | done;numeric                           |
 |               | FStar.UInt31.fst                        | numeric                                |
-|               | FStar.UInt32.fst                        | numeric                                |
+| nik           | FStar.UInt32.fst                        | done;numeric                           |
 |               | FStar.UInt63.fst                        | numeric                                |
-|               | FStar.UInt64.fst                        | numeric                                |
-|               | FStar.UInt8.fst                         | numeric                                |
+| nik           | FStar.UInt64.fst                        | done;numeric                           |
+| nik           | FStar.UInt8.fst                         | done;numeric                           |
 | aseem         | FStar.Universe.fst                      | core                                   |
 | aseem         | FStar.Universe.fsti                     | core                                   |
 |               | FStar.Util.fst                          | core (defunct?)                        |
