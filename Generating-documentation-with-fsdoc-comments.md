@@ -1,3 +1,6 @@
+# F* NO LONGER SUPPORTS fsdoc (see https://github.com/FStarLang/FStar/pull/1939).
+
+
 Reference issue https://github.com/FStarLang/FStar/issues/634
 
 # Fsdoc overview
