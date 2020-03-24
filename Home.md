@@ -17,6 +17,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[rlimits: Machine Independent Resource Limits for Deterministic Execution]]
 * [[Quantifiers and patterns]]
 * [[F* symbols reference]]
+* [[Calculational proofs]]
 
 ### Structuring your project; modularity
 
