@@ -8,3 +8,13 @@ G |- e : t1    G |- t1 <: t2
 ---------------------------- :: Subsumption
 G |- e : t2
 ```
+
+Since it is known that
+1. [F*'s untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
+2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
+one might wanted how comes F* is still consistent.
+
+There are various theories:
+1. F* doesn't have full equality reflection
+2. F* doesn't have congruence of 
+3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
