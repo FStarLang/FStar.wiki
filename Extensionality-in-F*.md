@@ -19,7 +19,7 @@ one might wonder how comes F* is still consistent. There are various theories:
 3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
 
 Here is an incomplete attempt at proving `fun_ext` in F*:
-```
+```fstar
 module FunExt
 
 open FStar.Calc
