@@ -9,6 +9,8 @@ G |- e : t1    G |- t1 <: t2
 G |- e : t2
 ```
 
+In particular, if `G |- x : A`, `G |- y : A` and `G |= x == y` then `G |= Id A x x == Id A x y` (by congruence with `Id A x` where we write `Id` for the propositional equality), so `G |= Id A x x <: Id A x y` and from `G |- refl : Id A x x` we obtain `G |- refl : Id A x y`.
+
 Since it is known that
 1. [F*'s untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
