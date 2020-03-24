@@ -17,7 +17,7 @@ Since it is known that
 
 one might wonder how comes F* is still consistent. There are various theories:
 1. F* doesn't have full equality reflection (step 1)
-2. F* doesn't have (congruence of) definitional equality (step 2)
+2. F*'s definitional equality is not a congruence (step 2)
 3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
 
 Here is an incomplete attempt at proving `fun_ext` in F*:
