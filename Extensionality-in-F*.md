@@ -17,3 +17,31 @@ one might wonder how comes F* is still consistent. There are various theories:
 1. F* doesn't have full equality reflection (step 1)
 2. F* doesn't have congruence of definitional equality (step 2)
 3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
+
+Here is an incomplete attempt at proving `fun_ext` in F*:
+```
+module FunExt
+
+open FStar.Calc
+
+let eta #a (#b:a -> Type) (f: (x:a -> b x)) :
+  Lemma (f == (fun (x:a) -> f x)) = ()
+
+let congruence_arrow #a (#b:a -> Type) (f g:(x:a -> b x)) :
+  Lemma (requires (forall x. f x == g x))
+    (ensures (fun (x:a) -> f x) == (fun (x:a) -> g x)) = admit()
+
+let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
+  Lemma (requires (forall x. f x == g x)) (ensures (f == g)) =
+  calc (==) {
+    f;
+    == { eta f }
+    (fun (x:a) -> f x);
+    
+    == {congruence_arrow f g}
+    
+    (fun (x:a) -> g x);
+    == { eta g }    
+    g;
+  }
+```
