@@ -47,4 +47,4 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     g;
   }
 ```
-In the end, I (Catalin) don't think that thinking in terms of definitional vs propositional equality in the context of F* is very productive. The default equality in F* is SMT equality, which is not exactly either of these, but more like a combination of them.
+In the end, I (Catalin) don't think that thinking in terms of definitional vs propositional equality in the context of F* is very productive. The default equality in F* is SMT equality, which is not exactly either of these, but more like a combination of them?
