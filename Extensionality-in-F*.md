@@ -1,4 +1,4 @@
-F* implements a type theory that is in many ways extensional. In particular, any (propositional) equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (e.g. [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with *propositional* equalities:
+F* implements a type theory that is in many ways extensional. In particular, any (propositional) equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (e.g. [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with *SMT* equalities (so some sort of propositional equalities?):
 ```
 G |= t1 == t2   G |- t2 : Type
 ------------------------------ :: S-Conv
@@ -47,3 +47,4 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     g;
   }
 ```
+In the end, I (Catalin) don't think that thinking in terms of definitional vs propositional equality in the context of F* is very productive. The default equality in F* is SMT equality, which is not exactly either of these, but more like a combination of them.
