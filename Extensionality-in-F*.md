@@ -13,6 +13,7 @@ One way to think about SMT equality is as a very strong notion of definitional e
 1. `equals x y -> x == y` (so equality reflection)
 2. `x == y -> equals x y` (by the conversion rules above)
 
+So `==` is also provably equivalent to propositional equality.
 One can prove this equivalence in F*:
 ```
 open FStar.Squash
