@@ -9,6 +9,19 @@ G |- e : t1    G |- t1 <: t2
 G |- e : t2
 ```
 
+One way to think about SMT equality is as a very strong notion of definitional equality, at least since it plays that role in the conversion rule. In F*'s prelude `==` is defined as `squash (equals x y)`, and for that definition it is clear that:
+1. `equals x y -> x == y` (so equality reflection)
+2. `x == y -> equals x y` (by the conversion rules above)
+One can prove this equivalence in F*:
+```
+open FStar.Squash
+let reflection a (x : a) (y : a) (h:equals x y) : Tot (x == y) = return_squash h
+let conversion a (x : a) (y : a) (h:(y == x)): Tot (equals x y) = Refl
+```
+Yet the way `==` is actually implemented is via a complex encoding into SMT. Hopefully that encoding exactly corresponds to `equals x y`, otherwise it would all break down. In particular, if we were able to prove `not (equals x y)` for something the SMT can prove equal, or `equals x y` for something the SMT can prove unequal we would immediately have an inconsistency.
+
+## Functional extensionality
+
 Since it is known that
 1. [F*'s untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
@@ -45,4 +58,3 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     g;
   }
 ```
-In the end, I (Catalin) don't think that thinking in terms of definitional vs propositional equality in the context of F* is very productive. The default equality in F* is SMT equality, which is not exactly either of these, but more like a combination of them?
