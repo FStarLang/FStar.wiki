@@ -12,6 +12,7 @@ G |- e : t2
 One way to think about SMT equality is as a very strong notion of definitional equality, at least since it plays that role in the conversion rule. In F*'s prelude `==` is defined as `squash (equals x y)` though, and for that definition it is clear that:
 1. `equals x y -> x == y` (so equality reflection)
 2. `x == y -> equals x y` (by the conversion rules above)
+
 One can prove this equivalence in F*:
 ```
 open FStar.Squash
