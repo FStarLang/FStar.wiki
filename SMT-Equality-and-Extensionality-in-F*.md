@@ -78,7 +78,7 @@ desugar that equality into "eq k t a b"]
 
 ```
 
-## Functional extensionality
+## SMT equality and functional extensionality
 
 Since it is known that
 1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
