@@ -26,7 +26,7 @@ One [interesting feature](https://github.com/FStarLang/FStar/issues/1542#issueco
 ```fstar
 type eq2 (#a:Type) (x:a) (y:a) :logical = squash (equals x y)
 ```
-to **untyped** equality in SMT. This allows the SMT solver to equate and substitute things which in F* would have different times. Since F* also has subtyping, this makes F* incompatible with the usual formulations of functional extensionality (see below) and predicate extensionality, but the consequences seem deeper than this and yet to be fully explored.
+to **untyped** equality in SMT. This allows the SMT solver to equate and substitute things which in F* have different types. Since F* also has subtyping, this makes F* incompatible with the usual formulations of functional extensionality (see below) and predicate extensionality, but the consequences seem deeper than this and yet to be fully explored.
 
 ## Functional extensionality
 
