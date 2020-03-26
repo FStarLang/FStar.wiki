@@ -30,9 +30,13 @@ to **untyped** equality in SMT. This allows the SMT solver to equate and substit
 
 In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in `ufstar.org` equality and logical validity `G |= φ` (trying to capture what's encoded to SMT) are defined as follows:
 ```
+** Equality:
+
   eq u (a:Type(u)) : a -> a -> Type(u) {
     Refl : x:a -> eq u a x x
   }
+
+** (4) Logical validity (G |= φ)
 
   S;G |- e : Tot t
  ------------------ [V-Assume]
