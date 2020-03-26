@@ -19,7 +19,7 @@ open FStar.Squash
 let reflection a (x : a) (y : a) (h:equals x y) : Tot (x == y) = return_squash h
 let conversion a (x : a) (y : a) (h:(y == x)): Tot (equals x y) = Refl
 ```
-Yet the way `==` is actually implemented is via a complex encoding into SMT. Hopefully that encoding exactly corresponds to `equals x y`, otherwise it would all break down. In particular, if we were able to prove `not (equals x y)` for something the SMT can prove equal, or `equals x y` for something the SMT can prove unequal we would immediately have an inconsistency.
+Yet the way `==` is actually implemented is via a complex encoding into SMT. Hopefully that encoding exactly corresponds to `equals x y`, otherwise it would all break down. In particular, if we were able to prove `~(equals x y)` for something the SMT can prove equal, or `equals x y` for something the SMT can prove unequal we would immediately have an inconsistency.
 
 ## Functional extensionality
 
