@@ -81,7 +81,7 @@ desugar that equality into "eq k t a b"]
 ## Functional extensionality
 
 Since it is known that
-1. [F*'s untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
+1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
 
 one might wonder how comes F* is still consistent. The only plausible theory is that F*'s SMT equality is not a congruence (breaks step 2 of functional extensionality proof in ETT). Since otherwise:
