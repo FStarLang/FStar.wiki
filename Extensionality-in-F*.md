@@ -15,7 +15,7 @@ One way to think about SMT equality is as a very strong notion of definitional e
 
 So `==` is also provably equivalent to propositional equality.
 One can prove this equivalence in F*:
-```
+```fstar
 open FStar.Squash
 let reflection a (x : a) (y : a) (h:equals x y) : Tot (x == y) = return_squash h
 let conversion a (x : a) (y : a) (h:(y == x)): Tot (equals x y) = Refl
