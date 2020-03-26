@@ -1,11 +1,11 @@
 F* implements a type theory that is in many ways extensional. In particular, any equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (e.g. [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with *SMT* equalities:
 ```
 G |= t1 == t2   G |- t2 : Type
------------------------------- :: S-Conv
+------------------------------ :: Sub-Conv
 G |- t1 <: t2
 
 G |- e : t1    G |- t1 <: t2
----------------------------- :: Subsumption
+---------------------------- :: T-Sub[sumption]
 G |- e : t2
 ```
 
@@ -27,6 +27,52 @@ One [interesting feature](https://github.com/FStarLang/FStar/issues/1542#issueco
 type eq2 (#a:Type) (x:a) (y:a) :logical = squash (equals x y)
 ```
 to **untyped** equality in SMT. This allows the SMT solver to equate and substitute things which in F* have different types. Since F* also has subtyping, this makes F* incompatible with the usual formulations of functional extensionality (see below) and predicate extensionality, but the consequences seem deeper than this and yet to be fully explored.
+
+In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in ufstar.org equality and logical validity `G |= φ` are defined as follows:
+```
+  eq u (a:Type(u)) : a -> a -> Type(u) {
+    Refl : x:a -> eq u a x x
+  }
+
+  S;G |- e : Tot t
+ ------------------ [V-Assume]
+  S;G |= t
+
+  S;G |- e : Tot x:t{t'}
+ ------------------------ [V-Refine]
+  S;G |= t'[e/x]
+
+  S;G |= a     S;G, x:a |= b     x \notin FV(b)
+ ----------------------------------------------- [V-Bind]
+                    S;G |= b
+
+  S;G, x:a |= b
+ ----------------- [V-ForallIntro]
+  S;G |= ∀x:a. b
+
+[Note on equality: wherever it says "a = b", it should be understood
+that both 'a' and 'b' share a type 't' in a universe 'k', so as to
+desugar that equality into "eq k t a b"]
+
+  e ~> e'
+  S;G |- e : t
+ ----------------- [V-Red]
+  S;G |= e =_t e'
+
+  S;G |= e  =_t e'
+ ----------------- [V-Sym]
+  S;G |= e' =_t e
+
+  S;G |- P : a -> Tot b
+  S;G |= e =_a e'
+  -------------------- [V-Eq]
+  S;G |= P e =_b P e'
+
+  S;G |- a : Type
+  --------------- [V-ExMiddle]
+  S;G |= a \/ ~a
+
+```
 
 ## Functional extensionality
 
