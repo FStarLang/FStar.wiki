@@ -10,7 +10,7 @@ G |- e : t2
 ```
 
 So one way to think about SMT equality is as a very strong notion of definitional equality, since at least it plays that role for conversion. In F*'s prelude `==` is defined as `squash (equals x y)` though, and for that definition it is clear that:
-1. `equals x y -> x == y` (so equality reflection, a feature of Extensional Type Theory)
+1. `equals x y -> x == y` (so equality reflection, the main feature of Extensional Type Theory)
 2. `x == y -> equals x y` (by the conversion rules above)
 
 So `==` is also provably equivalent to propositional equality.
