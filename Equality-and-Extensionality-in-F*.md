@@ -80,12 +80,11 @@ Since it is known that
 1. [F*'s untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
 
-one might wonder how comes F* is still consistent. There are various theories:
-1. F* doesn't have full equality reflection (breaks step 1 of functional extensionality proof in ETT, but contradicts `reflection` proof above)
-2. F*'s definitional equality is not a congruence (breaks step 2 of functional extensionality proof in ETT, but contradicts `[V-Eq]` in `ufstar.org`)
-3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
+one might wonder how comes F* is still consistent. The only plausible theory is that F*'s SMT equality is not a congruence (breaks step 2 of functional extensionality proof in ETT). Since otherwise:
+1. F* does have equality reflection (see `reflection` proof above)
+2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
 
-Here is an incomplete attempt at proving `fun_ext` in F*:
+Here is an incomplete attempt at proving `fun_ext` in F* where the missing step is that SMT equality is a congruence:
 ```fstar
 module FunExt
 
