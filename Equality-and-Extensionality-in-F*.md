@@ -28,7 +28,7 @@ type eq2 (#a:Type) (x:a) (y:a) :logical = squash (equals x y)
 ```
 to **untyped** equality in SMT. This allows the SMT solver to equate and substitute things which in F* have different types. Since F* also has subtyping, this makes F* incompatible with the usual formulations of functional extensionality (see below) and predicate extensionality, but the consequences seem deeper than this and yet to be fully explored.
 
-In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in ufstar.org equality and logical validity `G |= φ` (trying to capture what's encoded to SMT) are defined as follows:
+In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in `ufstar.org` equality and logical validity `G |= φ` (trying to capture what's encoded to SMT) are defined as follows:
 ```
   eq u (a:Type(u)) : a -> a -> Type(u) {
     Refl : x:a -> eq u a x x
@@ -81,8 +81,8 @@ Since it is known that
 2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
 
 one might wonder how comes F* is still consistent. There are various theories:
-1. F* doesn't have full equality reflection (step 1)
-2. F*'s definitional equality is not a congruence (step 2)
+1. F* doesn't have full equality reflection (breaks step 1 of functional extensionality proof in ETT, but contradicts `reflection` proof above)
+2. F*'s definitional equality is not a congruence (breaks step 2 of functional extensionality proof in ETT, but contradicts `[V-Eq]` in `ufstar.org`)
 3. None of the above (since F* definitely [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066))
 
 Here is an incomplete attempt at proving `fun_ext` in F*:
