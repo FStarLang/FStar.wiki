@@ -51,7 +51,7 @@ This is a best effort thing, so it might be generally less polished and consiste
 * [[Tactic meeting minutes]]
 * [[Unicode Support in F★]]
 * [[New modifies clauses with buffers, references and regions]]
-* [[Equality-and-Extensionality-in-F*]]
+* [[SMT-Equality-and-Extensionality-in-F*]]
 
 ### Tips and tricks when using F★
 
