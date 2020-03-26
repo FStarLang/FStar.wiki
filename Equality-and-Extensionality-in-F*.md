@@ -1,4 +1,4 @@
-F* implements a type theory that is in many ways extensional. In particular, any equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (e.g. [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with equalities proved by SMT (`G |= t1 == t2`):
+F* implements a type theory that is in many ways extensional. In particular, any equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (starting with [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with equalities proved by SMT (`G |= t1 == t2`):
 ```
 G |= t1 == t2   G |- t2 : Type
 ------------------------------ :: Sub-Conv[ersion]
