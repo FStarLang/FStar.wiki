@@ -28,7 +28,7 @@ type eq2 (#a:Type) (x:a) (y:a) :logical = squash (equals x y)
 ```
 to **untyped** equality in SMT. This allows the SMT solver to equate and substitute things which in F* have different types. Since F* also has subtyping, this makes F* incompatible with the usual formulations of functional extensionality (see below) and predicate extensionality, but the consequences seem deeper than this and yet to be fully explored.
 
-In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in ufstar.org equality and logical validity `G |= φ` are defined as follows:
+In particular, our previous formalizations of F* have not considered this untyped substitution aspect. For instance in ufstar.org equality and logical validity `G |= φ` (trying to capture what's encoded to SMT) are defined as follows:
 ```
   eq u (a:Type(u)) : a -> a -> Type(u) {
     Refl : x:a -> eq u a x x
