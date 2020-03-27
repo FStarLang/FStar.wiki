@@ -1,4 +1,4 @@
-F* implements a type theory that is in many ways extensional. In particular, any equalities in the context can be directly used by the SMT solver without any kind of casts. Previous formalizations of F* (starting with [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with equalities proved by SMT (`G |= t1 == t2`):
+F* implements a type theory that is in many ways extensional. In particular, any equalities in the context can be directly used and logically combined by the SMT solver without any kind of casts. Previous formalizations of F* (starting with [microF*](https://www.fstar-lang.org/papers/mumon/)) had in fact 2 rules that together allow us to convert with equalities proved by SMT (`G |= t1 == t2`):
 ```
 G |= t1 == t2   G |- t2 : Type
 ------------------------------ :: Sub-Conv[ersion]
@@ -9,7 +9,7 @@ G |- e : t1    G |- t1 <: t2
 G |- e : t2
 ```
 
-So one way to think about SMT equality is as a very strong notion of definitional equality, since at least it plays that role for conversion. In F*'s prelude `==` is internalized as `squash (equals x y)` though, and for that definition it is clear that:
+So one way to think about SMT equality is as a notion of definitional equality, since at least it plays that role for conversion. In F*'s prelude `==` is internalized as `squash (equals x y)` though, and for that definition it is clear that:
 1. `equals x y -> x == y` (so equality reflection, the main feature of Extensional Type Theory)
 2. `x == y -> equals x y` (by the conversion rules above)
 
