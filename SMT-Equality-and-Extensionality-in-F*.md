@@ -115,7 +115,7 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     g;
   }
 ```
-The reflection/conversion steps are not needed with the statement of `fun_ext` above. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3) one needs to change the statement to use `equals` instead of `==`. Below is a proof for this changed statement that only uses tactics (no SMT):
+The reflection/conversion steps are not needed with the statement of `fun_ext` above. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3) one needs to change the statement to use `equals` instead of `==`. Below is an incomplete proof for this changed statement that only uses tactics (no SMT):
 ```fstar
 let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     Lemma (requires (forall x. equals (f x) (g x))) (ensures (equals f g))
@@ -137,4 +137,4 @@ let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     squash_intro (); mapply h1'
   ) = ()
 ```
-Again, this proof is only here to show is that, with the current setup, F*'s SMT equality cannot be a congruence with respect to lambdas while preserving consistency.
+Again, this incomplete proof is only here to show is that, with the current setup, F*'s SMT equality cannot be a congruence with respect to lambdas while preserving consistency.
