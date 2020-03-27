@@ -18,7 +18,7 @@ One can prove this equivalence in F*:
 ```fstar
 open FStar.Squash
 let reflection a (x y : a) (h:equals x y) : Tot (x == y) = return_squash h
-let conversion a (x y : a) (h:(y == x)): Tot (equals x y) = Refl
+let conversion a (x y : a) (h:(x == y)) : Tot (equals x y) = Refl
 ```
 Yet the way `G |= t1 == t2` is actually implemented is via a complex encoding into SMT. Hopefully that encoding exactly corresponds to `equals x y`, otherwise it would all break down. In particular, if we were able to prove `~(equals x y)` for something the SMT can prove equal, or `equals x y` for something the SMT can prove unequal we would immediately have an inconsistency.
 
