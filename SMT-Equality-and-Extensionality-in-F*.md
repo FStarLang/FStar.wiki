@@ -86,10 +86,11 @@ Since it is known that
 
 one might wonder how comes F* is still consistent. The only plausible explanation is that F*'s SMT equality is not a congruence with respect to lambdas, which breaks step 2 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3):
 [[/images/ett-funexp-proof.png|Proof of fun_exp in ETT]]
-where the congruence of ETT definitional equality with respect to lambdas is given by the following rule:
+
+where the congruence for lambdas of ETT definitional equality is given by the following rule:
 [[/images/ett-congruence-of-lambda.png|Rule postulating that ETT definitional equality is congruence wrt lambda]]
 
-Since otherwise:
+This is the only plausible explanation since otherwise:
 1. F* does have equality reflection (step 1, see `reflection` proof above)
 2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
 
