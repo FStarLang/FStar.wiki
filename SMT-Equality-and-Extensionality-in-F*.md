@@ -82,9 +82,9 @@ desugar that equality into "eq k t a b"]
 
 Since it is known that
 1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
-2. In Extensional Type Theory one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166))
+2. In Extensional Type Theory (ETT) one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3))
 
-one might wonder how comes F* is still consistent. The only plausible theory is that F*'s SMT equality is not a congruence with respect to lambdas (breaks step 2 of functional extensionality proof in ETT). Since otherwise:
+one might wonder how comes F* is still consistent. The only plausible theory is that F*'s SMT equality is not a congruence with respect to lambdas (breaks step 2 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3)). Since otherwise:
 1. F* does have equality reflection (step 1, see `reflection` proof above)
 2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
 
@@ -115,7 +115,7 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     g;
   }
 ```
-The reflection/conversion steps are not needed with the statement of `fun_ext` above. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166) one needs to change the statement to use `equals` instead of `==`. Below is a tactic proof for this changed statement that uses no SMT:
+The reflection/conversion steps are not needed with the statement of `fun_ext` above. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3) one needs to change the statement to use `equals` instead of `==`. Below is a tactic proof for this changed statement that uses no SMT:
 ```fstar
 let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     Lemma (requires (forall x. equals (f x) (g x))) (ensures (equals f g))
