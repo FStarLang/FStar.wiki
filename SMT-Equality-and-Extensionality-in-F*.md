@@ -120,7 +120,7 @@ The reflection/conversion steps are not needed with the above statement of `fun_
 let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     Lemma (requires (forall x. equals (f x) (g x))) (ensures (equals f g))
   by (
-   (* first some boilerplate *)
+    (* first some boilerplate *)
     let p = forall_intro_as "p" in
     let h = implies_intro() in
     let u = forall_intro() in
