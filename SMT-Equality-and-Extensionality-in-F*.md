@@ -84,7 +84,12 @@ Since it is known that
 1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory (ETT) one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3))
 
-one might wonder how comes F* is still consistent. The only plausible explanation is that F*'s SMT equality is not a congruence with respect to lambdas (breaks step 2 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3)). Since otherwise:
+one might wonder how comes F* is still consistent. The only plausible explanation is that F*'s SMT equality is not a congruence with respect to lambdas, which breaks step 2 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3):
+[[/images/ett-funexp-proof.png|Proof of fun_exp in ETT]]
+where the congruence of ETT definitional equality with respect to lambdas is given by the following rule:
+[[/images/ett-congruence-of-lambda.png|Rule postulating that ETT definitional equality is congruence wrt lambda]]
+
+Since otherwise:
 1. F* does have equality reflection (step 1, see `reflection` proof above)
 2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
 
