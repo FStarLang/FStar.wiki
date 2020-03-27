@@ -116,7 +116,7 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
   }
 ```
 The reflection/conversion steps are not needed with the above statement of `fun_ext`. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166) one needs to change the statement to use `equals` instead of `==`. Here is a tactic proof for this that uses no SMT:
-```
+```fstar
 let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     Lemma (requires (forall x. equals (f x) (g x))) (ensures (equals f g))
   by (
