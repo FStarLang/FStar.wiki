@@ -88,30 +88,30 @@ one might wonder how comes F* is still consistent. The only plausible theory is 
 1. F* does have equality reflection (step 1, see `reflection` proof above)
 2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
 
-Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require that SMT equality is a congruence with respect to lambdas:
+Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require that SMT equality is a congruence for lambdas (the reflection steps not needed with this statement of `fun_ext`):
 ```fstar
 module FunExt
 
 open FStar.Calc
 
-let eta #a (#b:a -> Type) (f: (x:a -> b x)) :
+let eta_fun #a (#b:a -> Type) (f: (x:a -> b x)) :
   Lemma (f == (fun (x:a) -> f x)) = ()
 
-let congruence_arrow #a (#b:a -> Type) (f g:(x:a -> b x)) :
+let congruence_fun #a (#b:a -> Type) (f g:(x:a -> b x)) :
   Lemma (requires (forall x. f x == g x))
-    (ensures (fun (x:a) -> f x) == (fun (x:a) -> g x)) = admit()
+        (ensures (fun (x:a) -> f x) == (fun (x:a) -> g x)) = admit()
 
 let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
   Lemma (requires (forall x. f x == g x)) (ensures (f == g)) =
   calc (==) {
     f;
-    == { eta f }
+    == { eta_fun f }
     (fun (x:a) -> f x);
     
-    == {congruence_arrow f g}
+    == {congruence_fun f g}
     
     (fun (x:a) -> g x);
-    == { eta g }    
+    == { eta_fun g }    
     g;
   }
 ```
