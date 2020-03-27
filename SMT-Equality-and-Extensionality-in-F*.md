@@ -137,3 +137,4 @@ let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
     squash_intro (); mapply h1'
   ) = ()
 ```
+Again, this proof is only here to show is that, with the current setup, F*'s SMT equality cannot be a congruence with respect to lambdas while preserving consistency.
