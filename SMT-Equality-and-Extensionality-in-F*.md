@@ -88,7 +88,7 @@ one might wonder how comes F* is still consistent. The only plausible theory is 
 1. F* does have equality reflection (step 1, see `reflection` proof above)
 2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
 
-Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require that SMT equality is a congruence for lambdas (the reflection steps not needed with this statement of `fun_ext`):
+Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require that SMT equality is a congruence for lambdas:
 ```fstar
 module FunExt
 
@@ -114,4 +114,26 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     == { eta_fun g }    
     g;
   }
+```
+The reflection/conversion steps not needed with the above statement of `fun_ext`. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166) one needs to change the statement to use `equals` instead of `==`. Here is a tactic proof for this that uses no SMT:
+```
+let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
+    Lemma (requires (forall x. equals (f x) (g x))) (ensures (equals f g))
+  by (
+   (* first some boilerplate *)
+    let p = forall_intro_as "p" in
+    let h = implies_intro() in
+    let u = forall_intro() in
+    let (h1, h2) = destruct_and h in    
+    let h2' = instantiate h2 u in
+    mapply h2'; clear h2'; clear h2; clear h;
+    (* now the interesting part: *)
+    mapply (`conversion);
+    l_to_r [`eta_fun]; l_to_r [`eta_fun];
+    mapply (`join_squash);
+    mapply (`congruence_fun);
+    let x = forall_intro() in
+    let h1' = instantiate h1 x in
+    squash_intro (); mapply h1'
+  ) = ()
 ```
