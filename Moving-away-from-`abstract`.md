@@ -62,3 +62,8 @@ Some time back we tried to fix the `abstract` keyword implementation in the type
 However, we had a hard time making this flag the default. While the algorithm to extract and verify the interface itself was quite easy, integrating it with rest of the typechecker (desugaring, extraction, etc.) turned out to be a challenge. In addition, creating interfaces is really a design problem, F* can use some heuristics to generate one from an implementation, but it is a good practice to think about what should be exported to clients in an interface.
 
 # And so, we are moving away from `abstract`
+
+in favor of interfaces being the only mechanism to enforce abstraction.
+
+Rest of the document contains a guide to how to migrate your `.fst` that may have some definitions marked `abstract`, to use interfaces instead. The guide mentions some heuristics that aim to have the least impact on the clients of the module.
+
