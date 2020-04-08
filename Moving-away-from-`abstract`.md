@@ -79,7 +79,7 @@ Copy the `.fst` to `.fsti`, then for each definition:
 
 * If the definition is effectful (non pure and ghost), `Lemma` guideline above applies (`abstract` is unnecessary, you may want to keep only the `val` in the interface etc.).
 
-* If the definition is marked `inline_for_extraction`, and you are not using `--cmi`, it must be kept in the interface, even if it is effectful.
+* If the definition is marked `inline_for_extraction`, and you are not using `--cmi`, it must be kept in the interface, even if it is effectful (I am yet to see a case where a pure or ghost function is marked `inline_for_extraction` as well as `abstract`, in which case we need to rethink).
 
 In the above, `type` definitions fall into the pure or ghost category.
 
