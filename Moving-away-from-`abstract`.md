@@ -65,5 +65,35 @@ However, we had a hard time making this flag the default. While the algorithm to
 
 in favor of interfaces being the only mechanism to enforce abstraction.
 
-Rest of the document contains a guide to how to migrate your `.fst` that may have some definitions marked `abstract`, to use interfaces instead. The guide mentions some heuristics that aim to have the least impact on the clients of the module.
+Rest of the document contains a guide to how to migrate your `.fst` that may have some definitions marked `abstract`, to use interfaces instead. The only objective function of this guide is to have least impact on the clients.
 
+## Converting `.fst` with `abstract` to use interfaces instead
+
+Copy the `.fst` to `.fsti`, then for each definition:
+
+* If the definition is pure or ghost (`Tot`, `Pure`, `PURE`, `GTot`, `Ghost`, `GHOST`, ...) and is not marked `abstract`, keep the definition in the interface.
+
+* If the definition is a `Lemma`, marking it `abstract` is unnecessary. You may want to keep only the `val` in the interface, while having the implementation in the `.fst` file. Note that in some cases, you may have to do it anyway, since the proof of the lemma may not typecheck in the interface (after removing some `abstract` definitions, as below).
+
+* If the definition is pure or ghost, and is marked `abstract`, keep only the `val` in the interface, moving the body to the `.fst`.
+
+* If the definition is effectful (non pure and ghost), `Lemma` guideline above applies (`abstract` is unnecessary, you may want to keep only the `val` in the interface etc.).
+
+In the above, `type` definitions fall into the pure or ghost category.
+
+Now taking this interface as the `.fsti`, tweak the original `.fst` accordingly so that it typechecks as per the interface.
+
+**Tip:** Suppose there was a definition of the following form in the original `.fst`:
+
+```
+val incr (x:int) : int = x + 1
+let incr x = x + 1
+```
+
+Since this is not marked `abstract`, as per the guidelines above, we would like to keep this definition in the interface. However, since an interface cannot have both `val` and `let`, we would need to combine them in the `.fsti` as:
+
+```
+let incr (x:int) : int = x + 1
+```
+
+while the definition goes away from the `.fst`.
