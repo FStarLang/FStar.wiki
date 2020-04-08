@@ -1,0 +1,64 @@
+# Background
+
+F* currently (as of 8th April 2019) supports two abstraction mechanisms:
+
+* An `abstract` qualifier on definitions, and
+* Interfaces
+
+The intended behavior of the `abstract` qualifier is that, if a module `A.fst` contains an abstract definition `abstract let f ...`, then the clients of `A` are allowed to see *only* the type of `f` -- the definition of `f` is _abstract_ to them. In other words, clients cannot make any assumption about how `f` is implemented.
+
+However, the `abstract` qualifier implementation in F* has always been leaky. For example, F* allows this kind of definitions:
+
+```
+module A
+
+abstract type t : Type0 =
+  | C : x:int -> t
+
+let f (x:t) : (n:int{n == x.x}) = x.x
+```
+
+Even though the type `t` is marked `abstract`, F* allows the expression `x.x` in the type of `f`. Thus the type of `f` leaks that `t` is a record with at least an `int` type field `x`.
+
+Here is another instance:
+
+```
+module A
+
+abstract type t : Type0 =
+  | C : x:int -> t
+```
+
+```
+module Test
+
+open A
+
+let test () = hasEq t
+```
+
+Even though `A.t` is `abstract`, `Test` can observe that it has decidable equality. Arguably, this is an implementation bug that's easy to fix, but it shows how fickle the implementation of `abstract` can be.
+
+Interfaces, on the other hand, are rock-solid. When a programmer writes `A.fsti` and `A.fst`, for verification purposes, the clients _only_ see `A.fsti`, and hence all the implementation details are hidden by construction. So our first example, when using interfaces, does not even typecheck:
+
+```
+
+//A.fsti:
+
+module A
+
+val t : Type0
+
+let f (x:t) : (n:int{n == x.x}) = x.x  //Type error
+```
+
+Similarly, for the second example, if the interface of `A` only has `val t : Type0`, clients can't observe whether `t` has decidable equality.
+
+
+### `use_extracted_interfaces`
+
+Some time back we tried to fix the `abstract` keyword implementation in the typechecker by implementing a scheme to automatically extract an interface from a `.fst` file, typecheck the interface to make sure that it verifies, and then use it for verifying the clients. In principle, it fixes the above two problems. The scheme is implemented under an F* option, `--use_extracted_interfaces`.
+
+However, we had a hard time making this flag the default. While the algorithm to extract and verify the interface itself was quite easy, integrating it with rest of the typechecker (desugaring, extraction, etc.) turned out to be a challenge. In addition, creating interfaces is really a design problem, F* can use some heuristics to generate one from an implementation, but it is a good practice to think about what should be exported to clients in an interface.
+
+# And so, we have decided to move away from `abstract` in favor of interfaces 
