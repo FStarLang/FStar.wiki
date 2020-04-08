@@ -4,7 +4,7 @@
 
 * [assume](#assume)
 * [private](#private)
-* [abstract](#abstract)
+* [abstract](#abstract) (deprecated)
 * [irreducible](#irreducible)
 * [unfoldable](#unfoldable)
 * [unfold](#unfold)
@@ -93,6 +93,8 @@ let f (x:int) = x + t //the t is resolved to A.t, despite B being opened
 ```
 
 ## abstract
+
+**WARNING: DEPRECATED**
 
 **The `abstract` qualifier**: The qualified name is bound outside the scope of the module, but its definition is hidden. 
 
