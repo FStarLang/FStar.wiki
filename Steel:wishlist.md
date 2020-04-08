@@ -127,3 +127,21 @@ However this would pollute the ressource context with a lot of magic wand predic
 For instance you can view a struct as one reference to the whole struct or have a big star of all the fields of the struct. A tactic could do automatic recombining/exploding of the struct depending on what's expected. See heuristics of Mezzo to define a set of tactics to automate common pattern.
 
 Objective => define a limited subset of things where there is very high automation support.
+
+# Various kinds of structures that we would like to express with ArrayStruct
+
+## Fractional permissions on arrays and their elements
+
+## Immutable arrays with splitting
+
+## Preorders on entire arrays
+
+## Prefix-freezable arrays (aka stash)
+
+## 2d points, 3d points and pointers to fields thereof
+
+## Points constrained to evolve along some trajectory
+
+## Delayed initialization (initialized once, but not at allocation)
+
+## ??
