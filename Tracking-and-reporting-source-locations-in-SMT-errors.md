@@ -34,7 +34,7 @@
 
    Note, the found occurrence of `f` has its range updated to `(0,1)`,
    indicating that this occurrence of `f` was defined at `0` and used
-   at `1`.
+   at `2`.
 
    The type of `f`, i.e., `t_f` also has its ranges updated. In
    particular, we call `Subst.set_use_range (2, 2) t_f`. This has the
