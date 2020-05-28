@@ -61,9 +61,9 @@ The question of extraction now becomes orthogonal of the question of PCMs and se
 decorates the types they declare.
 
 What is the attribute language for extraction that we need ? Here are some items:
-    - address of field
-    - field update
-    - field read
-    - address of array index
-    - index read
-    - index update
+    * address of field
+    * field update
+    * field read
+    * address of array index
+    * index read
+    * index update
