@@ -9,130 +9,61 @@ The reason why the arraystruct feature could not be added to Low* v2 is that Low
 
 Now that Steel is around, this universe-0 restriction is gone from the memory model and we can store higher-universe values in the memory. Hence another attempt at arraystructs! The file corresponding to this new attempt is here : https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.PCM.ArrayStruct.fst.
 
-## Descriptors
+## First attempt: with descriptors 
+
+This section describes the contents of `Steel.PCM.ArrayStruct.fsti`
 
 We have to describe first the shape of the arraystructs that will be stored in memory. For that, we set up an inductive datatype (note the higher universe for the resulting type) : 
 
 ```fstar
 noeq type array_struct_descriptor : Type u#(a+1) =
-  | Base: a: Type u#a -> pcm: pcm a -> array_struct_descriptor
+  | Base: a: Type u#a -> array_struct_descriptor
   | Array: cell_descriptor:array_struct_descriptor u#a -> len:usize -> array_struct_descriptor
   | Struct: field_descriptors: (field_id ^-> option (array_struct_descriptor u#a)) ->
     array_struct_descriptor
 ```
+From the descriptor, we can infer a type : `Seq.lseq` for arrays, `DependenMap.t` for structs. The user can then define its own PCM  to govern the values, but we offer easy operators for defining "pointwise" PCMs for structs and arrays given the PCMs at the leaves.
 
-The base case of the datatype corresponds to the case where you want to store a single value in the arraystruct. The type `a` is instrumented with a PCM, as everything that is stored in the Steel memory. The `Array` (homogeneous) and `Struct` cases are recursive, and store smaller descriptors for what is inside the array cells or struct fields.
+**Drawbacks** : we're going away from the very shallow embedding of the language that we want here. Then we would have to define paths for accessing the structure, etc and dealing with dependent maps is cumbersome.
 
-From an arraystruct descriptor, we can derive the type of the values corresponding to that descriptor: 
-```fstar
-let rec array_struct_type (descriptor: array_struct_descriptor u#a) : Tot (Type u#a) (decreases descriptor) =
-  match descriptor with
-  | Base a pcm -> a
-  | Array descriptor' len ->
-    let typ' = array_struct_type descriptor' in
-    Seq.lseq u#a typ' (v_usize len)
-  | Struct field_descriptors ->
-    DepMap.t field_id (struct_field_type field_descriptors array_struct_type)
-```
+## Second attempt: brainstorming session
 
-An array is modeled as an `Seq.lseq`, while a struct is modeled as a dependent map. `struct_field_type` is a helper function that assigns the `unit` type to fields where the descriptor is `None`.
+### Proposal 1
 
-Then, what we store in memory is the combination of the descriptor and the value.
+We don't do arraystructs and rely on the existing Low* mechanisms to extract F* structs into C records. However, the F* records could not be "split" in memory.
+Here are the objectives that the Steel team agreed to set for the arraystructs :
+* we want to be able to take the address of fields or indexes and pass them around as first-class pointers
+* we want to update the values of those sub-objects into functions that are not aware of the parent object 
+context
 
-```fstar
-noeq type array_struct : Type u#(a+1) =
-  | ArrayStruct:
-    descriptor: array_struct_descriptor u#a ->
-    value:(array_struct_type  descriptor) -> array_struct
-```
+Because of this requirement, we have to come up with a system to have separation-logic compatible arraystructs 
+that also extract. 
 
-## Arraystruct pointwise PCM
+### Proposal 2
 
-The next step is to define what would be the PCM corresponding to the `array_struct` type. There are multiple ways to do this, and it would be ultimately up to you to craft your own `composable` and `op` to fit your intentions about how you want to split your array-structs between chunks of memories owned by different threads.
+Something that was investigated a while ago was yo view the sub-objects (fields, indexes) as lenses to the parent object. However, this experiment didn't work out, partly because you have to store the parent object in the reference itself, making the reference type higher-universe and severely limiting the storing of references of references of references. There were maybe other limiting factors ? (@Aseem, @Nik ?)
 
-We're going to present first a simple pointwise PCM, which treats uniformly the whole data structure. Here's the composable operation:
+### Proposal 3
 
-```fstar
-let rec composable_array_struct' (s0 s1: array_struct u#a) : Tot prop (decreases s0.descriptor) =
-  match s0.descriptor, s1.descriptor with
-  | Base a0 pcm0, Base a1 pcm1 ->
-    a0 == a1 /\ pcm0 == pcm1 /\
-    composable pcm0 s0.value s1.value
-  | Array descriptor0 len0, Array descriptor1 len1 ->
-    descriptor0 == descriptor1 /\ len0 == len1 /\
-    begin forall (i:nat{i < v_usize len0}).
-      {:pattern (array_cell_sub_array_struct s0 i) \/ (array_cell_sub_array_struct s1 i)}
-       composable_array_struct'
-         (array_cell_sub_array_struct s0 i)
-         (array_cell_sub_array_struct s1 i)
-    end
-  | Struct field_descriptors0, Struct field_descriptors1 ->
-    field_descriptors0 == field_descriptors1 /\
-    begin forall (field: field_id{Some? (field_descriptors0 field)}).
-      {:pattern (struct_field_sub_array_struct s0 field) \/ (struct_field_sub_array_struct s1 field)}
-      composable_array_struct'
-        (struct_field_sub_array_struct s0 field)
-        (struct_field_sub_array_struct s1 field)
-    end
-  | _ -> False
-```
+We rely on Everparse. Structs are declared in the Everparse DSL, then compiled to F* code that provides getters 
+and setters for arrays indexes and struct fields. We would have to tweak Everparse to make this compatible with default logic though, because Everparse models its structs as big array of bytes, whereas we have a very structured memory model in Steel.
 
-```array_cell_sub_array_struct``` and ```struct_field_sub_array_struct s0 field``` are helper functions that let us build the sub-arraystructs that corresponds to an array cell of a struct field stored inside the parent arraystruct.
+#### Proposal 4
 
-Here is the compose function:
-```fstar
-let rec compose_array_struct
-  (s0 : array_struct u#a)
-  (s1: array_struct u#a{s0 `composable_array_struct` s1})
-    : Tot (s':array_struct u#a{s'.descriptor == s0.descriptor})
-      (decreases s0.descriptor)
-  =
+This proposal is the first attempt described earlier.
 
-  match s0.descriptor, s1.descriptor with
-  | Base a0 pcm0, Base a1 pcm1 ->
-    ArrayStruct s0.descriptor (op pcm0 s0.value s1.value)
-  | Array descriptor0 len0, Array descriptor1 len1 ->
-    let new_val : Seq.lseq u#a (array_struct_type u#a descriptor0) (v_usize len0) =
-      Seq.init (v_usize len0) (fun i ->
-        let new_sub_array_struct : array_struct u#a =
-          compose_array_struct
-            (array_cell_sub_array_struct s0 i)
-            (array_cell_sub_array_struct s1 i)
-        in
-        let cell_val : array_struct_type u#a descriptor0 = new_sub_array_struct.value in
-        cell_val
-      )
-    in
-    ArrayStruct s0.descriptor new_val
-  | Struct field_descriptors0, Struct field_descriptors1 ->
-    let aux (field: field_id) : Tot (struct_field_type field_descriptors0 field) =
-      match field_descriptors0 field, field_descriptors1 field with
-      | None, None ->
-        Univ.raise_val u#0 u#a ()
-      | Some sub_descriptor0, Some sub_descriptor1 ->
-        let new_sub_array_struct : array_struct u#a =
-          compose_array_struct
-            (struct_field_sub_array_struct s0 field)
-            (struct_field_sub_array_struct s1 field)
-        in
-        let cell_val : struct_field_type u#a field_descriptors0 field =
-          new_sub_array_struct.value
-        in
-        cell_val
-    in
-    struct_field_type_unroll_lemma_aux u#a field_descriptors0;
-    let new_val : array_struct_type u#a s0.descriptor =
-      DepMap.create #_ #(struct_field_type field_descriptors0) aux
-    in
-    ArrayStruct s0.descriptor new_val
-```
+### Proposal 5 
 
-This should satisfy the PCM lemmas of partial commutativity, associativity and unit composition.
+In this proposal, the user if free to define its own arraystructs as F* records and seq, and PCM to govern those arraystructs. A helper library like the one in proposal 4 could be used to lower the barrier for new users to use
+those.
 
-## Other arraystruct PCMs 
+The question of extraction now becomes orthogonal of the question of PCMs and separation logic. However, we have to map the user-defined arraystruct to things that Kremlin can understand and extract as field updates, index-taking, etc. For that we define a language of attributes coming with proof obligation that the user can use to 
+decorates the types they declare.
 
-Pointwise is only one way to define a PCM other arraystruct, and it might be one that is not very useful. Indeed, what we would want to do is to "split" a structure so that one of its fields is owned by a thread while the rest is owned by another thread. Similarly, we want to be able to split an array into two halves.
-
-The solution would then to build some kind of "arraystruct PCM factory" where you provide two PCMs for the array and struct case, that specify how you allow structs and arrays to be split and composed.
-
-That would also ease the proof effort, which is already considerable in the pointwise case because of the various recursive lemmas and functions.
+What is the attribute language for extraction that we need ? Here are some items:
+    - address of field
+    - field update
+    - field read
+    - address of array index
+    - index read
+    - index update
