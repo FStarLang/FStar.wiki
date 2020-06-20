@@ -27,6 +27,7 @@ See also [[Creating binary packages for your platform]]
 [Draft a new release]: https://github.com/FStarLang/FStar/releases/new
 [changes between two releases]: https://github.com/FStarLang/FStar/compare/v0.9.1...v0.9.1.1
 [issues closed between two dates]: https://github.com/FStarLang/FStar/issues?page=1&q=is%3Aissue+is%3Aclosed+closed%3A%222015-08-29+..+2015-10-09%22&utf8=%E2%9C%93
+And now we also have https://github.com/FStarLang/FStar/blob/master/CHANGES.md
 
 * Have the Mac volunteer create package for their platform and add
   them to the release. For Windows and Linux use the weekly build infrastructure from the first step.
