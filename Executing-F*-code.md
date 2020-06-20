@@ -40,7 +40,7 @@ Several examples of how this process works can be found in the repository.
     compiles and executes a hello world program in OCaml. You can
     try that out via:
 
-        $ make -C examples/hello ocaml
+        $ make -C examples/hello hello
 
     (There is also an attempt to extract this to F# and run it,
      but it [doesn't currently work](https://github.com/FStarLang/FStar/issues/1087).)
