@@ -9,7 +9,7 @@ by the [KreMLin tool](https://github.com/FStarLang/kremlin),
 and code written in an ASM-like deeply embedded DSL can be extracted
 to ASM by the [Vale tool](https://github.com/project-everest/vale),
 but none of that is not discussed on this page.
-Also since F# extraction is plagued by some bugs
+Also since F# extraction is plagued by some bugs and lags quite a bit behind OCaml extraction
 (eg. [#1096](https://github.com/FStarLang/FStar/issues/1096),
 [#1087](https://github.com/FStarLang/FStar/issues/1087) and
 [more](https://github.com/FStarLang/FStar/issues?q=is%3Aopen+is%3Aissue+label%3Aarea%2Ffsharp-vs-ocaml+label%3Acomponent%2Fextraction)),
