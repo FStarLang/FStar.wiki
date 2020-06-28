@@ -45,7 +45,7 @@ See also [[Creating binary packages for your platform]]
 * Update third-party packages:
   - [opam package](https://opam.ocaml.org/packages/fstar/):
     needs to be done via a pull request on [opam-repository](https://github.com/ocaml/opam-repository),
-    or you can ping Tahina
+    or you can ping Tahina -- the starting point should be the `fstar.opam` file from the main F* repo
   - [Chocolatey package](https://chocolatey.org/packages/FStar):
     happens automatically every 8 hours
   - [Homebrew package](https://formulae.brew.sh/formula/fstar):
