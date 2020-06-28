@@ -51,6 +51,6 @@ See also [[Creating binary packages for your platform]]
   - [Homebrew package](https://formulae.brew.sh/formula/fstar):
     still don't know how to update the
     [formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/fstar.rb),
-    but you can ping Benjamin Beurdouche
+    but you can ping Benjamin Beurdouche (no longer maintained, see #1938)
 
 
