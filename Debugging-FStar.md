@@ -1,4 +1,5 @@
-This wiki page explains how to debug problems in F* itself. For debugging problems in extracted code use the a normal OCaml, F#, or C debugger, depending on what you extract to.
+This wiki page explains how to debug problems in F* itself or in the verification of your program.
+For debugging problems in extracted code use the a normal OCaml, F#, or C debugger, depending on what you extract to.
 
 # F# debugger
 
