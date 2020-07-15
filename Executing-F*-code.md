@@ -16,7 +16,7 @@ Also since F# extraction is plagued by some bugs and lags quite a bit behind OCa
 the rest of this page is really only about OCaml extraction.
 
 The OCaml extractor will produce `<ModuleName>.ml` files for each F*
-module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These files will be located in the directory specified with `--out`; if no output directory is specified, the files are written out in the current directory.
+module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These files will be located in the directory specified with `--odir`; if no output directory is specified, the files are written out in the current directory.
 
 The extracted code often relies on a support library, providing, for
 example, implementations of various primitive functions provided by
