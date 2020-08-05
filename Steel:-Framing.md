@@ -84,9 +84,9 @@ If for instance `p_0` and `q_1` were *exactly* the same (not just unifiable, but
 ## Denoting atoms as slprops.
 When reifying `slprop`s, we keep track in a map of what `slprop` each atom is associated to.
 Given a list of atoms `l` and such a map `am`, we thus can define a canonical denotation of `l` as an slprop as follows:
-`let mdenote l am = match l with
+`let rec mdenote l am = match l with
   | [] -> emp
-  | hd::tl -> (select hd am) `star` mdenote tl am
+  | hd::tl -> (select hd am) * mdenote tl am
 `
 
 We prove once and for all that the result of the denotation is equivalent to the initial slprop before reification through Associative-Commutative rewriting. Similarly, we also prove that any permutation of
@@ -95,8 +95,31 @@ the list `l` yields an equivalent denotation.
 To prove that `p` and `q` are equivalent, we will now try to find permutations of their representations such that the corresponding denotations can be unified. Since atoms are simply natural numbers here, proving that a list of atoms is a permutation of another is straightforward: We can put both lists in canonical form (i.e. as sorted lists), use normalization to remove all intermediate function calls and reduce them to concrete lists, and check whether the two lists are equal.
 
 ## Building appropriate permutations
+We now need to create permutations of `l1` and `l2`, the representations of `p` and `q` respectively, such that their denotations could be unified with each other.
+Our scheduler ensures that there is at most one `slprop` metavariable in `p` and `q`. We ensure that this metavariable can only ever occur in `q`, rewriting our goal using the symmetry of equivalence if needed.
 
+We will keep two accumulators `l1_del` and `l2_del` which correspond to the atoms that have been handled
+already. The (implicitly) maintained invariant is that `l1_del` and `l2_del` can be unified at all times.
 
+Our first step is to check whether `slprop`s in both `p` and `q` match exactly, i.e. if atoms are the same in both representations. This is done using the function `trivial_cancels`. If it is the case, we remove these atoms from the lists, and input them in `l1_del` and `l2_del`.
+
+We now iterate over what remains in the lists `l1` and `l2`.
+For each element in `l1`, we will try to find a candidate for unification in `l2`.
+
+## Looking for candidates (function `try_candidates`)
+We consider the head of the list of `l1`, that corresponds to an `t:slprop`.
+Because of our scheduling invariant, we know that `t` is not a metavariable, but it might contain
+unresolved program implicits (for instance if it is `pts_to r ?perm v`).
+
+We traverse the list `l2`, trying to unify `t` with all `slprop`s in `l2` which are not metavariables (as `t` should always be able to unify with the frame metavariable). Unification attempts are done in a separate context (using a try/with) which ensures that they do not pollute the current proofstate.
+We have three cases:
+* `t` could only unify with one `slprop`: We found a unique candidate, we move `t` and the corresponding candidate to `l1_del` and `l2_del` respectively.
+* `t` did not unify with any `slprop` in `l2` : it should likely be part of the frame in `l2`
+* `t` did unify with more than one `slprop`s: we cannot conclude about the right candidate for `t`.
+
+In the last two cases, we did not successfully find a unification candidate for `t`. We skip `t` for now, and will come back to it later.
+
+## Iterating over `l1`
 
 
 # Adding Implicit Dynamic Frames
