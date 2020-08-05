@@ -99,7 +99,7 @@ We now need to create permutations of `l1` and `l2`, the representations of `p` 
 Our scheduler ensures that there is at most one `slprop` metavariable in `p` and `q`. We ensure that this metavariable can only ever occur in `q`, rewriting our goal using the symmetry of equivalence if needed.
 
 We will keep two accumulators `l1_del` and `l2_del` which correspond to the atoms that have been handled
-already. The (implicitly) maintained invariant is that `l1_del` and `l2_del` can be unified at all times.
+already. The (implicitly) maintained invariant is that `l1_del` and `l2_del` can be unified at all times, and that `l1_del@l1` (resp. `l2_del@l2`) is a permutation of the initial `l1` (resp. `l2`) at all times.
 
 Our first step is to check whether `slprop`s in both `p` and `q` match exactly, i.e. if atoms are the same in both representations. This is done using the function `trivial_cancels`. If it is the case, we remove these atoms from the lists, and input them in `l1_del` and `l2_del`.
 
@@ -117,10 +117,17 @@ We have three cases:
 * `t` did not unify with any `slprop` in `l2` : it should likely be part of the frame in `l2`
 * `t` did unify with more than one `slprop`s: we cannot conclude about the right candidate for `t`.
 
-In the last two cases, we did not successfully find a unification candidate for `t`. We skip `t` for now, and will come back to it later.
+In the last two cases, we did not successfully find a unification candidate for `t`. We skip `t` for now, and will come back to it later; in the last case, it might be that another element in `l1` might be a more restricted version of `t`, and will only have one possible candidate. 
 
-## Iterating over `l1`
+## Iterating over `l1` (function `equivalent_lists'`)
 
+For each element in `l1`, we try to find an appropriate candidate as defined in the previous subsection, moving the element and the associated candidate in `l2` to `l1_del` and `l2_del` respectively when the search is successful.
+
+During our iteration, we have several cases to consider:
+* If `l1` is empty, we found equivalent terms for all elements in `p`. If `l2` is also empty, we are done.
+  If `l2` only contains one element, which happens to be the frame metavariable, we are also done as it can be unified with `emp`. In all other cases, there are leftover `slprop`s in `l2`, and we raise an error.
+* If `l1` is not empty, but `l2` only contains one element which happens to be the frame metavariable, we are also done: All `slprop`s left in `l1` are the frame in `l2`.
+* Else, we try to traverse the whole of `l1`. While doing this traversal, either we find a candidate for some element in `l1`, thus reducing `l1`, or we do not make any progress, and fail; more annotations are required from the user.
 
 # Adding Implicit Dynamic Frames
 TODO
