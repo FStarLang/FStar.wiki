@@ -78,6 +78,25 @@ Furthermore, after solving `subcomp`, the outermost constraint only contains at 
 # Inferring implicits
 Once we picked an equivalence constraint to solve, we need to decide whether the two terms are actually equivalent, inferring the implicits they might contain along the way.
 
+We are attempting to decide whether two `slprop`s `p` and `q` are equivalent. We first split `p` and `q` into their atomic subresources. If `p = p_0 * p_1`, we reify `p` as the list of "atoms" `[0, 1]` where `0` corresponds to `p_0` and `1` to `p_1`. Similarly, if `q = q_0 * q_1`, we reify `q` as `[2, 3]`.
+If for instance `p_0` and `q_1` were *exactly* the same (not just unifiable, but syntactically equal), they would be associated to the same atom.
+
+## Denoting atoms as slprops.
+When reifying `slprop`s, we keep track in a map of what `slprop` each atom is associated to.
+Given a list of atoms `l` and such a map `am`, we thus can define a canonical denotation of `l` as an slprop as follows:
+`let mdenote l am = match l with
+  | [] -> emp
+  | hd::tl -> (select hd am) `star` mdenote tl am
+`
+
+We prove once and for all that the result of the denotation is equivalent to the initial slprop before reification through Associative-Commutative rewriting. Similarly, we also prove that any permutation of
+the list `l` yields an equivalent denotation.
+
+To prove that `p` and `q` are equivalent, we will now try to find permutations of their representations such that the corresponding denotations can be unified. Since atoms are simply natural numbers here, proving that a list of atoms is a permutation of another is straightforward: We can put both lists in canonical form (i.e. as sorted lists), use normalization to remove all intermediate function calls and reduce them to concrete lists, and check whether the two lists are equal.
+
+## Building appropriate permutations
+
+
 
 
 # Adding Implicit Dynamic Frames
