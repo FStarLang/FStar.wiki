@@ -34,7 +34,9 @@ In the first case, computation types will be of the form `SteelF a (pre * ?f) (f
 
 ## Polymonadic binds and subcomps
 
-TODO: Show signatures, relation between the two effects
+TODO: Show signatures, relation between the two effects from framing note
+
+Important invariant: Apart from the return application, all SteelF functions have at most one metavariable.
 
 ## Atomic subcomputations
 
@@ -43,16 +45,45 @@ When reasoning about concurrent programs and invariants, Steel relies on a model
 The specifics of the `SteelAtomic` effect are orthogonal to the framing problem, and `SteelAtomic` and `Steel` share their separation logic structure. We define two effects `SteelAtomic` and `SteelAtomicF` similarly to `Steel` and `SteelF` with the appropriate polymonadic binds and subcomps. The separation logic constraints collected are identical to the ones for general `Steel` computations, and also deferred to the same tactic.
 
 # Scheduling Constraints during Solving
-* First indirection eqs
-* Subcomp for return slprop
-* Return eq
-* Scheduling of the rest of the constraints
+Goals deferred to the tactic are of three sorts: uvars to be inferred (for instance `?f:slprop`),
+equalities due to the layered effects, and `slprop` equivalences due to framing and composition.
+
+By definition of the effects, all framing uvars to be inferred appear in at least one equality or equivalence constraint. We thus first filter them out to present a proofstate with only constraints to be solved.
+
+## Removing indirections
+
+Equalities are the most brittle constraints, and correspond to indirections in the layered effects.
+It is not sufficient for two `slprop`s to be equivalent, they need to be definitionally equal for
+an equality constraint to be discharged. Therefore, they need to be solved first, to remove all indirections
+before deciding equivalence.
+
+Given the calculus given previously, almost equalities are of the form `?u1 = ?u2` or `?u1 x = ?u2`.
+Thanks to a recent change in the F* unifier, these equalities can all be solved without needlessly
+restricting the scopes of `?u1` or `?u2`.
+The only exception occurs when returning a Pure value at the end of the function; the corresponding equality has the shape `?u1 x = ?u2 y`, which might lead to scoping issues when trying to unify naively.
+
+To circumvent this issue, we apply the following scheduling. We first remove indirections by solving all equalities but the one associated to a possible return, that we can identify thanks to its shape. We then solve the equivalence constraint in a subcomp application, therefore inferring the dependent slprop associated to the returned Pure value. We identify the subcomp constraints by annotating them in the effect definition. We finally solve the remaining return equalities to remove the last indirections. 
+
+## Scheduling the next equivalence to solve
+At this stage, we are left with only `slprop` equivalences to prove.
+Because all effectful functions require a top-level annotation, we can first ensure that the inferred computation type for the whole body matches the top-level annotation through `subcomp`.
+The corresponding constraint is solved first.
+
+Once this is done, we traverse the list of constraints looking for one that contains at most one `slprop` metavariable. The existence of such a constraint relies on an invariant from our calculus: apart from
+constraints related to a return computation, specifications in `SteelF` contain at most one metavariable.
+Since we already solved the dependent `slprop` associated to the return previously, all constraints now have at most two slprops, one in each term in the equivalence.
+
+Furthermore, after solving `subcomp`, the outermost constraint only contains at most one `slprop`. A forward symbolic execution would therefore give us a scheduling where each constraint has at most one `slprop`, which ensures that finding such a constraint by simply traversing the list is always possible.
 
 # Inferring implicits
-* Go over tactic
+Once we picked an equivalence constraint to solve, we need to decide whether the two terms are actually equivalent, inferring the implicits they might contain along the way.
+
+
 
 # Adding Implicit Dynamic Frames
-* Separate the goals, solve them next
+TODO
+
+Core idea: implicit dynamic frames equalities depend on the `slprop`s. We separate the goals, solve the ones related to `slprop`s and can then solve the ones related to implicit dynamic frames with straightforward unification using an appropriate scheduling.
 
 # Known Issues
 * Refinement subtyping
