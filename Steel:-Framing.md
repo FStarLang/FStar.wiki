@@ -23,8 +23,24 @@ a decision procedure attempting to prove equivalence.
 If this decision procedure succeeds, program implicits and frames in the constraint are resolved.
 
 # Collecting Separation Logic Constraints
-* Constraints language
-* Two effect system
+## Inserting frames during composition
+Framing is often required when composing two computations, such as `{P} e1 {Q}` and `{R} e2 {S}`. We can frame `e1` with an `fp:slprop`, and `e2` with an `fp':slprop` to obtain `{P * fp} e1; e2 {S * fp'}` as long as `Q * fp ==> R * fp'`. For instance, if `e1` and `e2` are reads to two different references `r1` and `r2`, 
+we wish to automatically infer the triple `{pts_to r1 * pts_to r2} read r1; read r2 {pts_to r1 * pts_to r2}` in Steel.
+
+But inserting a frame at each composition leads to having to infer many frames, and applying the frame rule several times to the same computation. For instance, when composing `e1`, `e2` and `e3`, we would first add a frame for the composition of `e2` and `e3`, and then another for the composition of `e1` and `e2; e3`. Instead, we wish to only frame each computation once.
+
+To distinguish between framed and not-yet framed computations, we define two effects `SteelF` and `Steel`.
+In the first case, computation types will be of the form `SteelF a (pre * ?f) (fun x -> post x * ?f)` where `?f:slprop` is a metavariable to be solved. In the `Steel` case, computation types do not contain metavariables. `SteelF` is only intended as an internal artifact; users should always specify their functions using the `Steel` effect.
+
+## Polymonadic binds and subcomps
+
+TODO: Show signatures, relation between the two effects
+
+## Atomic subcomputations
+
+When reasoning about concurrent programs and invariants, Steel relies on a model of total, atomic actions, which are a sub-language of Steel functions where general recursion is enabled. In the framework, atomic computations have their own effect `SteelAtomic` which is a subeffect of `Steel`.
+
+The specifics of the `SteelAtomic` effect are orthogonal to the framing problem, and `SteelAtomic` and `Steel` share their separation logic structure. We define two effects `SteelAtomic` and `SteelAtomicF` similarly to `Steel` and `SteelF` with the appropriate polymonadic binds and subcomps. The separation logic constraints collected are identical to the ones for general `Steel` computations, and also deferred to the same tactic.
 
 # Scheduling Constraints during Solving
 * First indirection eqs
