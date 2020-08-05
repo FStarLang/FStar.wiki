@@ -135,6 +135,40 @@ TODO
 Core idea: implicit dynamic frames equalities depend on the `slprop`s. We separate the goals, solve the ones related to `slprop`s and can then solve the ones related to implicit dynamic frames with straightforward unification using an appropriate scheduling.
 
 # Known Issues
-* Refinement subtyping
-* Normalization of functions containing pattern matching
-* No Steel <: Steel subcomp
+
+## Refinement subtyping
+
+Assume `p: n:even -> slprop`
+
+Unification through `trefl` of `n:nat, _:squash (is_even n) |- p 2 == ?u` fails because `trefl` is called without smt on.
+
+This can happen if for instance we have `f (n:even) : SteelT unit (p n) (fun _ -> ...)`,
+but call it with `let n:nat = 2 in f 2`.
+
+A workaround would be `let n:even = 2 in f 2`: If we have exactly the right type, unification succeeds.
+But this can become verbose and tedious quickly.
+
+TODO: Try Guido's patch:
+We consider as valid candidates for unification terms that unify, but with some purely logical facts remaining left for SMT. When finally calling trefl after the permutations were built, we call it with smt on
+to discharge such logical facts, enabling refinement subtyping.
+
+## `slprop` arguments based on pattern matching
+
+Happens often when considering references to PCMs.
+A PCM will often have its `compose` that relies on a pattern matching.
+
+If `compose` appears in one of the `slprop` indices, unification will fail. If we have for instance `pts_to r (compose v0 v1) == pts_to r (compose ?u1 ?u2)` as a constraint, `trefl` will unfold compose. Again, without SMT, unification will fail because it will not be able to prove that all branches in both cases match.
+
+TODO: Try Guido's patch?
+Not sure if it would help here. It might just better to be careful in the style of Steel functions we propose.
+
+## No Steel <: Steel subcomp: 
+
+We currently do not support a framing subcomp from Steel to Steel. There was some limitation in layered effects about adding a frame, this was conflicting with the if_then_else combinator
+
+## `slprop`-dependent pattern matching
+
+TODO: One example is if_then_else (see the `cond` combinator), but it's something more general in
+pattern matching when the Steel signatures might depend on the branches.
+
+## Better handling of Pure values?: TODO, to investigate
