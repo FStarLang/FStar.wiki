@@ -32,7 +32,7 @@ If you prefer to get a bash shell, then run
 
 From the shell, you can start an emacs client that will connect to your XQuartz server with just `emacs`.
 
-##F* in docker with Emacs GUI on Linux
+## F* in docker with Emacs GUI on Linux
 
 Install docker using the package manager of your distribution.
 
