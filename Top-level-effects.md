@@ -9,7 +9,7 @@ https://github.com/FStarLang/FStar/issues/143
 
 ### Module pre- and post-conditions
 
-Each `module` directive can now have pre- and post-conditions. For instance:
+Each `module` directive can now have an effect and pre- and post-conditions. For instance:
 
 ```
 module F: ST unit
