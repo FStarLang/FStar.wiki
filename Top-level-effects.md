@@ -1,6 +1,6 @@
 __Writer:__ JP. Following a discussion with: NS & CF on 05/02/2016.
 
-This is still a proposal.
+This is still a proposal for making F*'s module-level/top-level effects sound.
 
 For some discussion on this please see:
 https://github.com/FStarLang/FStar/issues/143
