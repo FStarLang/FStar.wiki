@@ -1,6 +1,6 @@
 Welcome to the F* wiki! This wiki contains additional, usually more in-depth, technical documentation on top of the [F* tutorial]. **If you add a new page, please add it to the table of contents below!**
 
-This is a best effort thing, so it might be generally less polished and consistent than the tutorial. Please help us improve it! This wiki might one day expand into a full-fledged "reference manual", or something. Use the search feature of GitHub or table of contents on the right to navigate.
+This is a best effort thing, so it might be unpolished, inconsistent, or out of date. Please help us improve it! This wiki might one day expand into a full-fledged "reference manual", or something. Use the search feature of GitHub or table of contents on the right to navigate.
 
 [F* tutorial]: https://www.fstar-lang.org/tutorial/
 
