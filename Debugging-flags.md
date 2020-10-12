@@ -38,7 +38,7 @@ A full list of levels (as of Oct 11 2020) is given below (omitting Low-Extreme),
 - `Primops`: during normalization, print info about primitive operators (e.g. `(+)`)
 - `print_normalized_terms`: in normalizer, print results of norm requests (`Pervasives.norm`, etc)
 - `Range`: print information, including position info, of top-level variables when they appear in a program
-- `Rel`, RelBench`,`RelCheck`, `RelDelta`, `EQ`, `ExplainRel`: unification, see code for more details
+- `Rel`, `RelBench`,`RelCheck`, `RelDelta`, `EQ`, `ExplainRel`: unification, see code for more details
 - `ResolveImplicitsHook`: triggering and handling of `@@resolve_implicits`
 - `Return`:  insertion of returns in WPs
 - `Simplification`: simplification of guards
