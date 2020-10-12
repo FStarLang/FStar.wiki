@@ -2,7 +2,7 @@ Debugging in F* works by selecting 1) a set of modules to debug and 2) a set of 
 
 As an exception to the rule above, simply providing `--debug X` without any level does have a small effect, it prints some top-level messages (e.g. loading of plugins and opening of files). In fact, `X` can be anything to enable these messages, so `--debug y` is a common way to do so. Also, there are (currently) two levels which are module independent: `CheckedFiles` and `Dep`; simply providing `--debug_level Dep` will print information on the dependency analysis without needing any `--debug`.
 
-There are `Low`, `Medium`, `High` and `Extreme` levels, each of which is *contained* in the next one, but different levels are usually completely independent.
+There are `Low`, `Medium`, `High` and `Extreme` levels, each of which is *contained* in the next one, but different levels are usually completely independent. These print increasingly detailed information on the typechecking process. If you're trying to figure out when a crash or infinite loop happens, starting from `--debug_level Low` and moving upwards is a good idea.
 
 A full list of levels (as of Oct 11 2020) is given below (omitting Low-Extreme), with a very short sentence describing what they are related to. Some of these are quite obscure, improving these flags is future work (#2089). 
 
