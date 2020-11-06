@@ -20,3 +20,7 @@ https://github.com/FStarLang/FStar/tree/master/examples/tactics
 https://github.com/FStarLang/FStar/blob/master/ulib/FStar.Tactics.Sequences.fst with notes at the bottom of the file
 
 https://github.com/FStarLang/FStar/tree/master/examples/tactics especially Synthesis and Printers
+
+https://github.com/project-everest/hacl-star/blob/master/code/meta/
+
+https://github.com/project-everest/hacl-star/blob/master/providers/test/Test.Lowstarize.fst
