@@ -1,46 +1,7 @@
 Here's a small code sample showing how to move between squash and constructive proofs (thanks to Arvind Arasu, who prompted this discussion)
 
-```
-module Sq
-open FStar.Squash
+See [WorkingWithSquashedProofs.fst](https://github.com/FStarLang/FStar/blob/master/examples/misc/WorkingWithSquashedProofs.fst)
 
-//Suppose I have some predicates, it could be that inductive type about
-//interleaving that you had
-assume
-val foo (a:Type) (x:a) : Type
-assume
-val bar (a:Type) (x:a) : Type
-
-//And let's say I have a way of proving some Lemma based on a proof of this `pred`
-assume
-val foo_pf_implies_bar (a:Type) (x:a) (pf:foo a x)
-  : Lemma (bar a x)
-
-//Now, if I have `foo` in a refinement, I can still prove `bar, like so
-
-//One can use FStar.Squash.bind_squash for that, but it takes a couple of steps
-
-//expect_failure is an attribute that tells F* that this next definition will fail
-[@expect_failure] //but this doesn't quite work because `bind_squash` expects a GTot function but we are giving it a Lemma, which isn't identical
-let foo_implies_bar (a:Type) (x:a{foo a x})
-  : Lemma (bar a x)
-  = let s : squash (foo a x) = () in
-    FStar.Squash.bind_squash #(foo a x) #(bar a x) s (foo_pf_implies_bar a x)
-
-//So, to make it work, we need to turn a lemma into a GTot function returning a squash
-let lemma_as_squash #a #b ($lem: (a -> Lemma b)) (x:a)
-  : GTot (squash b)
-  = lem x
-
-//Now, I can use FStar.Squash.bind_squash to complete the proof
-let foo_implies_bar (a:Type) (x:a{foo a x})
-  : Lemma (bar a x)
-  = FStar.Squash.bind_squash () (lemma_as_squash (foo_pf_implies_bar a x))
-
-//Sorry, it's a bit bureaucractic and technical ... I wish this part of F* were simpler
-//There's a bunch of redundancy between Lemma, squash, GTot, prop, etc.
-//which is always confusing.
-```
 
 What follows is a stub, left as a reminder that new F* users are often confused by the difference between squashed and constructive proofs, and have trouble understanding the differences.
 
