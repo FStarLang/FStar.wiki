@@ -60,7 +60,7 @@ etc.
 Don't do that, especially if `f` is a Pure or Ghost computation. If you do, then F* will encode this function to the SMT solver literally as `let f x = Prims.admit()`, which will allow you to later prove:
 
 ```
-let f_is_consant (x y:t) : Lemma (f x == f y) = ()
+let f_is_constant (x y:t) : Lemma (f x == f y) = ()
 ```
 
 Which is probably not what you wanted.
