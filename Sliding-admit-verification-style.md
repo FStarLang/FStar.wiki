@@ -46,3 +46,31 @@ let difficult_function i =
 Moving your way forward by sliding the `admit()` down through the function. In the emacs `fstar-mode` you can achieve this having two new lines after the `admit()` and using `C-c C-n`.
 
 **JP**: or, you put the cursor right after the `admit()` and use `C-c C-<Enter>`.
+
+### Pitfalls with using admits
+
+Sometimes it is convenient to admit certain definitions in a program/proof while you work on the rest. For example, you could have
+
+```
+let f (x:t) : s = admit()
+let g (x:t) : s * s = f x, f x
+```
+etc.
+
+Don't do that, especially if `f` is a Pure or Ghost computation. If you do, then F* will encode this function to the SMT solver literally as `let f x = Prims.admit()`, which will allow you to later prove:
+
+```
+let f_is_consant (x y:t) : Lemma (f x == f y) = ()
+```
+
+Which is probably not what you wanted.
+
+Instead, it is safer to use
+
+```
+assume
+val f (x:t) : s
+let g (x:t) = f x, f x
+```
+
+In this case, `f` is encoded to the SMT solver as an uninterpreted function, which is most likely what you really want.
