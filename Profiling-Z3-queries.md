@@ -33,7 +33,7 @@ The `smt2` files produced by a run with `--use_hints` should be smaller, as F* c
   ```
 
   A script that helps make this easier can be found [here](https://github.com/jaybosamiya/dotfiles/blob/master/random-localbin-scripts/.local/bin/fstar-profile-queries).
-- More thorough profiling can be achieved using the [Z3 Axiom profiler](https://bitbucket.org/viperproject/axiom-profiler). 
+- More thorough profiling can be achieved using the [Z3 Axiom profiler](https://github.com/viperproject/axiom-profiler). 
 
   To produce an execution trace, run:
   ```
