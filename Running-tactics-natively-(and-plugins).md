@@ -107,3 +107,28 @@ Gotchas
 
 - F* will not detect changes in the plugin's ML file and recompile. I would advise to just `rm *.cmxs` before each run when debugging.
 
+- Native tactics and plugins cannot deal with arbitrary types. Concretely, consider the following module:
+```fstar
+module Plugin
+open FStar.Tactics
+type foo =
+  | Bar: foo
+[@plugin]
+let plug () : Tac foo =
+    Bar
+```
+Extracting this module will result in the error "(Error 238) Plugin plug can not run natively because Embedding not defined for type Plugin.foo".
+
+When you extract a tactic, say `t : foo -> foo`, you produce some OCaml binary, which internally works over values that have a native representation.
+
+However, consider the following call to the compiled tactic `t`: `t (id Bar)`. In this case, the argument is actually the F* term `Application (Name "id") (Name "Bar")`.
+
+To effectively get a `b` out of `t (id Bar)`, F* normalizes `id Bar`: in this case we are lucky and we get easily the normal form `Bar`... which is still a F* term, something like `Name "Bar"`.
+
+The actual native function `t` excepts a native representation for the value `Bar` of your type `foo`. Since `foo` is isomorphic to `unit`, let's suppose `OCaml` compiler flattened out `foo` into `unit`, that is, let's suppose the native `t` expects `unit`s as input and produces `unit`s.
+
+F* requires a bridge between your F* `foo` datatype and the native `unit`, so that F* can feed the F* term `Bar` to `t` as `()`.
+The same process, in backward, exists for the return value.
+
+These bridges are called embeddings, and are defined in F*'s sources, in the modules `FStar.Reflection.Embeddings` `FStar.Syntax.Embeddings` and some others. These modules define embeddings for common types, such as integers, strings, lists, tuples, etc.
+
