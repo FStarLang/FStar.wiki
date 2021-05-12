@@ -2,7 +2,7 @@ By default F* only verifies the input code, it does not compile or execute it.
 To execute F* code one needs to translate for instance to OCaml or F\#, using 
 F\*'s code extraction facility---this is invoked using the command line
 argument `--codegen OCaml` or `--codegen FSharp`. Code written in a
-C-like shalowly embedded DSL can be extracted to
+C-like shallowly embedded DSL can be extracted to
 [C](https://arxiv.org/abs/1703.00053)
 or [WASM](https://doi.ieeecomputersociety.org/10.1109/SP.2019.00064)
 by the [KreMLin tool](https://github.com/FStarLang/kremlin),
