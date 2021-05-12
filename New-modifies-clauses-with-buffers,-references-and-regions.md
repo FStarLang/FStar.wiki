@@ -387,6 +387,8 @@ Modify some addresses in two regions r1, r2, preserving all livenesses | `modifi
 Modify a region `r` only, preserving its liveness but not the livenesses of its contents | `modifies_one r h h'` | `modifies (loc_region_only true r) h h'`
 Modify a region `r` and all its "children", preserving their livenesses but not those of their contents | `modifies_transitively r h h'` | `modifies (loc_regions true (mod_set r)) h h'`
 
+![Memory locations](https://github.com/FStarLang/FStar/blob/master/doc/tutorial/memlocs.svg)
+
 ## Calling legacy code
 
 If you are proving the memory safety of a function with new modifies, you can still call into functions proven against old modifies clauses.
