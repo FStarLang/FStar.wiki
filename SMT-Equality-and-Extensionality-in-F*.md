@@ -150,3 +150,19 @@ let fun_ext' #a (#b:a -> Type) (f g: (x:a -> b x)) :
   ) = ()
 ```
 Again, this incomplete proof is only here to show is that, with the current setup, F* cannot support eta for arbitrary functions while preserving consistency.
+
+## Functional extensionality on equal domains
+
+The following **variant** of functional extensionality is provable in F*:
+```fstar
+let arrow (a: Type) (b: (a -> Type)) = x: a -> Tot (b x)
+
+let on_domain (a:Type) (#b:a -> Type) (f:arrow a b) = fun (x:a) -> f x
+
+let feq (#a: Type) (#b: (a -> Type)) (f g: arrow a b) = forall x. {:pattern (f x)\/(g x)} f x == g x
+
+val extensionality (a: Type) (b: (a -> Type)) (f g: arrow a b)
+    : Lemma (ensures (feq #a #b f g <==> on_domain a f == on_domain a g)) [SMTPat (feq #a #b f g)]
+```
+
+See [FStar.FunctionalExtensionality.fsti](https://github.com/FStarLang/FStar/blob/master/ulib/FStar.FunctionalExtensionality.fsti) for details.
