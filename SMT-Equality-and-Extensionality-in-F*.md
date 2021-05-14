@@ -84,7 +84,7 @@ Since it is known that
 1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
 2. In Extensional Type Theory (ETT) one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3))
 
-one might wonder how comes F* is still consistent. The only plausible explanation is that F*'s SMT equality is not a congruence with respect to lambdas, which breaks step 2 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3):
+one might wonder how comes F* is still consistent. The only plausible explanation is that F* doesn't have eta for arbitrary functions, which breaks step 3 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3):
 [[/images/ett-funexp-proof.png|Proof of fun_exp in ETT]]
 
 where the congruence for lambdas of ETT definitional equality is given by the following rule:
@@ -92,9 +92,9 @@ where the congruence for lambdas of ETT definitional equality is given by the fo
 
 This is the only plausible explanation since otherwise:
 1. F* does have equality reflection (step 1, see `reflection` proof above)
-2. F* [has eta](https://github.com/FStarLang/FStar/issues/1542#issuecomment-424959066) (step 3)
+2. F* has congruence of lambdas using rewrite tactics such as `ctrl_rewrite`, `pointwise`, or `l_to_r` (step 2)
 
-Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require that SMT equality is a congruence for lambdas:
+Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require eta for arbitrary functions:
 ```fstar
 module FunExt
 
