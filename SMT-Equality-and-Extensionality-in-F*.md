@@ -100,12 +100,18 @@ module FunExt
 
 open FStar.Calc
 
+open FStar.Calc
+open FStar.Tactics
+
 let eta_fun #a (#b:a -> Type) (f: (x:a -> b x)) :
-  Lemma (f == (fun (x:a) -> f x)) = ()
+  Lemma (f == (fun (x:a) -> f x)) = admit()
 
 let congruence_fun #a (#b:a -> Type) (f g:(x:a -> b x)) :
   Lemma (requires (forall x. f x == g x))
-        (ensures (fun (x:a) -> f x) == (fun (x:a) -> g x)) = admit()
+        (ensures (fun (x:a) -> f x) == (fun (x:a) -> g x))
+  =
+  let lem (x:a) : Lemma (f x == g x) = () in
+  assert ((fun (x:a) -> f x) == (fun (x:a) -> g x)) by (l_to_r [quote lem])
 
 let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
   Lemma (requires (forall x. f x == g x)) (ensures (f == g)) =
@@ -119,7 +125,7 @@ let fun_ext #a (#b:a -> Type) (f g: (x:a -> b x)) :
     (fun (x:a) -> g x);
     == { eta_fun g }    
     g;
-  }
+ }
 ```
 The reflection/conversion steps are not needed with the statement of `fun_ext` above. If one wants to stick closer to the [ETT proof](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3) one needs to change the statement to use `equals` instead of `==`. Below is an incomplete proof for this changed statement that only uses tactics (no SMT):
 ```fstar
