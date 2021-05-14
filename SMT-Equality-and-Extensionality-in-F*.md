@@ -159,10 +159,12 @@ let arrow (a: Type) (b: (a -> Type)) = x: a -> Tot (b x)
 
 let on_domain (a:Type) (#b:a -> Type) (f:arrow a b) = fun (x:a) -> f x
 
-let feq (#a: Type) (#b: (a -> Type)) (f g: arrow a b) = forall x. {:pattern (f x)\/(g x)} f x == g x
+let feq (#a: Type) (#b: (a -> Type)) (f g: arrow a b)
+  = forall x. {:pattern (f x)\/(g x)} f x == g x
 
 val extensionality (a: Type) (b: (a -> Type)) (f g: arrow a b)
-    : Lemma (ensures (feq #a #b f g <==> on_domain a f == on_domain a g)) [SMTPat (feq #a #b f g)]
+    : Lemma (ensures (feq #a #b f g <==> on_domain a f == on_domain a g))
+            [SMTPat (feq #a #b f g)]
 ```
 
 See [FStar.FunctionalExtensionality.fsti](https://github.com/FStarLang/FStar/blob/master/ulib/FStar.FunctionalExtensionality.fsti) for details.
