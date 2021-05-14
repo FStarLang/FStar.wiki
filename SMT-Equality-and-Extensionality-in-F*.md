@@ -81,8 +81,8 @@ desugar that equality into "eq k t a b"]
 ## SMT equality and functional extensionality
 
 Since it is known that
-1. [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
-2. In Extensional Type Theory (ETT) one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3))
+* [F*'s encoding into SMT's untyped equality/substitution is incompatible with vanilla functional extensionality](https://github.com/FStarLang/FStar/issues/1542) and
+* In Extensional Type Theory (ETT) one can *prove* functional extensionality (e.g., [see section 1.1 here](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3))
 
 one might wonder how comes F* is still consistent. The only plausible reason is that [F* does not have eta for arbitrary functions](https://github.com/FStarLang/FStar/pull/2294), which breaks step 3 of the [functional extensionality proof in ETT](https://hal.archives-ouvertes.fr/hal-01849166v3/document#page=3):
 [[/images/ett-funexp-proof.png|Proof of fun_exp in ETT]]
@@ -91,8 +91,8 @@ where the congruence for lambdas of ETT definitional equality is given by the fo
 [[/images/ett-congruence-of-lambda.png|Rule postulating that ETT definitional equality is congruence wrt lambda]]
 
 This is the only plausible reason, since otherwise:
-1. F* does have equality reflection (step 1, see `reflection` proof above)
-2. F* has congruence of lambdas using rewrite tactics such as `ctrl_rewrite`, `pointwise`, or `l_to_r` (step 2)
+* F* does have equality reflection (step 1, see `reflection` proof above)
+* F* has congruence of lambdas using rewrite tactics such as `ctrl_rewrite`, `pointwise`, or `l_to_r` (step 2)
 
 Here is an incomplete attempt at proving `fun_ext` in F* where the missing step would require eta for arbitrary functions:
 ```fstar
