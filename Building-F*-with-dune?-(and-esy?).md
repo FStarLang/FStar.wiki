@@ -39,7 +39,7 @@ On Windows, I couldn't reach that step, because:
 
 5. Building zarith is not based on dune, and esy cannot build zarith on Windows, failing because zarith's `configure` script fails to detect the C compiler used by `esy`. Porting zarith to dune is an open issue, with Xavier Leroy not very keen on solving it in the short term (cf. https://github.com/ocaml/Zarith/pull/73#issuecomment-768478489)
 
-But then, I couldn't know how to build F* libraries because:
+But then, I couldn't know how to build F* libraries with `dune`, either on Linux or on Windows, because:
 
 6. It is impossible to write a `dune` file to build executables and/or libraries from non-disjoint sets of modules.
 
