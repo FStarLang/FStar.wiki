@@ -4,21 +4,21 @@
 We would like to add support in Steel for:
 - Pointers, including
     - pointers to struct fields [1](https://github.com/FStarLang/FStar/blame/master/examples/steel/StructUpdate.fst) [2](https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.ArrayStruct.fsti) [3](https://github.com/FStarLang/FStar/blob/steel/ulib/experimental/Steel.HigherReference.fst) [4](https://github.com/FStarLang/FStar/blob/steel/examples/steel/CQueue.c#L39)
-		- pointers to subarrays [1](https://github.com/FStarLang/FStar/pull/2309)
-		- fractional permissions
-		- custom PCMs (e.g. resource handles, channels)
-		- pointer arithmetic on arrays (lower priority, if at all)
-		    - hard to correctly and usefully model permissions on subtracting a pointer 
+    - pointers to subarrays [1](https://github.com/FStarLang/FStar/pull/2309)
+    - fractional permissions
+    - custom PCMs (e.g. resource handles, channels)
+    - pointer arithmetic on arrays (lower priority, if at all)
+        - hard to correctly and usefully model permissions on subtracting a pointer 
   and excluding:
-		- reading one field of a struct through a pointer to another field
-	  - pointer arithmetic on non-arrays in general
-		- pointers to continguous substructs of a struct
+    - reading one field of a struct through a pointer to another field
+    - pointer arithmetic on non-arrays in general
+    - pointers to continguous substructs of a struct
 - Unions, without the ability to write in one field and read out of another
     - if you have a union of two types S and T holding a value of type S,
-		     can switch to T by writing to one of T's fields; in that case,
-				 cannot read any of T's other fields
-				 - in this situation, should it be possible to take write-only pointers
-				     to uninitialized fields of T?
+         can switch to T by writing to one of T's fields; in that case,
+         cannot read any of T's other fields
+         - in this situation, should it be possible to take write-only pointers
+             to uninitialized fields of T?
 
 ### Aymeric's notes from this morning's meeting
 
@@ -59,10 +59,10 @@ Combining the best of both worlds currently is an open question.
 
 So far we have roughly three different approaches:
   - Nik: define a PCM for pointers to different fields of a struct
-	  - https://github.com/FStarLang/FStar/blame/master/examples/steel/StructUpdate.fst
-	- Denis: in addition to this PCM, define a typeclass of "pointer-like" objects to allow users to manipulate references without having to know what kinds of references they are
-	  - https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.ArrayStruct.fsti#L251-L255
-	- Tahina: model a pointer-to-array or pointer-to-struct not as a reference to a sequence, but a sequence of references
+      - https://github.com/FStarLang/FStar/blame/master/examples/steel/StructUpdate.fst
+  - Denis: in addition to this PCM, define a typeclass of "pointer-like" objects to allow users to manipulate references without having to know what kinds of references they are
+      - https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.ArrayStruct.fsti#L251-L255
+  - Tahina: model a pointer-to-array or pointer-to-struct not as a reference to a sequence, but a sequence of references
       - Structs: https://github.com/FStarLang/FStar/blob/steel/examples/steel/CQueue.Cell.fsti
-			- Arrays: https://github.com/FStarLang/FStar/pull/2309
+      - Arrays: https://github.com/FStarLang/FStar/pull/2309
 
