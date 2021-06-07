@@ -9,6 +9,7 @@ We would like to add support in Steel for:
     - custom PCMs (e.g. resource handles, channels)
     - pointer arithmetic on arrays (lower priority, if at all)
         - hard to correctly and usefully model permissions on subtracting a pointer 
+
   and excluding:
     - reading one field of a struct through a pointer to another field
     - pointer arithmetic on non-arrays in general
