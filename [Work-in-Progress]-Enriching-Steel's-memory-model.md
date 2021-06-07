@@ -66,3 +66,8 @@ So far we have roughly three different approaches:
       - Structs: https://github.com/FStarLang/FStar/blob/steel/examples/steel/CQueue.Cell.fsti
       - Arrays: https://github.com/FStarLang/FStar/pull/2309
 
+Questions:
+- How invasive of a change is it to switch to fictional separation logic?
+- What are the pros and cons of keeping track of adjacency with a extra pure predicate vs. representing array slices by their
+    delimiting indices? Some discussion at https://github.com/FStarLang/FStar/pull/2309
+- Are there applications that require both a PCM on an entire array and the ability to split that array into subarrays?
