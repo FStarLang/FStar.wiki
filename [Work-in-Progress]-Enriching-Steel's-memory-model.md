@@ -57,17 +57,18 @@ Low* allowed to take a sub-buffer of a live buffer. In Steel's separation logic,
 Combining the best of both worlds currently is an open question.
 
 ### Pros and cons of various approaches
+
+
 So far we have the following approaches:
   - Nik: define a PCM for pointers to different fields of a struct
       - https://github.com/FStarLang/FStar/blame/master/examples/steel/StructUpdate.fst
-  - Denis: in addition to this PCM, define a typeclass of "pointer-like" objects to allow users to manipulate references without having to know what kinds of references they are
+  - Denis: in addition to this PCM, define typeclasses of "pointer-like" objects to allow users to manipulate references without having to know what kinds of references they are
       - https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.ArrayStruct.fsti#L251-L255
   - Tahina: model a pointer-to-array or pointer-to-struct not as a reference to a sequence, but a sequence of references
       - Structs: https://github.com/FStarLang/FStar/blob/steel/examples/steel/CQueue.Cell.fsti
       - Arrays: https://github.com/FStarLang/FStar/pull/2309
       - Modelling arrays as sequences of references has some potential issues, described by Aymeric's notes above
   - Jonathan & Denis: model arrays as reference to sequence, using fictional separation logic for subarray permission
-
 
 Questions:
 - How invasive of a change is it to switch to fictional separation logic?
@@ -81,9 +82,13 @@ Questions:
     is it possible split {x, y, z} into {x, \_, z} and {\_, y, \_}?
     Or can structs only be split into contiguous substructs?
 
-It seems there are two main concerns:
+It seems there are two main, separate concerns:
 - No matter which of the above models is chosen, the user is always free to define their own fancy PCM and use Steel that way.
     To still allow them to write code generic over the various kinds of references they might come up with, we only have to ensure that
-    the "pointer-like" typeclass is general enough. Is Denis's typeclass general enough?
-- Then, separately, we'd like to use metaprogramming to generate "standard" selectors/PCMs for user-defined types.
-    What should these standards be for structs, arrays, and unions?
+    the "pointer-like" typeclasses is general enough.
+
+    Denis defines two such typeclasses in Steel.ArrayStruct:
+	  `rw_pointer` for read-write pointers and `r_pointer` for read-only pointers. If we would like to support uninitialized fields
+		in unions, then it may be useful also to have a typeclass `w_pointer` of write-only pointers.
+- We'd like to use metaprogramming to generate "standard" selectors/PCMs for user-defined types, which will do for
+    most use cases. What should these standards be for structs, arrays, and unions?
