@@ -75,8 +75,8 @@ Questions:
 - What are the pros and cons of keeping track of adjacency with a extra pure predicate vs. representing array slices by their
     delimiting indices? Some discussion at https://github.com/FStarLang/FStar/pull/2309
         - If using indices is not so bad for the user, then fictional separation logic may not be necessary
-- Are there applications that require both a PCM on an entire array and the ability to split that array into subarrays?
-    - And, is one of the above approaches better than the others in this regard?
+- Are there applications that require both a PCM on an entire array (that cannot be easily constructed from a PCM for its elements) and the ability to split that array into subarrays?
+    - Fictional separation logic may make this easier
 - The arraystruct examples are all for a struct with two fields {x, y}.
     If there are three fields {x, y, z},
     is it possible split {x, y, z} into {x, \_, z} and {\_, y, \_}?
