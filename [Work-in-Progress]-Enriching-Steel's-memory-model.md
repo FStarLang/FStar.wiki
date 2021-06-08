@@ -93,5 +93,6 @@ in unions, then it may be useful also to have a typeclass `w_pointer` of write-o
 Examples of custom PCMs inside arrays, structs, and unions, which we would like to support:
 - arrays/structs containing channels (e.g. in state machines)
 - monotonic arrays where PCM is over the whole array (nice-to-have)
+    - https://github.com/FStarLang/FStar/blob/denismerigoux_pcm/ulib/experimental/Steel.MonotonicHigherReference.fsti
 - ...
 
