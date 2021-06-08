@@ -75,20 +75,23 @@ Questions:
 - What are the pros and cons of keeping track of adjacency with a extra pure predicate vs. representing array slices by their
     delimiting indices? Some discussion at https://github.com/FStarLang/FStar/pull/2309
         - If using indices is not so bad for the user, then fictional separation logic may not be necessary
-- Are there applications that require both a PCM on an entire array (that cannot be easily constructed from a PCM for its elements) and the ability to split that array into subarrays?
-    - Fictional separation logic may make this easier
+- Are there applications that require both a PCM on an entire array and the ability to split that array into subarrays?
+    - And, is one of the above approaches better than the others in this regard?
 - The arraystruct examples are all for a struct with two fields {x, y}.
     If there are three fields {x, y, z},
     is it possible split {x, y, z} into {x, \_, z} and {\_, y, \_}?
-    Or can structs only be split into contiguous substructs?
+        - Perhaps unnecessary and instead can just explose explode/recombine operations
 
-It seems there are two main, separate concerns:
-- No matter which of the above models is chosen, the user is always free to define their own fancy PCM and use Steel that way.
-    To still allow them to write code generic over the various kinds of references they might come up with, we only have to ensure that
-    the "pointer-like" typeclasses is general enough.
+To still allow them to write code generic over the various kinds of references they might come up with, we have to ensure that:
+- the "pointer-like" typeclasses is general enough, and
+- our model of structs, arrays, and unions should allow fields/elements with custom PCMs
 
-    Denis defines two such typeclasses in Steel.ArrayStruct:
-	  `rw_pointer` for read-write pointers and `r_pointer` for read-only pointers. If we would like to support uninitialized fields
-		in unions, then it may be useful also to have a typeclass `w_pointer` of write-only pointers.
-- We'd like to use metaprogramming to generate "standard" selectors/PCMs for user-defined types, which will do for
-    most use cases. What should these standards be for structs, arrays, and unions?
+Denis defines two such typeclasses in Steel.ArrayStruct:
+`rw_pointer` for read-write pointers and `r_pointer` for read-only pointers. If we would like to support uninitialized fields
+in unions, then it may be useful also to have a typeclass `w_pointer` of write-only pointers.
+
+Examples of custom PCMs inside arrays, structs, and unions, which we would like to support:
+- arrays/structs containing channels (e.g. in state machines)
+- monotonic arrays where PCM is over the whole array (nice-to-have)
+- ...
+
