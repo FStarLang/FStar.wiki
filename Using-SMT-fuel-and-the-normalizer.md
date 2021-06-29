@@ -51,3 +51,5 @@ For finer grained control there is also a `normalize_term` construct that can ap
 ```
   assert (normalize_term (FStar.List.length (l1 @ l3 @ l5)) = 9)
 ```
+
+This says if you can prove `normalize_term (FStar.List.length (l1 @ l3 @ l5)) = 9` you can conclude the same thing. F* will normalize the left hand side and be left to prove `9 = 9`, which is trivial. Now, if you want to conclude that `FStar.List.length (l1 @ l3 @ l5) = 9`, you can call the lemma `normalize_term_spec (FStar.List.length (l1 @ l3 @ l5))` which establishes that `FStar.List.length (l1 @ l3 @ l5) == normalize_term (FStar.List.length (l1 @ l3 @ l5))`. 
