@@ -93,3 +93,17 @@ Assignment operators sit at the precedence level of statements, which bind loose
 # Commonly used operators/symbols
 
 Some "standard" operators, and other commonly useful F* symbols can be found in the [F* symbols reference](https://github.com/FStarLang/FStar/wiki/F%2A-symbols-reference) page of the wiki.
+
+# Multiplication and tuples
+
+By default, the `*` operator is used for tuple types, e.g., `int * bool`. However, one often wants to use `*` for integer multiplication.
+
+To do this, `open FStar.Mul` which rebinds `*` for integer multiplication and use `&` for tuple types.
+
+For example, this works:
+
+```
+open FStar.Mul
+let test (x y:int) : int & int = x * y, x + y
+``` 
+
