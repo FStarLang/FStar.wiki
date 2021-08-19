@@ -290,3 +290,45 @@ desugars to
 let f (x:squash p) (y:squash q) : squash r = e in
 and_elim #P #Q ((): squash (P /\ Q)) f
 ```
+
+## Examples
+
+More to follow once I have something implemented and can quote some real code samples.
+
+### Proving a quantified implication
+
+If you want to prove `forall x1...xn. p ==> q`, you would write
+
+
+```
+intro_forall x1...xn. p ==> q
+using (
+  intro_implies _ _
+  using x. ( e : squash q)
+)
+```
+
+Notice, that the sugar is integrated with F\*'s type inference, so you
+can leave holes like `_` and let F\* infer the instantiations.
+
+### Excluded middle
+
+Excluded middle is just a special case of `elim_or`
+
+So, one would write
+
+```
+elim_or p ~p to q
+  using _. e
+   and  _. e'
+```
+
+If `p` is a big formula, one could always write
+
+```
+let p = complex_formula in
+elim_or p ~p to q
+  using _. e
+   and  _.e'
+```
+
