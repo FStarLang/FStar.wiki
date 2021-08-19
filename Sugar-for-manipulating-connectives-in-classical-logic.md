@@ -158,15 +158,20 @@ elim_exists x1...xn. P to Q
 
 which proves `squash Q` given `squash (exists x1..xn. P)`.
 
+First, a derived combinator to handle the double squashing of exists:
+
+```
+val bind_squash_exists (_:squash (exists (x:t). p)) (f: (x:t -> squash (p x) -> squash a)) : squash a
+```
+
 This desugars as follows:
 
 ```
-    let x1 = FStar.IndefiniteDescription.indefinite_description_ghost _ (fun x1 -> exists x2..xn. p) in
-    let x2 = FStar.IndefiniteDescription.indefinite_description_ghost _ (fun x2 -> exists ..xn. p) in
+    bind_squash_exists (() : squash (exists x1..xn. P)) (fun (x1:_) (p1:squash (exists x2...xn) ->
+    bind_squash_exists p1 (fun (x2:_) (p2:_) -> ...
     ...
-    let xn = FStar.IndefiniteDescription.indefinite_description_ghost _ (fun xn -> p) in
-    let _ = e in
-    assert Q
+    bind_squash_exists pn (fun (xn:_) (pn:_) -> 
+    (e : squash Q)))
 ```
 
 ## Introducing an implication
