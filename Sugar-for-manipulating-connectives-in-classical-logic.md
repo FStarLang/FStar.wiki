@@ -82,8 +82,8 @@ let bind_squash_forall (x:squash (forall x. p)) (k: (x:t -> GTot (p x)) -> squas
 Its desugaring, first for a unary version:
 
 ```
-apply_forall (f:squash (forall x. p))
-          to v
+elim_forall (f:squash (forall x. p))
+      using v
 ```
 
 desugars to
@@ -97,8 +97,8 @@ return_squash (f'' v))
 An n-ary version desugars as follows:
 
 ```
-apply_forall (f:squash (forall x1 ... xn.. p))
-          to (v1, ..., vn)
+elim_forall (f:squash (forall x1 ... xn.. p))
+      using (v1, ..., vn)
 ```
 
 
