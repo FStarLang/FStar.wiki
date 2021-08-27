@@ -1,10 +1,6 @@
-***THIS IS STILL ONLY A PROPOSAL***
+Working directly with FStar.Squash and FStar.Classical is tedious.
 
-Working directly with FStar.Squash, FStar.Classical,
-FStar.ExcludedMiddle and Fstar.IndefiniteDescription is tedious.
-Syntactic sugar would help.
-
-The classical connectives we have are:
+Instead, F* provides syntactic sugar to manipulate the five main connectives used in the classical logic fragment of F*. These connectives are:
 
 1. forall
 2. exists
@@ -12,51 +8,97 @@ The classical connectives we have are:
 4. and
 5. or
 
-For all these connectives, we provide sugar to introduce and eliminate
-them.
+The syntactic sugar encapsulates the main proof rules for these connectives.  As is traditional, the proof rules for each connective come in two flavors. 
 
-The general structure is for each connective C, we have a pair of notations
-```
-intro_C ...
-  using ...
-```
-and
-
+* Introduction rules: These are rules that allow you to prove a formula beginning with a given connective. Sugar for the introduction rules begin with the `introduce` keyword. The rough syntactic form of an introduction rule is
 
 ```
-elim_C ...
- using ...
+introduce <some formula>
+with <some arguments>
+and <some more arguments or proof terms>
 ```
 
-where, in each case, the first line describes how to instantiate a
-given proof rule, and the `using` provides other parameters to the
-proof rule, including proof terms, values to instantiate etc.
+The shape of the rule varies depending on the head constructor of the introduced formula.
 
-Not all these sugars are useful (e.g., `intro_and` and `elim_and`),
-but we include them all for completeness.
+* Elimination rules: These are rules that allow you to make use of an already proven formula of a given connective, and to derive another formula from it. Sugar for the elimination rules begin with the `eliminate` keyword.
 
-## Introducing a universal quantifier
-
-This first one is a very slight improvement over the lemma notation.
+The rough syntactic form of an elimination rule is
 
 ```
-intro_forall (x1...xn).{:pattern pats} P
-using ( ... some proof of P .. )
+eliminate <some formula>
+returns <some other formula>
+with <some arguments>
+and <some more arguments or proof terms>
 ```
 
-where the patterns are optional.
+Again, the shape of the rule varies depending on the head constructor of the eliminated formula.
 
-To prove `squash (forall x1..xn.{:pattern pats} P)`
+## Universal quantifier: forall
 
-It desugars to
+Universally quantified formulas have the shape `forall x1...xn. p`.
+
+This formula is itself sugar for a more basic type defined in `prims.fst`.
 
 ```
-let _fresh_name_ (x1...xn)
-  : Lemma (ensures Q)
-          [SMTPat pats]
-  = ... some proof of Q ...
-in
-_fresh_name_
+forall (x:t). p = squash (x:t -> GTot (p x))
+```
+
+That is, a `forall x. p` is a squashed ghost function, returning a proof of `p x` for every `x`. 
+
+However, proving `forall x. t` by directly building a term of this type, while possible, is very cumbersome. This is particularly true when quantifying over multiple arguments. For instance, `forall x y. p` would be `squash (x:t -> GTot (squash (y:t' -> GTot (p x y)))`.
+
+Likewise, given a proof of `forall x. p x`, apply it to a particular `v` and obtaining `p v` is also cumbersome.
+
+Instead of building these proof terms directly, a typical usage in F* is to rely on the SMT solver to reason with this connective. However, one often needs more control. For the most precise control one can use a tactic, though that requires a different level of expertise. The sugar described below is a middle ground---it allows one to more carefully control how these connectives are manipulated, while still staying within F* rather than stepping to the meta level with a tactic.
+
+### Introducing a universal quantifier
+
+Given a lemma proving `x:a -> y:b -> z:c -> squash (p x y z)`, one can turn it into a `squash (forall x y z. p x y z)` by doing:
+
+```
+let test_forall_intro_1 #a #b #c (p: a -> b -> c -> Type)
+                      (f:(x:a -> y:b -> z:c -> squash (p x y z)))
+  : squash (forall x y z. p x y z)
+  = introduce forall x y z. p x y z
+         with f x y z
+```
+
+Alternatively, working only with `Lemma` rather than `squash` (which is often more idiomatic), one can write:
+
+```
+let test_forall_intro_2 #a #b #c (p: a -> b -> c -> Type)
+                      (f:(x:a -> y:b -> z:c -> Lemma (p x y z)))
+  : Lemma (forall x y z. p x y z)
+  = introduce forall x y z. p x y z
+        with f x y z
+```
+
+In the syntax
+
+```
+introduce forall x1 .. xn. p
+with proof
+```
+
+The binders `x1...xn` are in scope for both `p` and `proof`, where `proof : squash p` or, equivalently, `proof : Lemma p`.
+
+#### How it is desugared
+You can mostly ignore this, but in case you're wondering how this sugar is implemented, in fstar-mode.el, the emacs mode, you can inspect a term after it has been desugared (using C-c C-s C-p). For `test_forall_intro_2` the desugaring is:
+
+```
+  let  test_forall_intro_2  : 
+      p: (_: a -> _: b -> _: c -> Prims.Tot Type0) ->
+      f: (x: a -> y: b -> z: c -> FStar.Pervasives.Lemma (ensures p x y z))
+    -> FStar.Pervasives.Lemma (ensures forall (x: a) (y: b) (z: c). p x y z) = fun p f ->
+    FStar.Classical.Sugar.forall_intro a
+      (fun x -> forall (y: b) (z: c). p x y z)
+      (fun x ->
+          FStar.Classical.Sugar.forall_intro b
+            (fun y -> forall (z: c). p x y z)
+            (fun y ->
+                FStar.Classical.Sugar.forall_intro c
+                  (fun z -> p x y z)
+                  (fun z -> f x y z <: Prims.squash (p x y z))))
 ```
 
 ## Eliminating a universal quantifier
