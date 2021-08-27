@@ -1,6 +1,4 @@
-Working directly with FStar.Squash and FStar.Classical is tedious.
-
-Instead, F* provides syntactic sugar to manipulate the five main connectives used in the classical logic fragment of F*. These connectives are:
+Working directly with FStar.Squash and FStar.Classical is tedious. Instead, F* provides syntactic sugar to manipulate the five main connectives used in the classical logic fragment of F*. These connectives are:
 
 1. forall
 2. exists
@@ -103,118 +101,106 @@ You can mostly ignore this, but in case you're wondering how this sugar is imple
 
 ## Eliminating a universal quantifier
 
-```
-elim_forall (x1..xn). P
-      using (v1 ... vn)
-```
-
-To prove `squash (p [v1...vn/x1...xn])`
-
-First, an auxiliary combinator to deal with the double squashing of forall.
+Eliminating a universal quantifier amounts to applying it to some specific arguments. Using SMT alone, the default way to instantiate such quantifiers is by relying on [SMT patterns and triggers](Quantifiers and patterns). To directly instantiate a quantifier, one can use the syntax below. 
 
 ```
-
-let bind_squash_forall (x:squash (forall x. p)) (k: (x:t -> GTot (p x)) -> squash a)
-     : squash a
-     = bind_squash f (fun f' ->
-       bind_squash f' (fun f'' ->
-       k f''))
+let test_elim_forall_2 (p: nat -> nat -> Type)
+  : Lemma 
+    (requires forall x y. p x y)
+    (ensures p 0 1)
+  = eliminate forall x y. p x y
+    with 0 1
 ```
 
-Its desugaring, first for a unary version:
+The general form is 
 
 ```
-elim_forall (f:squash (forall x. p))
-      using v
+eliminate forall x1...xn. p
+with v1...vn
 ```
 
-desugars to
+The `x1..xn` are in scope for `p` only. The instantiations `v1..vn` must have the same length as the binders `x1..xn`. In a context where `forall x1...xn.p` is provable, this piece of syntax proves `p[v1..vn/x1..xn]`.
+
+
+## Existential quantifiers
+
+The existential quantifier `exists (x:t). p` is defined in `prims.fst` as `squash (x:t & p x)`, i.e., a squashed dependent pair of a witness `x:t` and proof of `p x`. As with `forall`, working with this directly, especially the `n`-ary version is painful---one can rely on the SMT solver or tactics to work with `exists`, but again, the sugar below provides a lighter option.
+
+### Introducing an existential quantifier
+
+If you have a proof of `p va vb vc`, you can turn it into `exists x y z. p x y z` using this syntax:
+
+```
+let test_exists_intro_1 #a #b #c (p: a -> b -> c -> Type) va vb vc
+                        (f:squash (p va vb vc))
+  : squash (exists x y z. p x y z)
+  = introduce exists x y z. p x y z
+    with va vb vc
+    and f
+```
+
+The general form is
+
+```
+introduce exists x1 .. xn. p
+with v1 .. vn
+and proof
+```
+
+* where the `x1..xn` are in scope for `p` only
+* `v1..vn` are instantiations for all the `x1..xn`
+* and `proof` establishes `p [v1..vn/x1..xn]`, i.e., it is a proof of `p` with the `x1..xn` instantiated with `v1..vn`.
+
+
+### Eliminating an existential quantifier
+
+To eliminate an existential formula and prove something else from it, you often need to "get your hands on" the witness. However, for soundness, one must also ensure that the witness does not escape its scope. Consider the following:
+
+Suppose you have a binary predicate `p` with a lemma proving that it is transitive. And suppose you know that `exists y. p x y /\ p y z`. To apply the lemma and prove `p x z`, one needs access to the witness `y`. The syntax below helps:
+
+```
+let test_elim_exists_1 (p:nat -> nat -> Type)
+                       (trans: (x:nat -> y:nat -> z:nat -> 
+                                Lemma (requires p x y /\ p y z)
+                                      (ensures p x z)))
+                       (x z:nat)
+  : Lemma
+    (requires
+      (exists y. p x y /\ p y z))
+    (ensures
+      p x z)
+  = eliminate exists y. p x y /\ p y z
+    returns p x z
+    with _. trans x y z
+```
+
+The general form of `eliminate`  for existential formulas is as follows:
 
 
 ```
-bind_squash_forall f  (fun f' ->
-return_squash (f'' v))
+eliminate exists x1 ... xn. p
+returns q
+with p_pf. proof
 ```
 
-An n-ary version desugars as follows:
+Here, `x1..xn` are in scope of `p` and `proof`, only.
+Additional `p_pf` is a binder whose type is `squash p` and is also in scope of `proof`.
+And `proof` is expected to prove `q`, i.e., `proof : Lemma q` or, equivalently, `proof : squash q`
+Importantly, the binders `x1..xn` are *not* in scope for `q`.
+
+You may wonder why we have the additional binder `p_pf`. Sometimes, it can be convenient to have access to the proof term of `p`, as shown in this variant below that works  with `squash` terms rather than `Lemma`. If you don't need the proof of `p`, you can always just use `_` as its name, as shown in the first example above.
 
 ```
-elim_forall (f:squash (forall x1 ... xn.. p))
-      using (v1, ..., vn)
+let test_elim_exists_2 p x z
+                       (_:squash (exists y. p x y /\ p y z))
+                       (trans : (#x:_ -> #y:_ -> #z:_ -> squash (p x y /\ p y z) -> squash (p x z)))
+  : squash (p x z)
+  = eliminate exists (y:nat).
+         p x y /\ p y z
+    returns p x z
+    with pf. trans pf
 ```
 
-
-```
-bind_squash_forall f  (fun f1 ->
-bind_squash_forall (f1 v1) (fun f2 ->
-bind_squash_forall (f2 v2) (fun f3 ->
-...
-return_squash (fn vn))))
-```
-
-## Introducing an existential quantifier
-
-```
-intro_exists x1 ... xn. p
-       using (v1 ... vn)
-```
-
-Proves `squash (exists x1 ... xn. p)`
-if `squash (p[v1...vn/x1...xn])` is provable.
-
-We first define an auxiliary:
-
-```
-exists_intro_squash
-   (#a: Type)
-   (p: (a -> Type))
-   (witness: a)
-   (x:squash (p witness))
- : squash (exists (x: a). p x)
-
-```
-
-The unary variant desugars to
-
-```
-exists_intro_squash #_ (fun x1 -> p) v1 ()
-
-```
-
-The n-ary variant desugars to
-
-```
-let e_n = exists_intro_squash _ (fun xn -> p[v1..v_{n-1}/x1..x_{n-1}]) vn () in
-let e_{n - 1} = exists_intro_squash _ (fun x_{n-1} -> exists xn. p[v1..v_{n-2}/x1..x_{n-2}]) v_{n-1} e_n in
-...
-exists_intro_squash _ (fun x1 -> exists x2...xn. p) v1 e2
-```
-
-
-## Eliminating an existential quantifier
-
-```
-elim_exists x1...xn. P to Q
-      using e
-```
-
-which proves `squash Q` given `squash (exists x1..xn. P)`.
-
-First, a derived combinator to handle the double squashing of exists:
-
-```
-val bind_squash_exists (_:squash (exists (x:t). p)) (f: (x:t -> squash (p x) -> squash a)) : squash a
-```
-
-This desugars as follows:
-
-```
-    bind_squash_exists (() : squash (exists x1..xn. P)) (fun (x1:_) (p1:squash (exists x2...xn) ->
-    bind_squash_exists p1 (fun (x2:_) (p2:_) -> ...
-    ...
-    bind_squash_exists pn (fun (xn:_) (pn:_) -> 
-    (e : squash Q)))
-```
 
 ## Introducing an implication
 
