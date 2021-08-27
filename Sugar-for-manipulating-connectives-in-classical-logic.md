@@ -31,6 +31,8 @@ and <some more arguments or proof terms>
 
 Again, the shape of the rule varies depending on the head constructor of the eliminated formula.
 
+See [this file](https://github.com/FStarLang/FStar/blob/nik_classical_sugar/tests/micro-benchmarks/ClassicalSugar.fst) for examples.
+
 ## Universal quantifier: forall
 
 Universally quantified formulas have the shape `forall x1...xn. p`.
@@ -101,7 +103,7 @@ You can mostly ignore this, but in case you're wondering how this sugar is imple
 
 ## Eliminating a universal quantifier
 
-Eliminating a universal quantifier amounts to applying it to some specific arguments. Using SMT alone, the default way to instantiate such quantifiers is by relying on [SMT patterns and triggers](Quantifiers and patterns). To directly instantiate a quantifier, one can use the syntax below. 
+Eliminating a universal quantifier amounts to applying it to some specific arguments. Using SMT alone, the default way to instantiate such quantifiers is by relying on [SMT patterns and triggers](https://github.com/FStarLang/FStar/wiki/Quantifiers-and-patterns). To directly instantiate a quantifier, one can use the syntax below. 
 
 ```
 let test_elim_forall_2 (p: nat -> nat -> Type)
@@ -202,161 +204,226 @@ let test_elim_exists_2 p x z
 ```
 
 
-## Introducing an implication
+## Implications
+
+In `prims.fst`, the formula `p ==> q` is defined as `squash (p -> GTot q)`.
+
+### Introducing an implication
+
+To turn a `Lemma` into an implication, one can write:
 
 ```
-intro_implies P Q
-        using x.e
+let test_implies_intro_2 p q (f: unit -> Lemma (requires p) (ensures q))
+  : Lemma (p ==> q)
+  = introduce p ==> q
+    with _. f ()
 ```
 
-proves `squash (P ==> Q)`
-
-by desugaring to
+The same syntax also works with squashed proofs.
 
 ```
-let f (x:squash P) : squash Q = e in
-return_squash (arrow_to_impl #P #Q f)
+let test_implies_intro_1 p q (f: squash p -> squash q)
+  : squash (p ==> q)
+  = introduce p ==> q
+    with x. f x
 ```
 
-## Eliminating an implication
-
-Probably not very useful, but included for completeness
+The general form is 
 
 ```
-elim_implies P Q
-       using e
+introduce p ==> q
+with x. proof
 ```
+where `x:squash p` and is in scope of `proof : squash q`.
 
-proves `Q` from `P ==> Q` and `P`.
 
-by desugaring to
+### Eliminating an implication
 
-```
-impl_to_arrow #P #Q (():squash (P ==> Q)) (e:squash P)
-```
+Conversely, eliminating an implication is the classic modus ponens rule of propositional logic. This rule is usually very well automated by the SMT solver, so it is unlikely that you would need to use the syntax described below very much. However, it is included for completeness.
 
-## Introducing a disjunction
-
-Probably not very useful, but included for completeness
+You can write:
 
 ```
-intro_or_left P Q
-        using e
+let test_elim_implies_1 p q (_:squash (p ==> q)) (x:squash p)
+ : Tot (squash q)
+  = eliminate p ==> q
+    with x
+
+let test_elim_implies_2 p q (f: unit -> Lemma p)
+  : Lemma (requires (p ==> q))
+          (ensures q)
+  = eliminate p ==> q
+    with f()
 ```
 
-```
-intro_or_right P Q
-         using e
-```
-
-desugars to
+The general form is
 
 ```
-or_intro_left #P #Q (e:squash P)
+eliminate p ==> q
+with proof
 ```
 
+where `proof : squash p` and the entire term proves `squash q`.
+
+
+## Disjunctions
+
+In `prims.fst`, `p \/ q` is defined as `squash (c_or p q)` where 
+
 ```
-or_intro_right #P #Q (e:squash Q)
+type c_or p q =
+ | Left : p -> c_or p q
+ | Right : q -> c_or p q
 ```
+
+That is, `p \/ q` is a squashed version of a constructor proof `c_or p q`. 
+
+Given a proof of `p \/ q` it is often convenient to "case analyze" it, to prove some `goal` conditionally on whether `p` holds or `q` holds. That is, the elimination form of `p \/ q` is quite useful. The introduction form is included for completeness, but is likely less useful, since it is well-automated by SMT.
+
+### Introducing a disjunction
+
+```
+let test_or_intro_left_1 p q (f: squash p)
+  : squash (p \/ q)
+  = introduce p \/ q
+    with Left f
+
+let test_or_intro_right_2 p q (f: unit -> Lemma q)
+  : squash (p \/ q)
+  = introduce p \/ q
+    with Right (f())
+```
+
+The general form is 
+
+```
+introduce p \/ q
+with [Left | Right] proof
+```
+
+where when used with `Left` we check that `proof : squash p`, otherwise `proof : squash q`.
 
 ## Eliminating a disjunction
 
-```
-elim_or P,Q to R
-    using x. e1
-    and   y. e2
-```
-
-First, a derived construct:
+Given `p \/ q` one can derive `r` if both `p ==> r` and `q ==> r`. The following syntax illustrates this:
 
 ```
-val or_elim_squash: #p:Type ->
-                    #q:Type ->
-                    pf:squash (p \/ q) ->
-                    #r:Type ->
-                    l: (squash p -> squash r) ->
-                    r: (squash q -> squash r) ->
-                    squash r
+let test_elim_or_2 p q r 
+                   (f: unit -> Lemma (requires p) (ensures r))
+                   (g: unit -> Lemma (requires q) (ensures r))                   
+  : Lemma (requires p \/ q)
+          (ensures r)
+  = eliminate p \/ q
+    returns r
+    with _p. f ()
+    and  _q. g ()
 ```
 
-
-The syntax desugars to
-
+The general form is 
 
 ```
-or_elim_squash #P #Q () #R
-    (fun (x:squash P) -> e1 <: squash R)
-    (fun (x:squash Q) -> e2 <: squash R)
+eliminate p \/ q
+returns r
+with pf_p. proof1
+and  pf_q. proof2
 ```
 
-## Introducing a conjunction
+where 
+* `pf_p : squash p` is in scope of `proof1 : squash r` 
+* `pf_q: squash q` is in scope of `proof2 : squash r` 
 
-Not particularly useful, included for completeness:
+As in the case of `eliminate exists`, the proof terms can be bound to `_` if not needed.
 
-```
-intro_and P Q
-    using e1
-    and   e2
-```
+## Conjunctions
 
-desugars to
+In `prims.fst`, `p /\ q` is defined as `squash (c_and p q)` where `type c_and p q = And : p -> q -> c_and p q`. I.e., it is squashed pair of proofs of `p` and `q` respectively. 
 
-```
-and_intro #p #q (e1 : squash p) (e2: squash q) : squash (p /\ q)
-```
-
-## Eliminating a conjunction
+### Introducing a conjunction
 
 ```
-elim_and P Q to R
-    using x y. e
+let test_and_intro_1 p q (f:squash p) (g:squash q)
+  : squash (p /\ q)
+  = introduce p /\ q
+    with f
+    and g
 ```
 
-desugars to
-
+The general form is 
 ```
-let f (x:squash p) (y:squash q) : squash r = e in
-and_elim #P #Q ((): squash (P /\ Q)) f
-```
-
-## Examples
-
-More to follow once I have something implemented and can quote some real code samples.
-
-### Proving a quantified implication
-
-If you want to prove `forall x1...xn. p ==> q`, you would write
-
-
-```
-intro_forall x1...xn. p ==> q
-using (
-  intro_implies _ _
-  using x. ( e : squash q)
-)
+introduce p /\ q
+with f
+and g
 ```
 
-Notice, that the sugar is integrated with F\*'s type inference, so you
-can leave holes like `_` and let F\* infer the instantiations.
+where `f : squash p` and `g : squash q`.
+
+### Eliminating a conjunction
+
+To eliminate a conjunction `p /\ q`, one derives a formula `r` from separate proofs of `p` and `q`.
+
+```
+let test_elim_and_2 p q r (f: squash p -> squash q -> Lemma r)
+  : Lemma 
+    (requires p /\ q)
+    (ensures r)
+  = eliminate p /\ q
+    returns r
+    with pf_p pf_q. f pf_p pf_q
+```
+
+The general form is 
+
+```
+eliminate p /\ q
+    returns r
+    with pf_p pf_q. proof
+```
+
+where `pf_p: squash p` and `pf_q: squash q` and `proof : squash r`
+
+## Derived forms
 
 ### Excluded middle
 
-Excluded middle is just a special case of `elim_or`
-
-So, one would write
+The disjunction `squash (p \/ ~p)` is directly provable in SMT for any `p`. To make use of this in a proof (e.g., a proof by contradiction), one can eliminate as shown below, using the elimination form for disjunctions. This provides a way to simulate a "case analysis" of any proposition.
 
 ```
-elim_or p ~p to q
-  using _. e
-   and  _. e'
+let test_excluded_middle p r 
+                   (f: unit -> Lemma (requires p) (ensures r))
+                   (g: unit -> Lemma (requires ~p) (ensures r))                   
+  : Lemma r
+  = eliminate p \/ ~p
+    returns r
+    with _. f ()
+    and  _. g ()
 ```
 
-If `p` is a big formula, one could always write
+### Proving a quantified implication
+
+It's quite common to want to turn a lemma of the form `x:t -> Lemma (requires p) (ensures q)` into a quantified implication `forall x. p ==> q`. To do that, one can combine the introduction rule for universal quantifiers and implications, as shown below.
 
 ```
-let p = complex_formula in
-elim_or p ~p to q
-  using _. e
-   and  _.e'
+let test_forall_implies a (p:a -> Type) (q:a -> Type) (f: (x:a -> squash (p x) -> squash (q x)))
+  : squash (forall x. p x ==> q x)
+  = introduce forall x. p x ==> q x
+    with introduce p x ==> q x
+         with px. (
+           f x px
+         )
 ```
 
+Note, however, that the sugar is integrated with F\*'s type inference, so you can leave holes like `_` and let F\* infer the instantiations.
+
+So, you could also write
+
+```
+
+let test_forall_implies_2_1 a (p:a -> Type) (q:a -> Type) (f: (x:a -> Lemma (requires p x) (ensures q x)))
+  : Lemma (forall x. p x ==> q x)
+  = introduce forall x. p x ==> q x
+    with introduce _ ==> _
+         with _. (
+           assert (p x); //the asserts are optional, just here to show that any kind of proof term is legal here
+           f x;
+           assert (q x)
+         )
