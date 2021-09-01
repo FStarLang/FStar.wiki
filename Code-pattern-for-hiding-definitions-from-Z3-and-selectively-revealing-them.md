@@ -1,3 +1,23 @@
+## Quick version: Selectively revealing definitions to the SMT solver
+
+Sometimes, you don't want the SMT solver to see a definition globally. You might prefer to expose the definition only within a certain scope. The way to do this is like so:
+
+```
+[@"opaque_to_smt"]
+let incr (x:nat) = x + 1
+
+(* This fails because the SMT solver cannot see the definition of `incr` *)
+[@@(expect_failure [19])]
+let test = assert (incr 0 == 1)
+
+(* But, if you call `FStar.Pervasives.reveal_opaque` like shown below, 
+   the definition of `incr` is available in the rest of the scope and 
+   the proof goes through. *)
+let test2 =
+   reveal_opaque (`%incr) incr;
+   assert (incr 0 = 1)
+```
+
 ## Main target audience: HACL* and Vale specs
 
 HACL* and Vale specs are written as `Tot` functions that operate on pure data structures e.g. `FStar.Seq`. The implementation of these specs are stateful functions that operate on `LowStar.Buffer` and provide a postcondition that the buffer contents are consistent with the corresponding `Tot` spec functions.
