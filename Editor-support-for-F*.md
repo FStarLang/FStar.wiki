@@ -124,7 +124,7 @@ One way to experiment with F*'s IDE protocol is to collect a sample trace of eve
 {"kind":"message","query-id":"2","level":"progress","contents":{"stage":"loading-dependency","modname":"prims"}}
 ```
 
-The lines that begin with ">>>" are the messages sent from emacs to F*. If you save those lines only to a file named "TRACE" and pipe it to F* launched with the arguments described on the first line of the debug output, then you can replay an interaction with F* independently of the editor.
+The lines that begin with ">>>" are the messages sent from emacs to F*. If you save those lines only to a file (without the ">>>" prefix) and pipe it to F* launched with the arguments described on the first line of the debug output, then you can replay an interaction with F* independently of the editor. e.g, `cat trace | fstar.exe --ide A.fst`
 
 ### High level description
 
