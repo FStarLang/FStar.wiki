@@ -46,6 +46,7 @@ F★ can be started in IDE mode by passing it the `--ide` flag, which supersedes
 
 `>>>` indicates client messages. `<<<` indicates F★'s response. `###` are comments.  For convenience responses were reformatted, but in the actual protocol each message occupies a single line.
 
+
 ```bash
 $ fstar.exe test.fst --ide ### Start F★
 
@@ -104,6 +105,26 @@ $ fstar.exe test.fst --ide ### Start F★
       "query-id": "5",
       "kind": "response" }
 ```
+
+#### Collecting a trace from emacs
+
+One way to experiment with F*'s IDE protocol is to collect a sample trace of events from emacs when running fstar-mode.el. You can do this by adding this to your .emacs `(setq fstar-subp-debug t)` and then launching fstar-mode.el on a sample F* file. This will result in the trace of interactions between emacs and fstar being recorded in the `*fstar-debug*` buffer. For example, you will see something like this. 
+
+```
+;;; Started F* interactive: (" path/to/fstar.exe" " ... arguments to F* ...")
+{"kind":"protocol-info","version":2,"features":["autocomplete","autocomplete/context","compute","compute/reify","compute/pure-subterms","describe-protocol","describe-repl","exit","lookup","lookup/context","lookup/documentation","lookup/definition","peek","pop","push","search","segment","vfs-add","tactic-ranges","interrupt","progress"]}
+;;; Complete message received: (status: nil; message: ((kind . "protocol-info") (version . 2) (features "autocomplete" "autocomplete/context" "compute" "compute/reify" "compute/pure-subterms" "describe-protocol" "describe-repl" "exit" "lookup" "lookup/context" "lookup/documentation" "lookup/definition" "peek" "pop" "push" "search" "segment" "vfs-add" "tactic-ranges" "interrupt" "progress")))
+;;; [441.68ms] Feature list received
+;;; Processing queue
+>>> {"query-id":"1","query":"vfs-add","args":{"filename":null,"contents":"(*\n   Copyright 2021 Microsoft Research\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   ... ""}}
+>>> {"query-id":"2","query":"push","args":{"kind":"full","code":"...","line":1,"column":0}}
+{"kind":"response","query-id":"1","status":"success","response":null}
+;;; Complete message received: (status: "success"; message: ((kind . "response") (query-id . "1") (status . "success") (response . :json-null)))
+;;; Query "1" completed in 0.2522s
+{"kind":"message","query-id":"2","level":"progress","contents":{"stage":"loading-dependency","modname":"prims"}}
+```
+
+The lines that begin with ">>>" are the messages sent from emacs to F*. If you save those lines only to a file named "TRACE" and pipe it to F* launched with the arguments described on the first line of the debug output, then you can replay an interaction with F* independently of the editor.
 
 ### High level description
 
