@@ -18,6 +18,7 @@ This is a best effort thing, so it might be unpolished, inconsistent, or out of 
 * [[Quantifiers and patterns]]
 * [[F* symbols reference]]
 * [[Calculational proofs]]
+* [[Sugar for manipulating connectives in classical logic]]
 
 ### Structuring your project; modularity
 
