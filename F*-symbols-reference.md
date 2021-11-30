@@ -13,6 +13,8 @@ This list is incomplete; you can help by expanding it.
 | `\|`        | pattern matching case |
 | `;`         | 1) sequencing of stateful code (FIXME: this must desugar, but to what?) |
 |             | 2) part of lightweight `do` notation
+|             | 3) separator between fields in a record type definition or record constructor
+|             | 4) separator between elements in a list literal
 | `<--`       | part of lightweight `do` notation; `x <-- f; y` desugars to `bind f (fun x -> y)` with whatever `bind` is in context |
 | `==`        | standard library propositional equality type |
 | `=`         | decidable equality, for types that satisfy `hasEq` |
@@ -27,7 +29,8 @@ This list is incomplete; you can help by expanding it.
 | `$`         | equality constraint for unifier; in `val f : $x:int -> y:int -> int`, F* will allow any `y` that is a subtype of `int`, but `x` must be exactly of type `int` |
 | `()`        | single value of type `unit`. Note that `get()` is actually a function call of `get` applied to `()`, written without spaces to look like a "zero-argument" function call (which F* does not have). |
 | `0ul`       | `UInt32.uint_to_t 0` (that is, a `UInt32.t` literal). The suffixes are the analogous to [F# integer literals](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/literals). |
-| `{}`        | refinement annotation on a type |
+| `{}`        | 1) refinement annotation on a type |
+|             | 2) record constructor |
 |  `,`        | product (tuple) constructor. | 
 |  `*`        | product (tuple) type. ` a * b` is the type of tuples `tuple2 a b`. |
 | ` & `       | overloaded to construct both dependent and non-dependent tuple types. `t1 & t2` is equivalent to `tuple2 t1 t2` whereas `x:t1 & t2` is `dtuple2 t1 (fun x -> t2)`. See examples/micro-benchmarks/TupleSyntax.fst.               The dependent tuple type is [similar to `sigT` in Coq](https://coq.inria.fr/library/Coq.Init.Specif.html)|
