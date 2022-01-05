@@ -107,3 +107,16 @@ open FStar.Mul
 let test (x y:int) : int & int = x * y, x + y
 ``` 
 
+# Record literals
+Record literals passed as arguments to functions almost always need to be enclosed in parentheses. The following code illustrates the parsing conflict:
+```
+module V
+type u = {x : unit}
+let ffalse (_: u) = nat
+let f (b: bool) : (if b then Type0 else (u → Type0)) = if b then unit else ffalse
+type dummy =
+  | Dummy1 : x: f true { x = () } → dummy
+  | Dummy2 : x: f false ({ x = () }) → dummy
+```
+
+See also #2417 : should this restriction also apply to `with` record literals?
