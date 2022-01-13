@@ -1,5 +1,5 @@
-## A list of hot research topics for Inria, Paris (from fall 2018) ##
-http://prosecco.gforge.inria.fr/personal/hritcu/students/topics/2018/fstar-topics.pdf
+## A list of hot research topics for MPI-SP (from 2019) ##
+https://catalin-hritcu.github.io/students/topics/2019/fstar-topics.pdf
 
 # The rest of the document is quite old
 
