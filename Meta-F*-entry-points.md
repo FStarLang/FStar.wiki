@@ -14,7 +14,7 @@ https://arxiv.org/abs/1803.06547
 
 ## Solving implicit arguments
 ### Meta-implicits: `(#[tau] x : t) -> ..`
-### Typeclasses: `#a:Type -> [|num a|] -> ...`
+### Typeclasses: `#a:Type -> {|num a|} -> ...`
 
 ## Postprocessing
 ### `postprocess_with` attribute
