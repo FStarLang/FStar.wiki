@@ -32,7 +32,7 @@
    we look up `f` from the environment, find it `f@(0,0)`, and return
    a pair of a found occurrence of `f@(0,2)` and its type `t_f@(1,2)`.
 
-   Note, the found occurrence of `f` has its range updated to `(0,1)`,
+   Note, the found occurrence of `f` has its range updated to `(0,2)`,
    indicating that this occurrence of `f` was defined at `0` and used
    at `2`.
 
