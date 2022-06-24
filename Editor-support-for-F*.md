@@ -10,11 +10,13 @@ and includes support for interactive proofs, syntax highlighting, completion, ty
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
 
-### Visual Studio Code (new)
+### Visual Studio Code (discontinued, since Mar 2020)
 
 [vsfstar] is a [Visual Studio Code] extension for F* based on the LSP protocol. It currently includes support for syntax highlighting, code completion, and jump to definition.
 
 Instructions: Download [Visual Studio Code Insiders](https://code.visualstudio.com/insiders/) and install the "F* Syntax Highlighting" and "vsfstar" extensions (look for "Extensions" in the left ribbon). In your preferences (`Code > Preferences > Settings` on macOS, `File > Preferences > Settings` on Linux/Windows), set `vsfstar.path` to point to the full path of the "fstar.exe" binary you built from the master branch of F* -- use forward-slashes in the path on Windows.
+
+However, the VSCode extension for F* has been archived since March 2020. Any attempts to revive it are most welcome.
 
 [vsfstar]: https://github.com/artagnon/vsfstar
 [Visual Studio Code]: https://code.visualstudio.com
