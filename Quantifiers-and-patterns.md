@@ -49,3 +49,44 @@ Separating the patterns with a semicolon requires both to match (it's treated as
 let feq_g (#a:Type) (#b:a -> Type) (f:arrow_g a b) (g:arrow_g a b)
   = forall x.{:pattern (f x) \/ (g x)} f x == g x
 ```
+
+### Interaction of triggers and the simplifier
+Consider the following example:
+
+```
+assume val f(x: int) : int
+assume val g(x: int) : int
+
+let finfo (x: int)
+  : Lemma (ensures f x = g x)
+          [SMTPat (f (f x))] =
+  admit()
+
+[@@expect_failure]
+let useit (x: int)
+  : Lemma (ensures f x = g x) =
+  assert (f (f x) = f (f x)) //this trivial equality is simplified to True before the SMT solver sees it
+```
+The proof of `useit` fails because what the SMT solver sees is something close to `True ==> f x = g x` and there is no trigger for the pattern of `finfo`.
+
+Here's an (artificial) variant that succeeds, since the assertion cannot be simplified.
+
+```
+let useit (x: int)
+  : Lemma (ensures f x = g x) =
+  assert (1 + f (f x) = f (f x) + 1) //But this one isn't simplified and works as a trigger
+```
+
+Another way to specifically introduce a trigger is like this:
+
+```
+let trigger (#a:Type) (x:a) = True
+
+let useit2 (x: int)
+  : Lemma (ensures f x = g x) =
+  assert (trigger (f (f x)))
+```
+
+Since the simplifier does not unfold definitions by default, the assertion remains, the SMT solver sees `trigger (f (f x)) ==> f x = g x` and now `finfo`'s pattern can be instantiated.
+
+This style of explicit triggering is a bit unusual. If you really know exactly how to instantiate a lemma, it's often better to just call it. But, sometimes this style can be useful, e.g., if there is a long chain of lemmas to call, and the SMT solver can do most of it, except for one step which is missing a trigger.
