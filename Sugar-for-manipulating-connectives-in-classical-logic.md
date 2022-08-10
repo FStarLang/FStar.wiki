@@ -1,3 +1,25 @@
+## Table of contents
+
+* [Introduction](#introduction)
+* [`forall`](#universal-quantifier-forall):
+[introduce](#introducing-a-universal-quantifier),
+[eliminate](#eliminating-a-universal-quantifier)
+* [`exists`](#existential-quantifiers-exists):
+[introduce](#introducing-an-existential-quantifier),
+[eliminate](#eliminating-an-existential-quantifier)
+* [`==>`](#implications-):
+[introduce](#introducing-an-implication),
+[eliminate](#eliminating-an-implication)
+* [`\/`](#disjunctions-):
+[introduce](#introducing-a-disjunction),
+[eliminate](#eliminating-a-disjunction)
+* [`/\`](#conjunctions-):
+[introduce](#introducing-a-conjunction),
+[eliminate](#eliminating-a-conjunction)
+* [Derived forms](#derived-forms)
+
+## Introduction
+
 Working directly with FStar.Squash and FStar.Classical is tedious. Instead, F* provides syntactic sugar to manipulate the five main connectives used in the classical logic fragment of F*. These connectives are:
 
 1. forall
@@ -33,7 +55,7 @@ Again, the shape of the rule varies depending on the head constructor of the eli
 
 See [this file](https://github.com/FStarLang/FStar/blob/nik_classical_sugar/tests/micro-benchmarks/ClassicalSugar.fst) for examples.
 
-## Universal quantifier: forall
+## Universal quantifier: `forall`
 
 Universally quantified formulas have the shape `forall x1...xn. p`.
 
@@ -101,7 +123,7 @@ You can mostly ignore this, but in case you're wondering how this sugar is imple
                   (fun z -> f x y z <: Prims.squash (p x y z))))
 ```
 
-## Eliminating a universal quantifier
+### Eliminating a universal quantifier
 
 Eliminating a universal quantifier amounts to applying it to some specific arguments. Using SMT alone, the default way to instantiate such quantifiers is by relying on [SMT patterns and triggers](https://github.com/FStarLang/FStar/wiki/Quantifiers-and-patterns). To directly instantiate a quantifier, one can use the syntax below. 
 
@@ -124,7 +146,7 @@ with v1...vn
 The `x1..xn` are in scope for `p` only. The instantiations `v1..vn` must have the same length as the binders `x1..xn`. In a context where `forall x1...xn.p` is provable, this piece of syntax proves `p[v1..vn/x1..xn]`.
 
 
-## Existential quantifiers
+## Existential quantifiers: `exists`
 
 The existential quantifier `exists (x:t). p` is defined in `prims.fst` as `squash (x:t & p x)`, i.e., a squashed dependent pair of a witness `x:t` and proof of `p x`. As with `forall`, working with this directly, especially the `n`-ary version is painful---one can rely on the SMT solver or tactics to work with `exists`, but again, the sugar below provides a lighter option.
 
@@ -204,7 +226,7 @@ let test_elim_exists_2 p x z
 ```
 
 
-## Implications
+## Implications: `==>`
 
 In `prims.fst`, the formula `p ==> q` is defined as `squash (p -> GTot q)`.
 
@@ -266,7 +288,7 @@ with proof
 where `proof : squash p` and the entire term proves `squash q`.
 
 
-## Disjunctions
+## Disjunctions: `\/`
 
 In `prims.fst`, `p \/ q` is defined as `squash (c_or p q)` where 
 
@@ -303,7 +325,7 @@ with [Left | Right] proof
 
 where when used with `Left` we check that `proof : squash p`, otherwise `proof : squash q`.
 
-## Eliminating a disjunction
+### Eliminating a disjunction
 
 Given `p \/ q` one can derive `r` if both `p ==> r` and `q ==> r`. The following syntax illustrates this:
 
@@ -334,7 +356,7 @@ where
 
 As in the case of `eliminate exists`, the proof terms can be bound to `_` if not needed.
 
-## Conjunctions
+## Conjunctions: `/\`
 
 In `prims.fst`, `p /\ q` is defined as `squash (c_and p q)` where `type c_and p q = And : p -> q -> c_and p q`. I.e., it is squashed pair of proofs of `p` and `q` respectively. 
 
