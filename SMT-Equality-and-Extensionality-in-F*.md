@@ -153,7 +153,7 @@ Again, this incomplete proof is only here to show is that, with the current setu
 
 ## Functional extensionality on equal domains
 
-The following **variant** of the functional extensionality axiom (for eta expanded functions with equal domains) is compatible with F*:
+The following **variant** of functional extensionality (for eta expanded functions with equal domains) is provable in F*:
 ```fstar
 let arrow (a: Type) (b: (a -> Type)) = x: a -> Tot (b x)
 
