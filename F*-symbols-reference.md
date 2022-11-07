@@ -42,5 +42,6 @@ This list is incomplete; you can help by expanding it.
 | `` ` ``     | quote, transforms an expression into its representation. [Read more here](https://github.com/FStarLang/FStar/wiki/Meta-F*,-(anti)-quotations,-term-views-and-%60inspect%60-versus-%60inspect_ln%60). |
 | `` `@ ``    | anti-quotation, inserts an expression of arbitrary type into a quotation. [Read more here](https://github.com/FStarLang/FStar/wiki/Meta-F*,-(anti)-quotations,-term-views-and-%60inspect%60-versus-%60inspect_ln%60). |
 | `` `# ``    | anti-quotation, inserts a term into a quotation. [Read more here](https://github.com/FStarLang/FStar/wiki/Meta-F*,-(anti)-quotations,-term-views-and-%60inspect%60-versus-%60inspect_ln%60). |
+| `` `% ``    | name quotation, replaces a name with the proper string equivalent. It also does name resolution so the `length` function from `FStar.Bytes` would be resolved to `FStar.Bytes.length`. Specifically, `` `%length `` would be replaced with `"FStar.Bytes.length"` at desugaring time. |
 
 This list would be best organized by having terse explanations that link to a more complete reference. Currently everything is inline for convenience. When the list is more complete we can reorganize.
