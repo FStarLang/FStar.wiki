@@ -47,7 +47,7 @@ e2
 
 where `e1 : M a es1` and `e2 : M b es2`, F* would use the `bind` combinator of `M` to compute the resulting computation type.
 
-The way a `bind` combinator is applied is as follows. Suppose the `bind` has the shape:
+The way a `bind` combinator is applied is as follows. Suppose `bind` has the shape:
 
 ```
 bind: a:Type -> b:Type -> bs -> f:repr a is -> g:(x:a -> repr b js) -> repr b ks
@@ -69,21 +69,21 @@ Other combinators are similar.
 The unification variables for these `bs` binders are solved by the unifier. As is the case with all the unifier solutions, these solutions are typechecked by the core typechecker, which could potentially result in smt guards.
 
 
-## Substitutive indexed effects
+## Substitutive combinators
 
-The indexed effects combinators are quite free-form. There is no restriction on the binders `bs`, so they are quite flexible.
+The indexed effects combinators described so far are quite free-form. There is no restriction on the binders `bs`, so they are quite flexible.
 
 However, this flexibility comes at a cost. The implementation solves these binders using unification, and then those solution are core typechecked, potentially resulting in more proof obligations.
 
-Instead if we follow a stricter shape on these effect combinators, then F* can solve these `bs` binders using only substitutions, and hence, without any additional typechecking and guards for unification solutions. This is also better for performance.
+Instead, if we restrict the shapes of these effect combinators, then F* can solve the `bs` binders using only substitutions, and hence, without any additional typechecking and guards for unification solutions. This may also be better for performance.
 
-These stricter indexed effects are called substitutive indexed effects and have following shapes.
+These stricter indexed effects combinators are called substitutive and have following shapes.
 
 Let's take the example of an effect with two indices of types `t1` and `t2`, generalization to arbitrary number of indices is straightforward.
 
 ### `return`
 
-The shape of a substitutive `return` remains the same as the general indexed effects case:
+The shape of a substitutive `return` remains same as the general indexed effects case:
 
 ```
 return : a:Type -> x:a -> bs -> repr a e1 e2
@@ -107,7 +107,7 @@ Sometimes it may be the case that only some of the `g_i` binders can be abstract
 bind : a:Type -> b:Type -> grade_f:grade -> grade_g:grade -> f:repr a grade_f -> g:(x:a -> repr b grade_g) : repr b grade_g
 ```
 
-To allow for such cases, in substitutive indexed bind, the `g_i` binders may be mixed, i.e. some may be abstracted over `x:a`, and some may not be. Those that are abstracted over are solved by substitution, but those that are not fallback to unification. Note that they still need to be in the order though.
+To allow for such cases, in substitutive bind, the `g_i` binders may be mixed, i.e. some may be abstracted over `x:a`, and some may not be. Those that are abstracted over are solved by substitution, but those that are not fallback to unification. Note that they still need to be in the order though.
 
 ### `if_then_else`
 
@@ -137,6 +137,24 @@ In general, it is `a:Type`, followed by binders for source effect's repr, some o
 In practice, we have found that most effects can be made substitutive.
 
 If an indexed effect combinator is not substitutive, then F* emits a warning at the time of typechecking that combinator. An indexed effect may have only some combinators substitutive.
+
+## Substitutive invariant `subcomp` and `if_then_else`
+
+F* supports another style of substitutive `subcomp` and `if_then_else`. In some cases, the effect may want to keep the indices of the two computations in `subcomp` (resp. `if_then_else`) the same. For such cases, a substitutive `subcomp` looks like (taking the same example with two effect indices):
+
+```
+subcomp : a:Type -> f1:t1 -> f2:t2 -> bs -> f:repr a f1 f2 -> Pure (repr a f1 f2) wp
+```
+
+Similarly:
+
+```
+if_then_else : a:Type -> f1:t1 -> f2:t2 -> bs -> f:repr a f1 f2 -> g:repr a f1 f2 -> Type
+```
+
+and the body of `if_then_else` is a `repr` as usual.
+
+We call these as substiutive invariant combinators. Only `subcomp` and `if_then_else` are allowed to be substitutive invariant.
 
 ## Effect parameters
 
