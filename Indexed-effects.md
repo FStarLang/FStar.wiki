@@ -24,6 +24,9 @@ and the body of `if_then_else` definition must be a `repr`.
 subcomp : a:Type -> bs -> f:repr a is -> PURE (repr a js) wp
 ```
 
+`if_then_else` and `subcomp` are optional; if they are omitted from the effect definition, F* generates default `subcomp` and `if_then_else` that keep the effect indices of the two computations in `subcomp` (resp. `if_then_else`) the same.
+
+
 There are also lifts whose general shape is (for a lift from effect `M1` to `M2`):
 
 ```
