@@ -123,6 +123,17 @@ with the body being a `repr` term as usual. As before, `f1`, `f2`, `g1`, `g2` ar
 subcomp: a:Type -> f1:t1 -> f2:t2 -> g1:t1 -> g2:t2 -> bs -> f:repr a f1 f2 -> PURE (repr b g1 g2) wp
 ```
 
+### `lift`
+
+Suppose we want to lift this effect to `N` that has 3 indices. Then a substitutive lift would have the following shape:
+
+```
+lift_M_N : a:Type -> f1:t1 -> f2:t2 -> bs -> f:repr a f1 f2 -> PURE (n_repr b e1 e2 e3) lift_wp
+```
+
+In general, it is `a:Type`, followed by binders for source effect's repr, some optional binders, the `f` argument, and the return type.
+
+
 In practice, we have found that most effects can be made substitutive.
 
 If an indexed effect combinator is not substitutive, then F* emits a warning at the time of typechecking that combinator. An indexed effect may have only some combinators substitutive.
