@@ -199,3 +199,34 @@ bind : a:Type -> b:Type -> bs_params -> bs_f -> bs_g -> bs -> f -> g -> repr ...
 I.e. binders for effect parameters appear upfront and specified just once (`f` and `g` share them). Rest remains same.
 
 The effect parameter binders must appear upfront in all the effect combinators (for them to be substitutive).
+
+
+## Polymonadic bind and subcomp
+
+F* also supports polymonadic binds (`(M, N) |> P`) and subcomp (`M <: N`).
+
+In general, a polymonadic bind `(M, N) |> P` has the following shape:
+
+```
+polymoandic_bind : a:Type -> b:Type -> bs -> f:m_repr a is -> g:(x:a -> n_repr b js) -> Pure (p_repr b ks) wp_bind
+```
+
+As before, the binders `bs` are arbitrary, and solved using unification.
+
+Polymonadic binds can also be made substitutive. Suppose `M`, `N`, and `P` all have two indices, then a substitutive polymonadic bind looks like:
+
+```
+polymonadic bind : a:Type -> b:Type -> f1 -> f2 -> g1:(a -> _) -> g2:(a -> _) -> f:m_repr a f1 f2 -> g:(x:a -> n_repr b (g1 x) (g2 x)) -> Pure (p_repr b p1 p2) bind_wp
+```
+
+A polymonadic subcomp `M <: N` has the following shape:
+
+```
+polymonadic subcomp : a:Type -> bs -> f:m_repr a is -> Pure (n_repr a js) wp
+```
+
+with substitutive combinator as (assuming `M` and `N` with two indices each):
+
+```
+polymonadic subcomp : a:Type -> f1 -> f2 -> g1 -> g2 -> f:m_repr a f1 f2 -> Pure (n_repr a g1 g2) wp
+```
