@@ -137,7 +137,7 @@ lift_M_N : a:Type -> f1:t1 -> f2:t2 -> bs -> f:repr a f1 f2 -> PURE (n_repr b e1
 In general, it is `a:Type`, followed by binders for source effect's repr, some optional binders, the `f` argument, and the return type.
 
 
-In practice, we have found that most effects can be made substitutive.
+In practice, we have found that most combinators can be made substitutive, and making them so provides much better usability.
 
 If an indexed effect combinator is not substitutive, then F* emits a warning at the time of typechecking that combinator. An indexed effect may have only some combinators substitutive.
 
