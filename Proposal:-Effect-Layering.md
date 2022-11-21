@@ -1,3 +1,5 @@
+# The following is an implementation plan from years back, see [this](https://github.com/FStarLang/FStar/wiki/Indexed-effects) for the current state of indexed effects in F*. 
+
 Effects in F* are currently specified in two ways:
 
 * Primitive effects are given WP-semantics directly
