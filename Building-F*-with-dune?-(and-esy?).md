@@ -1,5 +1,9 @@
 This page is about building the OCaml (not F#) version of F*.
 
+# Situation as of 2023-01-30
+
+[FStarLang/FStar#2815](https://github.com/FStarLang/FStar/pull/2815)
+
 # Situation and issues as of 2021-05-18
 
 Currently, the OCaml port of F*, both for Windows and Linux, relies on opam and ocamlbuild, which leads to the following issues:
