@@ -1,4 +1,6 @@
-_See [[Debugging FStar|Debugging-FStar]] for explanation_
+_See [[Debugging FStar|Debugging-FStar]] for explanation_.
+
+Updated Oct 2020. See also [issue #2089](https://github.com/FStarLang/FStar/issues/2089).
 
 - `1346`: unification within tactics (`do_unify`)
 - `380`: logical simplification in the normalizer
@@ -50,3 +52,5 @@ _See [[Debugging FStar|Debugging-FStar]] for explanation_
 - `UniverseOf`: prints a message in a given case of the `universe_of` auxiliary function, likely not useful for users
 - `univ_norm`: normalization of universe levels
 - `WPE`: optimization of WPs in normalizer
+
+PS. This can help in obtaining a list: `sed -e '/Binary/d' -e 's/.*Options.Other "\(\S*\)".*/\1/' <(git grep "Options.Othe") | sort | uniq`
