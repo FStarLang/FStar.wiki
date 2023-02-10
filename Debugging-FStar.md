@@ -1,40 +1,22 @@
 This wiki page explains how to debug problems in F* itself or in the verification of your program.
-For debugging problems in extracted code use the a normal OCaml, F#, or C debugger, depending on what you extract to.
 
-# F# debugger
-
-F* is written in a subset of F#, so you can use a normal F# debugger (e.g. in [VS](https://docs.microsoft.com/en-us/visualstudio/debugger/debugging-f-hash?view=vs-2017), [mono](https://www.mono-project.com/docs/debug+profile/debug/debugger/), [VSCode](https://github.com/ionide/DebugSample), ...) to debug problems in F* itself.
+For debugging problems in extracted code use a normal OCaml, F#, or C debugger, depending on what you extract to.
 
 # Debug output
 
-To turn on F* debug output pass the `--debug module_name` flag.
+Debugging in F* works by selecting:
+1) via `--debug`: a set of modules to debug, and
+2) via `--debug_level`: a set of debug *levels* that we are interested in.
 
-Additionally, the `--debug_level` option allows to specify how verbose and which informations should be output by F*. The basic levels are *Low*, *Medium*, *High* and *Extreme*.
+Debug messages will be printed only for the enabled modules and only when they are relevant to the level, so both usually need to be provided. Note that **levels are case-sensitive** (but module names are not). 
 
-Aside from this linear hierarchy you can have some more debugging information for some specific part of the compiler using arcane keycode which are found by reading directly in the compiler sources (`sed -e '/Binary/d' -e 's/.*Options.Other "\(\S*\)".*/\1/' <(git grep "Options.Othe") | sort | uniq` kind of does the trick) 
+As an exception to the rule above, simply providing `--debug X` without any level does have a small effect: it prints some top-level messages (e.g. loading of plugins and opening of files). In fact, `X` can be anything to enable these messages, so `--debug y` is a common way to do so.
 
-- ED : effect declaration and DM4F elaboration
-- Encoding
-- EQ
-- ExplainRel
-- Exports
-- Extraction
-- Gen
-- Implicits
-- LogTypes
-- Norm
-- Pat
-- print_normalized_terms
-- QuasiPattern
-- Range
-- RefEq
-- Rel
-- RelCheck
-- Return
-- Simplification
-- SMTEncoding
-- SMTQuery
-- SMTEncodingReify -- prints the result of reification
+Also, there are (currently) two levels which are module independent: `CheckedFiles` and `Dep`; simply providing `--debug_level Dep` will print information on the dependency analysis without needing any `--debug`.
+
+There are `Low`, `Medium`, `High` and `Extreme` levels, each of which is *contained* in the next one.These print increasingly detailed information on the typechecking process. If you're trying to figure out when a crash or infinite loop happens, starting from `--debug_level Low` and moving upwards is a good idea. Setting `--error_contexts true` can also help.
+
+Aside from this linear hierarchy, other levels are usually completely independent. See [[Debugging flags]] for a list.
 
 # Debugging interactive-mode-specific issues
 
