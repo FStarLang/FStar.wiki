@@ -249,7 +249,7 @@ An indexed effect may be annotated with an attribute `primitive_extraction`. If 
 
 The `primitive_extraction` attribute is incompatible with the `reifiable` keyword; F* will error out if an effect definition is annotated with both.
 
-### Extraction by reification
+#### Extraction by reification
 
 The other mode of extraction for an indexed effect is via reification. But there are a few restrictions on the indexed effect for it to be extractable via reification:
 
