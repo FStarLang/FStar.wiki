@@ -230,3 +230,31 @@ with substitutive combinator as (assuming `M` and `N` with two indices each):
 ```
 polymonadic subcomp : a:Type -> f1 -> f2 -> g1 -> g2 -> f:m_repr a f1 f2 -> Pure (n_repr a g1 g2) wp
 ```
+
+## Reification and extraction
+
+F* supports limited form of reification and extraction for indexed effects.
+
+An indexed effect may be annotated with the `reifiable` qualifier. When annotated as such, the programmer can write `reify e`, where `reify` is a keyword in the language and `e` is a computation in the effect, to coerce the type of `e` to its underlying representation type. In other words, if `e : M a is` then, `reify e : M.repr a is`.
+
+`reify` is just a coercion at the type level, and it can only be reasoned with its type. Think of it as an abstraction function from `M a is` to `M.repr a is`. SMT encoding, for example, doesn't know anything more about `reify` than just its type.
+
+### Extraction
+
+F* supports two forms of extraction of indexed effects (see `examples/layeredeffects/extraction` for some examples):
+
+#### Primitive extraction
+
+An indexed effect may be annotated with an attribute `primitive_extraction`. If so, the effect is extracted natively. For example, the `M.bind` applications are natively extracted to `let` bindings.
+
+The `primitive_extraction` attribute is incompatible with the `reifiable` keyword; F* will error out if an effect definition is annotated with both.
+
+### Extraction by reification
+
+The other mode of extraction for an indexed effect is via reification. But there are a few restrictions on the indexed effect for it to be extractable via reification:
+
+* The effect must be annotated as `reifiable`.
+* All the effect indices must be non-informative. Non-informative terms include: `Type_u`, `unit`, `squash p`, `erased t`, any type with `erasable` attribute`, pure or ghost arrows whose return type is non-informative, arrows with erasable effect in their co-domain, and applications whose head term is non-informative. In other words, the effect indices must be erasable at extraction.
+* The `bind` combinator of the effect must be substitutive.
+
+When an effect has these properties, F* typechecker marks an effect as extractable and extracts computations in the effect via reification.
