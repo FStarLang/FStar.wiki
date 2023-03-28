@@ -1,3 +1,5 @@
+# THIS IS AN OUTDATED DOCUMENT. SEE ulib/gmake/Makefile.tmpl FOR HOW TO SETUP F* PROJECTS.
+
 You should only use this if the solution described in [[F★-Interfaces (simple version)]] doesn't work for you. This solution is more complicated, but also provides more flexibility. In particular, you can split the contents of your module over an `fsti` and an `fst`.
 
 # In a nutshell
