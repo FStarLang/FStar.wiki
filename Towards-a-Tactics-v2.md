@@ -6,6 +6,38 @@ The PR also includes already:
 - Autogeneration of embeddings for inductive types, so many more functions can be made plugins easily.
 - A mechanisms of extensible coercions, which already replaces the previous one. I have yet to benchmark to see if this is more expensive than before. (A `@@coercion` attribute is used. I considered using a typeclass, but I fear it would be too slow to call it so often.)
 
+New view
+========
+
+The previous `term_view` type was used both for working with locally nameless terms (via `inspect_ln`/`pack_ln`) and fully-named terms (with `inspect`/`pack`, in `Tac`). This causes some "slack" in the type, since e.g. a `Tv_BVar` node should never appear when using the Tac view; and as mentioned before the `bv` type has two potential meanings: bvar index or unique identifier for a named variable. Another annoyance is that `bv`, `binder`, `comp`, etc, are all abstract and also require using a view (mostly as a consequence of them referring to the internal F* equivalent).
+
+The new `FStar.Tactics.NamedView` module, included for all clients who open `FStar.Tactics`, aims to solve some of this by:
+
+- Re-defining (i.e. shadowing) `bv`, `binder`, `comp`, etc, by (almost) their views, so the user can directly work with the underlying records and never do pack/inspect of these. For `binder`, the new type is a record with all fields of the pure `binder_view` (sort, ppname, attrs, qual) plus a unique identifier (a `nat`), as this is a fully-named binder.
+- Defining a _separate_ `named_term_view` type, which uses the types above instead of the abstract ones, so things like these work automatically:
+```f*
+let domcod (t:term) : Tac (term & term) =
+  match t with (* NB: coercion inserted *)
+  | Tv_Arrow (b, C_Total t) -> b.sort, t
+  | _ -> raise NotATotArrow
+```
+- Defining `inspect : term -> Tac term_view` / `pack : term_view -> Tot term` fully in userland, essentially as:
+
+```f*
+let open_view : term_view -> Tac named_term_view = ...
+let inspect (t:term) : named_term_view = open_view (Reflection.inspect t)
+
+let close_view : named_term_view -> Tot term_view
+let pack (tv:term_view) : Tot term = Reflection.pack (close_view tv)
+```
+
+- Types defined in this module can also easily use record payloads on inductives as it is all userspace. (For more primitive types, we'd need to write complicated embeddings/unembeddings due to the indirection via another type.)
+
+
+So, when using tactics, the user should not open `FStar.Reflection` (or open it before `FStar.Tactics` so the latter takes precedence), and work with the named view directly. There is the possibility of confusion since the types are named the same... just that they are in different modules. Any opinions about it...?
+
+
+
 
 Compatibility
 =============
