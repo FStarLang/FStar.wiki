@@ -60,3 +60,6 @@ Things to add:
 - Deep pattern matching on terms would be great, but that's more complicated than coercing the scrutinee.
 - Consider dropping Tv_BVar from the named view?
 - Plugin autoloading, immediately after typechecking, would be amazing.
+
+- **Interactivity** of some form. At the very least, decouple the tactic in an `assert by` from the top-level definition, so it can be tackled after checking the skeleton, and tweaked without rechecking it.
+- Efficiency. Perhaps use NBE.
