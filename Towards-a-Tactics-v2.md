@@ -27,3 +27,4 @@ Things to add:
 - Easier goal handling? The list-of-goals state is very annoying to handle
 - Deep pattern matching on terms would be great, but that's more complicated than coercing the scrutinee.
 - Consider dropping Tv_BVar from the named view?
+- Plugin autoloading, immediately after typechecking, would be amazing.
