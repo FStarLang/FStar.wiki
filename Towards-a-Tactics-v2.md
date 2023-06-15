@@ -1,4 +1,4 @@
-In [#2960](https://github.com/FStarLang/FStar/pull/2960) I started some work to refactor and bring some order into tactics. This was mostly motivated by tidying up the syntax representation, particularly the "punning" between de Bruijn variables and named variables both sharing the same type (`bv`).
+In [#2960](https://github.com/FStarLang/FStar/pull/2960) we started some work to refactor and bring some order into tactics. This was mostly motivated by tidying up the syntax representation, particularly the "punning" between de Bruijn variables and named variables both sharing the same type (`bv`).
 
 The new version is more explicit about this, separating them into the `bv` and `namedv` types (latter to possibly be renamed to `var`). It also distinguishes `binders` (anonymous, essentially a type + qualifier) and `bindings` (an id-type pair in the environment). The reflected syntax AST and types are in `FStar.Reflection.V2.Types` and `.Data`, and have _no_ notion of opening/closing names. That is now all done in userspace in `FStar.Tactics.V2.NamedView`, and marked as a plugin to be efficient.
 
@@ -6,7 +6,7 @@ The PR also includes already:
 - Autogeneration of embeddings for inductive types, so many more functions can be made plugins easily.
 - A mechanisms of extensible coercions, which already replaces the previous one. I have yet to benchmark to see if this is more expensive than before. (A `@@coercion` attribute is used. I considered using a typeclass, but I fear it would be too slow to call it so often.)
 
-Things I want to add:
+Things to add:
 - Heavier uses of typeclasses, even within tactics. MApply already uses them, as the dependencies of typeclasses were decreased significantly (and it also now has an interface, so clients pay almost no cost).
 - Also I will start using typeclasses in compiler sources, should be helpful, and a good way to dogfood.
 - Easier goal handling? The list-of-goals state is very annoying to handle
