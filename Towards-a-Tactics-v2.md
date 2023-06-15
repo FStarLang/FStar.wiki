@@ -4,7 +4,7 @@ The new version is more explicit about this, separating them into the `bv` and `
 
 The PR also includes already:
 - Autogeneration of embeddings for inductive types, so many more functions can be made plugins easily.
-- A mechanisms of extensible coercions, which already replaces the previous one. I have yet to benchmark to see if this is more expensive than before.
+- A mechanisms of extensible coercions, which already replaces the previous one. I have yet to benchmark to see if this is more expensive than before. (A `@@coercion` attribute is used. I considered using a typeclass, but I fear it would be too slow to call it so often.)
 
 Things I want to add:
 - Heavier uses of typeclasses, even within tactics. MApply already uses them, as the dependencies of typeclasses were decreased significantly (and it also now has an interface, so clients pay almost no cost).
