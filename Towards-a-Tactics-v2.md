@@ -6,11 +6,6 @@ The PR also includes already:
 - Autogeneration of embeddings for inductive types, so many more functions can be made plugins easily.
 - A mechanisms of extensible coercions, which already replaces the previous one. I have yet to benchmark to see if this is more expensive than before. (A `@@coercion` attribute is used. I considered using a typeclass, but I fear it would be too slow to call it so often.)
 
-Things to add:
-- Heavier uses of typeclasses, even within tactics. MApply already uses them, as the dependencies of typeclasses were decreased significantly (and it also now has an interface, so clients pay almost no cost).
-- Also I will start using typeclasses in compiler sources, should be helpful, and a good way to dogfood.
-- Easier goal handling? The list-of-goals state is very annoying to handle
-- Deep pattern matching on terms would be great, but that's more complicated than coercing the scrutinee.
 
 Compatibility
 =============
@@ -22,3 +17,13 @@ Some modules are completely version agnostic, so there is a single one. E.g. `FS
 Note that the two versions "interoperate". The main discrepancy (for now at least) is the semantics and relevant types of the pack/inspect functions. 
 
 We plan to support V1 for a several more months, but eventually all code should switch to the new API.
+
+TODO
+====
+
+Things to add:
+- Heavier uses of typeclasses, even within tactics. MApply already uses them, as the dependencies of typeclasses were decreased significantly (and it also now has an interface, so clients pay almost no cost).
+- Also we should start using typeclasses in compiler sources, it should be helpful and a good way to dogfood.
+- Easier goal handling? The list-of-goals state is very annoying to handle
+- Deep pattern matching on terms would be great, but that's more complicated than coercing the scrutinee.
+- Consider dropping Tv_BVar from the named view?
