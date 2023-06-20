@@ -2,23 +2,21 @@ You can edit F★ code using your favourite text editor, but Emacs,
 Visual Studio Code, Atom, and Vim have extensions that add special support for F★,
 including syntax highlighting and interactive development.
 
-### Emacs (recommended)
+### Emacs
 
-[fstar-mode] supports F★'s new IDE protocol described below on this page,
+[fstar-mode] supports F★'s IDE protocol described below on this page,
 and includes support for interactive proofs, syntax highlighting, completion, type hints, documentation queries, and quick navigation.
 
 [fstar-mode]: https://github.com/FStarLang/fstar-mode.el
 [MELPA]: http://melpa.org
 
-### Visual Studio Code (discontinued, since Mar 2020)
+### Visual Studio Code
 
-[vsfstar] is a [Visual Studio Code] extension for F* based on the LSP protocol. It currently includes support for syntax highlighting, code completion, and jump to definition.
+[fstar-vscode-assistant] is a [Visual Studio Code] extension for F*.
+It uses language-server protocol between a VS Code client and language server, combined with F*'s IDE protocol.
+It supports interactive proofs, syntax highlighting, completion, type hints, quick navigation, document formatting, etc.
 
-Instructions: Download [Visual Studio Code Insiders](https://code.visualstudio.com/insiders/) and install the "F* Syntax Highlighting" and "vsfstar" extensions (look for "Extensions" in the left ribbon). In your preferences (`Code > Preferences > Settings` on macOS, `File > Preferences > Settings` on Linux/Windows), set `vsfstar.path` to point to the full path of the "fstar.exe" binary you built from the master branch of F* -- use forward-slashes in the path on Windows.
-
-However, the VSCode extension for F* has been archived since March 2020. Any attempts to revive it are most welcome.
-
-[vsfstar]: https://github.com/artagnon/vsfstar
+[fstar-vscode-assistant]: https://github.com/FStarLang/fstar-vscode-assistant
 [Visual Studio Code]: https://code.visualstudio.com
 
 ### Vim (discontinued, last updated Mar 2016)
