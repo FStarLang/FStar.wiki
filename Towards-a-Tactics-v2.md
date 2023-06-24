@@ -55,7 +55,7 @@ TODO
 
 Things to add:
 - Heavier uses of typeclasses, even within tactics. MApply already uses them, as the dependencies of typeclasses were decreased significantly (and it also now has an interface, so clients pay almost no cost).
-- Also we should start using typeclasses in compiler sources, it should be helpful and a good way to dogfood.
+- Also we should start using typeclasses in compiler sources, it should be helpful and a good way to dogfood. See https://github.com/FStarLang/FStar/pull/2969
 - Easier goal handling? The list-of-goals state is very annoying to handle
 - Deep pattern matching on terms would be great, but that's more complicated than coercing the scrutinee.
 - Consider dropping Tv_BVar from the named view?
