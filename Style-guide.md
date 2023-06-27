@@ -1,9 +1,4 @@
-------
-
-![](https://placehold.it/15/ff0000/000000?text=+) ***WORK IN PROGRESS! This is just a draft; anything and everything is subject to change!*** ![](https://placehold.it/15/ff0000/000000?text=+)
-
-------
-
+This is a partial, evolving guide recommending various syntactic conventions.
 
 
 # Basic syntactic structure
@@ -50,6 +45,16 @@
 
 * Redefining commonly used operators with different semantics is a bad idea. We should avoid doing this. Redefining them while preserving semantics is better, but even that should be done rarely. For an example of this, see FStar.Integers, which redefines all the arithmetic operators, extending their domains from just mathematical integers to machine integers also. That's quite special, but at least it does this while preserving their semantics on math integers.
 
+* Sometimes, the name of a definition may reflect its type, e.g., `Seq.seq_of_list`. More often, the name of a definition should provide some more descriptive name, reflecting the most meaningful part of its specificatio paraphrased in English. The name of the lemma below is a good example.
+
+```
+val sel_upd_distinct_key (#k:eqtype) (#v:Type) (m:t k v) (x1 x2:k) (y:v)
+  : Lemma (requires x1 =!= x2)
+          (ensures sel (upd m x1 y) x2 == sel m x2)
+          [SMTPat (sel (upd m x1 y) x2)]
+```
+
+* Note, although many lemmas in the library have names that include the fragment `lemma_`, this style is not preferred.
 # Formatting type annotations
 
 * Annotate all top-level terms with their full types. This may take one of the following forms:
