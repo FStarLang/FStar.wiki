@@ -49,6 +49,8 @@ close : a:Type -> b:Type -> is:(b -> is_t) -> f:(x:b -> repr a (is x)) -> Type
 
 and the body of `close` is a `repr a js`, where `js` may mention any of the `is` binders. The semantics of the `close` combinator is as follows: given a computation type `M a is` that has some `x:b` free in the effect arguments (`is`), F* will use the combinator to close over `x:b` and return a computation type that does not have `x` free.
 
+F* currently does not support any free-form binders for `close`. In the absence of a defined `close`, F* uses other techniques to close over `x`.
+
 
 ## Applying indexed effects combinators
 
@@ -85,7 +87,7 @@ The unification variables for these `bs` binders are solved by the unifier. As i
 
 ## Substitutive combinators
 
-The indexed effects combinators described so far are quite free-form. There is no restriction on the binders `bs`, so they are quite flexible.
+The indexed effects combinators described so far are quite free-form (except `close`, for which F* supports only the shape described above). There is no restriction on the binders `bs`, so they are quite flexible.
 
 However, this flexibility comes at a cost. The implementation solves these binders using unification, and then those solution are core typechecked, potentially resulting in more proof obligations.
 
@@ -147,6 +149,9 @@ lift_M_N : a:Type -> f1:t1 -> f2:t2 -> bs -> f:repr a f1 f2 -> PURE (n_repr b e1
 
 In general, it is `a:Type`, followed by binders for source effect's repr, some optional binders, the `f` argument, and the return type.
 
+### `close`
+
+`close` as defined above is already substitutive.
 
 In practice, we have found that most combinators can be made substitutive, and making them so provides much better usability.
 
