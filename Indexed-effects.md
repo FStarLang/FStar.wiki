@@ -39,6 +39,17 @@ For `wp`-based effects, say `PURE`, the representation is: `unit -> PURE a wp`. 
 lift_PURE_M : a:Type -> bs -> f:(unit -> PURE a wp_term) -> PURE (repr a is) wp_res
 ```
 
+F* supports another optional combinator called `close`. This combinator is truly optional---unlike `subcomp` and `if_then_else`, if the combinator is not defined, F* will not generate a default one.
+
+The `close` combinator has the shape:
+
+```
+close : a:Type -> b:Type -> is:(b -> is_t) -> f:(x:b -> repr a (is x)) -> Type
+```
+
+and the body of `close` is a `repr a js`, where `js` may mention any of the `is` binders. The semantics of the `close` combinator is as follows: given a computation type `M a is` that has some `x:b` free in the effect arguments (`is`), F* will use the combinator to close over `x:b` and return a computation type that does not have `x` free.
+
+
 ## Applying indexed effects combinators
 
 Once an indexed effect is defined, F* uses these combinators to typecheck computations in the effect. For example, for some code like:
