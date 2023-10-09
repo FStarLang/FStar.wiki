@@ -21,10 +21,10 @@ module in the code; whereas the F\# version will emit `<ModuleName>.fs`. These f
 The extracted code often relies on a support library, providing, for
 example, implementations of various primitive functions provided by
 F\*'s standard library.  The sources for this support library are in
-`ulib/ml` (for OCaml) and `ulib/fs` (for F\#). To build the support
+`ulib/ml` (for OCaml) and `ulib/fs` (for F\#). To build and install the support
 library for OCaml, run the following command in the F* directory:
 ```
-$ make -C ulib install-fstarlib
+$ make -C ulib install
 ```
 To compile the extracted code further and obtain an executable,
 you will need to link it with the support library.
