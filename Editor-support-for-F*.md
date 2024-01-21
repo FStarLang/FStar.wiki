@@ -171,7 +171,7 @@ Server messages can take multiple formats.  In all cases, future versions of the
     ```
 
     + `level` is one of `"error"`, `"warning"`, `"info"` and `"proof-state"` (other values of `level` may be added in the future — clients should ignore unknown values).
-    + `contents` is message-specific: see [[List of status messages]] below.
+    + `contents` is message-specific: see [List of status messages](#list-of-status-messages) below.
     + `query-id` is optional and indicates the query (if any) whose execution caused this message to be sent.
 
 *   Response messages are sent in response to client queries (exactly one response per query).  They indicate whether a query completed successfully, and which results it produced if any.  Each response contains the ID of the corresponding query.
