@@ -1,3 +1,5 @@
+See [this section of PoP-in-FStar](https://fstar-lang.org/tutorial/book/under_the_hood/uth_smt.html) for more information about quantifiers and triggers, and especially [this section on opaque definitions and triggers](https://fstar-lang.org/tutorial/book/under_the_hood/uth_smt.html#taking-control-of-quantifier-instantiations-with-opaque-definitions) for more details and explanation. 
+
 F* completely turns off the SMT solver's fancy quantifier instantiation techniques (like mbqe) because they are not scalable and too unpredictable. Instead, F* relies entirely on [e-matching and quantifier patterns](https://pdfs.semanticscholar.org/4eb2/c5e05ab5c53f20c6050f8252a30cc23561be.pdf). Basically a forall quantifier is instantiated only when its pattern is triggered, which produces a unifier for all its quantified variables.
 
 While Z3 can sometimes also heuristically infer patterns, a good rule of thumb is that one shouldn't rely on that and instead provide good patterns for all quantifiers one introduces (or alternatively not use quantifiers and instantiate lemmas manually). You can use `pattern` to provide a pattern to an universal quantifier, and `SMTPat` to turn a top-level `Lemma` into a universally quantified formula that gets added to the proof context with the provided pattern (without `SMTPat` lemmas do not get added to the proof context and have to be called and fully instantiated manually, or using tactics).
@@ -27,7 +29,7 @@ let test x y z = cut (trigger z y /\ trigger x (z + y))
 
 The `SMTPat` annotation in `plus_associative` results in the lemma being instantiated for `x`,`y`, and `z` whenever Z3 creates a term that matches the pattern `(x + y) + z` during proof search. Please note that associativity (and commutativity) are known to cause trouble to SMT solvers when mixed with non-linear arithmetic; in such cases we advise not using patterns but our [canonicalization tactics](https://arxiv.org/pdf/1803.06547.pdf).
 
-The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`. Note that [irreducible](https://github.com/FStarLang/FStar/wiki/Qualifiers-for-definitions-and-declarations#irreducible) increases verification performance.
+The `:pattern` annotation in the quantifier in the `requires` clause of `test` plays a similar role, instantiating the quantifier for `a` and `b` whenever proof search creates a term `trigger a b`. The proof of `test` creates two such terms explicitly using `cut`.
 
 The proof of the `test` lemma follows from:
 ```
