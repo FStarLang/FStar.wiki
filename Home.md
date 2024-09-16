@@ -34,6 +34,8 @@ This is a best effort thing, so it might be unpolished, inconsistent, or out of 
 * [[Running F* from a docker image]]
 * [[Profiling z3 queries]]
 * [[Tactics]]
+* [Wrapping OCaml modules for use in F\*](https://github.com/FStarLang/FStar/wiki/Wrapping-OCAML)
+
 
 ### Language design
 
