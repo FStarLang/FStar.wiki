@@ -1,5 +1,5 @@
 #       How to wrap OCaml modules in F\* Brian Milnes
-================================================================================
+=========================================================
 
 #  The basics
 
@@ -66,6 +66,7 @@ include $(FORGE_HOME)/Makefile
    * F\* list 'a to OCaml 'a list.
    * F\* int64 to OCaml int64.
    * F\* byte to OCaml byte.
+   * F\* records over these types map to OCaml.
 
   
    * These base types wrap simply:
