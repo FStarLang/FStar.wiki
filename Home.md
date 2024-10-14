@@ -80,6 +80,7 @@ This is a best effort thing, so it might be unpolished, inconsistent, or out of 
 * [[F* release process]]; [[Release notes for F* 0.9.5]]
 * [[Moving to menhir]]
 * [[The unification algorithm]]
+* [[Timing your changes]]
 * [[Contributing to master]]
 * [[Some day, maybe]]
 
