@@ -35,6 +35,7 @@ This is a best effort thing, so it might be unpolished, inconsistent, or out of 
 * [[Profiling z3 queries]]
 * [[Tactics]]
 * [Wrapping OCaml modules for use in F\*](https://github.com/FStarLang/FStar/wiki/Wrapping-OCAML)
+* [Lambda Literals in SMT Proof](https://github.com/FStarLang/FStar/wiki/Lambda-Literals-in-SMT-Proof)
 
 
 ### Language design
